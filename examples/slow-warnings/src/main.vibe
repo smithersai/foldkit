@@ -8,6 +8,7 @@ import {
   createSlowWarningEvent,
   createSlowWarningTarget,
 } from './slowWarningTarget.ts'
+import { runSyncOrThrow, toFixed } from './throwingCalls.ts'
 
 const UPDATE_WORK_MS = 10
 const VIEW_WORK_MS = 24
@@ -67,7 +68,7 @@ const slowWarningTarget: Dom.TypedEventTarget<{
 }> = createSlowWarningTarget()
 
 // Retain synchronous CPU work using the standard Clock service.
-const clock = runSync(effect {
+const clock = runSyncOrThrow(effect {
   return try Clock.Clock
 })
 
@@ -329,7 +330,7 @@ const warningView = (warning: SlowWarning, h: HtmlBuilder<Message>): Html =>
           ),
           h.p(
             [h.Class('text-sm font-semibold')],
-            [`${warning.durationMs.toFixed(1)}ms`],
+            [`${toFixed(warning.durationMs, 1)}ms`],
           ),
         ],
       ),

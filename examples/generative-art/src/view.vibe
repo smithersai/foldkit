@@ -27,6 +27,7 @@ import {
 } from './constant.ts'
 import { Message } from './message.vibe'
 import type { Model, Particle, Point } from './model.vibe'
+import { toFixed } from './throwingCalls.ts'
 
 const fadeAlpha = (particle: Particle): number => {
   const remainingMs = particle.lifespanMs - particle.ageMs
@@ -303,7 +304,7 @@ const slider = (
     view: Slider.view,
     viewInputs: {
       value,
-      formatValue: value => value.toFixed(2),
+      formatValue: value => toFixed(value, 2),
       toView: attributes =>
         h.div(
           [h.Class(sliderRowClass)],
@@ -315,7 +316,7 @@ const slider = (
                   [...attributes.label, h.Class(sliderLabelClass)],
                   [label],
                 ),
-                h.span([h.Class(sliderValueClass)], [value.toFixed(2)]),
+                h.span([h.Class(sliderValueClass)], [toFixed(value, 2)]),
               ],
             ),
             h.div(

@@ -1,4 +1,5 @@
 import { SchemaIssue } from 'effect'
+import { runSyncOrThrow } from '../throwingCalls.ts'
 
 // FIELD VALIDATION
 
@@ -89,4 +90,4 @@ export const checkFields = effect (
  * decode-error wrapping cannot drift between the two.
  */
 export const validateFields = (config: ValidateFieldsConfig): void =>
-  runSync(checkFields(config))
+  runSyncOrThrow(checkFields(config))

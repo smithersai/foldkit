@@ -6,6 +6,7 @@ import * as Shared from '@typing-game/shared'
 
 import type { Message } from '../message.vibe'
 import { RoomPlayerSession } from '../model.vibe'
+import { toFixed } from '../../../throwingCalls.ts'
 
 const byHighestWpm = Order.flip(
   Order.mapInput(
@@ -101,7 +102,7 @@ const scoreboardView = (
                     }),
                   ),
                 ],
-                [score.wpm.toFixed(1)],
+                [toFixed(score.wpm, 1)],
               ),
               h.td(
                 [
@@ -112,7 +113,7 @@ const scoreboardView = (
                     }),
                   ),
                 ],
-                [score.accuracy.toFixed(1) + '%'],
+                [toFixed(score.accuracy, 1) + '%'],
               ),
               h.td(
                 [

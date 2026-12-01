@@ -218,7 +218,7 @@ export const noRawDomEventAttributes = Rule.define({
             propEventName(node, references)
           )) {
           when Option.None: undefined;
-          when Option.Some(let attributeName): try try (ctx.report(
+          when Option.Some(let attributeName): try (ctx.report(
             try Effect.orDie(Effect.try({
               try: () =>
                 Diagnostic.make({

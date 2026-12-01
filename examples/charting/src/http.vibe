@@ -1,3 +1,4 @@
+import { encodeUriComponent } from './throwingCalls.ts'
 // CONSTANT
 
 const HTTP_OK_MIN = 200
@@ -20,7 +21,7 @@ export const makeUrl = (
 }
 
 export const encodePackageName = (packageName: string): string =>
-  encodeURIComponent(packageName)
+  encodeUriComponent(packageName)
 
 export const fetchJson =
   (client: HttpClient) =>

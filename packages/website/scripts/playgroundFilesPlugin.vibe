@@ -90,7 +90,7 @@ error PlaygroundFilesError { message: string }
 
 const nativePlaygroundConfig = effect (
   source: string,
-): string!PlaygroundFilesError! => {
+): string!PlaygroundFilesError => {
   if (/from\s+['"]vibelang-vite['"]/.test(source)) {
     return source
   }

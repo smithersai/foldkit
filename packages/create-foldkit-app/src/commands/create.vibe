@@ -221,10 +221,7 @@ const displaySuccessMessage = effect (
       Effect.try({ try: () => chalk.cyan('cd'), catch: cause => cause }),
     ))} ${name}`,
   )
-  const dev = try sync(
-    (manager: PackageManager): string => devCommand(manager),
-    packageManager,
-  )
+  const dev = try sync((): string => devCommand(packageManager))
   try Console.log(
     `  > ${(try Effect.orDie(
       Effect.try({ try: () => chalk.cyan(dev), catch: cause => cause }),

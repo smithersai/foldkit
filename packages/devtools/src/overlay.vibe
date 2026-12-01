@@ -70,6 +70,7 @@ import * as Tabs from '@foldkit/ui/tabs'
 
 import * as OptionExt from './internal/optionExtensions.vibe'
 import { overlayStyles } from './overlay-styles.js'
+import { runSyncOrThrow, toFixed } from './throwingCalls.ts'
 
 const SubmodelFilterListbox = Listbox.create<string>()
 
@@ -274,7 +275,7 @@ const formatTimeDelta = (deltaMs: number): string => match (deltaMs) {
   when let ms and if (numberIsLessThan(MILLIS_PER_SECOND)(ms)): `+${
     Math.round(ms)
   }ms`;
-  when let ms: `+${(ms / MILLIS_PER_SECOND).toFixed(1)}s`;
+  when let ms: `+${toFixed((ms / MILLIS_PER_SECOND), 1)}s`;
 }
 
 const MESSAGE_LIST_SELECTOR = '.message-list'
@@ -1519,8 +1520,8 @@ const buildOverlayView = (
         const remainingMs = delta % MILLIS_PER_SECOND
 
         return seconds > 0
-          ? `+${seconds}s ${remainingMs.toFixed(1)}ms`
-          : `+${remainingMs.toFixed(1)}ms`
+          ? `+${seconds}s ${toFixed(remainingMs, 1)}ms`
+          : `+${toFixed(remainingMs, 1)}ms`
       })
       .getOrElse(() => '')
   }
@@ -3048,21 +3049,21 @@ export const createOverlay = (
   }
 
 const currentDocument = (): Document =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide ExperimentalBrowserDocument.layer {
       return try (try Experimental.Document.Document).current
     }
   })
 
 const currentDocumentService = (): Experimental.Document.Document =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide ExperimentalBrowserDocument.layer {
       return try Experimental.Document.Document
     }
   })
 
 const readMobileBreakpoint = (): boolean =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide ExperimentalBrowserMediaQuery.layer {
       return try (try Experimental.MediaQuery.MediaQuery).matches(
         MOBILE_BREAKPOINT_QUERY,

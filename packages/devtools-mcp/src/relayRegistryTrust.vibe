@@ -3,6 +3,7 @@ import { NodeFileSystem, NodePath } from '@effect/platform-node'
 import { Process } from 'vibelang-runtime/experimental'
 import { ExperimentalNodeProcess } from 'vibelang-runtime/experimental/platform-node'
 import { currentUid, temporaryDirectory } from './relayRegistryTrustPlatform.ts'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 const directoryChain = (
   directory: string,
@@ -19,7 +20,7 @@ const directoryChain = (
 }
 
 export const powershellPath = (systemRoot: string): string =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide NodePath.layerWin32 {
       const path = try Path.Path
       return path.join(
@@ -36,7 +37,7 @@ export const windowsTempRootRefusal = (
   directory: string,
   tempRoot: string,
 ): Option<string> =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide NodePath.layerWin32 {
       const path = try Path.Path
       return path.relative(tempRoot, path.dirname(directory)) === ''
@@ -46,7 +47,7 @@ export const windowsTempRootRefusal = (
   })
 
 const windowsDirectoryChain = (directory: string): ReadonlyArray<string> =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide NodePath.layerWin32 {
       const path = try Path.Path
       return directoryChain(directory, path.dirname)

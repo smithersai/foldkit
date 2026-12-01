@@ -19,6 +19,7 @@ import {
 } from './relayMessages.vibe'
 
 import type { RelayTarget } from './relayLocation.vibe'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 const REQUEST_TIMEOUT = Duration.seconds(10)
 const CONNECT_TIMEOUT = Duration.seconds(2)
@@ -249,7 +250,7 @@ export const makeRelayClient = effect <Services>(
       )
     })
     socket.on('error', error => {
-      runSync(
+      runSyncOrThrow(
         Console.error(`[foldkit-devtools-mcp] socket error: ${error.message}`),
       )
     })

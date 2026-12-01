@@ -36,6 +36,7 @@ import {
 } from '../ast/index.js'
 import type { IslandDefinition, IslandDefinitions } from '../island/index.js'
 import { type InvalidFields, checkFields } from './validateFields.vibe'
+import { runSyncOrThrow } from '../throwingCalls.ts'
 
 /**
  * Options for {@link normalizeRoot}. `islands`, when provided, maps each
@@ -429,4 +430,4 @@ export const normalize = effect (
 export const normalizeRoot = (
   root: Root,
   options: NormalizeOptions = {},
-): MarkdownDocument => runSync(normalize(root, options))
+): MarkdownDocument => runSyncOrThrow(normalize(root, options))

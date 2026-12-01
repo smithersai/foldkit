@@ -57,5 +57,8 @@ export const generateGameText = effect (
   const index = try Random.nextIntBetween(0, Array.length(availableTexts), {
     halfOpen: true,
   })
-  return Array.getUnsafe(availableTexts, index)
+  return try Effect.orDie(Effect.try({
+    try: () => Array.getUnsafe(availableTexts, index),
+    catch: cause => cause,
+  }))
 }

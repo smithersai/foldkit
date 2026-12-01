@@ -328,7 +328,7 @@ export const wrapChildOutputInGotMessage = Rule.define({
               try (reportOffense(offense, subscriptionMapperMessage));
           };
           when Option.Some(let offense):
-            try try (reportOffense(offense, commandMapperMessage));
+            try (reportOffense(offense, commandMapperMessage));
         }
       },
     }

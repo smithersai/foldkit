@@ -20,6 +20,7 @@ import {
 import { makeRelayRegistryReader } from './relayRegistry.ts'
 import { observeStdinClose } from './server.platform.ts'
 import { type ToolDefinition, buildTools } from './tools.vibe'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 type ToolReply = Effect.Success<ReturnType<ToolDefinition['handle']>>
 type ToolListing = {
@@ -107,7 +108,7 @@ const main = effect {
     onClose => observeStdinClose(onClose),
   )
 }
-const subcommand = runSync(effect {
+const subcommand = runSyncOrThrow(effect {
   provide NodeStdio.layer {
     const stdio = try Stdio.Stdio
     const args = try stdio.args

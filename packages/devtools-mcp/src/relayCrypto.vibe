@@ -1,11 +1,12 @@
 import { NodeCrypto } from '@effect/platform-node'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 export const computeRelayProof = (
   token: string,
   role: 'client' | 'server',
   challenge: string,
 ): string =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide NodeCrypto.layer {
       const mac = try Mac.Mac
       const key = try Mac.key(Mac.hmacSha256, new TextEncoder().encode(token))
@@ -18,7 +19,7 @@ export const computeRelayProof = (
   })
 
 export const createRelayChallenge = (bytes: number): string =>
-  runSync(effect {
+  runSyncOrThrow(effect {
     provide NodeCrypto.layer {
       const random = try SecureRandom.SecureRandom
       return Hex.encode(try random.randomBytes(bytes))

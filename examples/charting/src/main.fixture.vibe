@@ -17,10 +17,11 @@ import {
   PACKAGE_RADIO_GROUP_ID,
   PERIOD_RADIO_GROUP_ID,
 } from './radioGroups.ts'
+import { makeDateTime } from './throwingCalls.ts'
 
 export const sampleTelemetry = Telemetry.make({
   fetchedAt: DateTime.toEpochMillis(
-    DateTime.makeUnsafe('2026-06-22T12:00:00Z'),
+    makeDateTime('2026-06-22T12:00:00Z'),
   ),
   repository: RepositorySnapshot.make({
     stars: 342,

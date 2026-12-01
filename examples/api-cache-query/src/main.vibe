@@ -15,6 +15,7 @@ import {
   fetchPosts,
   fetchStats,
 } from './data.vibe'
+import { makeDateTime } from './throwingCalls.ts'
 
 const STATS_REFETCH_INTERVAL = Duration.seconds(5)
 
@@ -201,7 +202,7 @@ export const subscriptions = Subscription.make<Model, Message>()(entry => ({
 // VIEW
 
 const formatFetchedAt = (fetchedAt: number): string =>
-  DateTime.formatUtc(DateTime.makeUnsafe(fetchedAt), {
+  DateTime.formatUtc(makeDateTime(fetchedAt), {
     locale: 'en-US',
     hour: 'numeric',
     minute: '2-digit',

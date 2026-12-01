@@ -18,6 +18,7 @@ import {
   isReviewReady,
   promoToMaybeDiscount,
 } from './main.vibe'
+import { toFixed } from './throwingCalls.ts'
 
 // VIEW
 
@@ -103,7 +104,7 @@ const editionDescription = (edition: string): string =>
     ? 'Clothbound, 248 pages. Ships in 1–2 business days.'
     : 'PDF and EPUB files delivered by email after purchase.'
 
-const formatMoney = (amount: number): string => `$${amount.toFixed(2)}`
+const formatMoney = (amount: number): string => `$${toFixed(amount, 2)}`
 
 const roundToCents = (amount: number): number => Math.round(amount * 100) / 100
 

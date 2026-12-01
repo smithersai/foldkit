@@ -1,6 +1,7 @@
 import { Array, pipe } from 'effect'
 
 import { RoomByIdStore } from './store.vibe'
+import { getUnsafe } from './throwingCalls.ts'
 
 const NUM_WORDS_IN_ID = 3
 const DELIMITER = '-'
@@ -29,6 +30,6 @@ const indicesToRoomId =
   (words: ReadonlyArray<string>) => (indices: ReadonlyArray<number>) =>
     pipe(
       indices,
-      Array.map((i) => Array.getUnsafe(words, i)),
+      Array.map((i) => getUnsafe(words, i)),
       Array.join(DELIMITER),
     )

@@ -6,6 +6,7 @@ import { FileDrop } from '@foldkit/ui'
 
 import { Message as UiMessage } from '../message.vibe'
 import type { UiModel } from '../model.vibe'
+import { toFixed } from '../../throwingCalls.ts'
 
 const dropZoneClassName =
   'flex flex-col items-center gap-2 cursor-pointer rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-6 py-10 text-center hover:border-accent-400 select-none data-[drag-over]:border-accent-500 data-[drag-over]:bg-accent-50'
@@ -33,8 +34,8 @@ const formatFileSize = (bytes: number): string => {
   const isKilobytes = Num.isLessThan(BYTES_PER_MB)
   return match (value) {
     when isBytes: `${bytes} B`;
-    when isKilobytes: `${(bytes / BYTES_PER_KB).toFixed(1)} KB`;
-    default: `${(bytes / BYTES_PER_MB).toFixed(1)} MB`;
+    when isKilobytes: `${toFixed((bytes / BYTES_PER_KB), 1)} KB`;
+    default: `${toFixed((bytes / BYTES_PER_MB), 1)} MB`;
   }
 }
 

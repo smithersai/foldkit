@@ -6,24 +6,20 @@ export const runCommand = (
   cwd: string,
   isWindows: boolean,
 ): void!Error =>
-  callback<void, Error, [string, ReadonlyArray<string>, string, boolean]>(
-    (command, args, cwd, isWindows, resume) =>
-      startCommand(
-        command,
-        args,
-        cwd,
-        isWindows,
-        error => resume.fail(error),
-        code => {
-          if (code === 0) {
-            resume(undefined)
-          } else {
-            resume.fail(new Error(`${command} exited with code ${code}`))
-          }
-        },
-      ),
-    command,
-    args,
-    cwd,
-    isWindows,
-  )
+  callback<void, Error>(resume => {
+    const stop = startCommand(
+      command,
+      args,
+      cwd,
+      isWindows,
+      error => resume(fail(error)),
+      code => {
+        if (code === 0) {
+          resume(Effect.void)
+        } else {
+          resume(fail(new Error(`${command} exited with code ${code}`)))
+        }
+      },
+    )
+    return sync(() => stop())
+  })

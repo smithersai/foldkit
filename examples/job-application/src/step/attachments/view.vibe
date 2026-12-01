@@ -6,6 +6,7 @@ import type { Html, HtmlBuilder } from 'foldkit/html'
 import { Button, FileDrop } from '@foldkit/ui'
 
 import { Message, type Model } from './attachments.vibe'
+import { toFixed } from '../../throwingCalls.ts'
 
 const BYTES_PER_KB = 1024
 const BYTES_PER_MB = BYTES_PER_KB * BYTES_PER_KB
@@ -15,8 +16,8 @@ const formatFileSize = (bytes: number): string => {
   const belowMegabyte = Num.isLessThan(BYTES_PER_MB)
   return match (bytes) {
     when belowKilobyte: `${bytes} B`;
-    when belowMegabyte: `${(bytes / BYTES_PER_KB).toFixed(1)} KB`;
-    default: `${(bytes / BYTES_PER_MB).toFixed(1)} MB`;
+    when belowMegabyte: `${toFixed((bytes / BYTES_PER_KB), 1)} KB`;
+    default: `${toFixed((bytes / BYTES_PER_MB), 1)} MB`;
   }
 }
 

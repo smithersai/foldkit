@@ -38,6 +38,7 @@ import {
   weekStartForDateTime,
   weekStartsForLastYear,
 } from './weeks.vibe'
+import { makeDateTime } from './throwingCalls.ts'
 
 // CONSTANT
 
@@ -74,7 +75,7 @@ const weeklyDownloads = (
   const weeklySums = sumByWeek(
     downloads.downloads,
     weekStarts,
-    ({ day }) => weekStartForDateTime(DateTime.makeUnsafe(day)),
+    ({ day }) => weekStartForDateTime(makeDateTime(day)),
     ({ downloads: dayDownloads }) => dayDownloads,
   )
 
@@ -355,7 +356,7 @@ export const fetchRawTelemetry: RawTelemetry!Error!(GitHubApi | NpmApi) = effect
 export const transformTelemetry = (
   raw: RawTelemetry,
 ): typeof Telemetry.Type => {
-  const weekStarts = weekStartsForLastYear(DateTime.makeUnsafe(raw.fetchedAt))
+  const weekStarts = weekStartsForLastYear(makeDateTime(raw.fetchedAt))
 
   const packageResults = Arr.map(
     raw.packageData,

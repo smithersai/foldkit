@@ -62,7 +62,7 @@ const errorWithOutput = (message: string, output: string): WebContainerError =>
 effect function failWithOutput(
   tail: Ref<string>,
   message: string,
-): never!WebContainerError! {
+): never!WebContainerError {
   throw errorWithOutput(message, try Ref.get(tail))
 }
 effect function timeout<A, E, R>(
@@ -265,7 +265,7 @@ export effect function installDependencies(container: ProcessHost) {
 effect function superviseDevServer(
   process: PlaygroundProcess,
   output: CapturedProcessOutput,
-): never!WebContainerError! {
+): never!WebContainerError {
   const processExit = effect {
     const exitResult = try Effect.result(
       awaitProcessExit(process, 'npm run dev'),

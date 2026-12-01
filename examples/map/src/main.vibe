@@ -25,6 +25,7 @@ import {
 
 import { Location, featuredLocations } from './locations.vibe'
 import { getMap, removeMap, setMap } from './mapHost.vibe'
+import { toFixed } from './throwingCalls.ts'
 
 // CONSTANT
 
@@ -632,7 +633,7 @@ const footerView = (model: Model, h: HtmlBuilder<Message>): Html => {
           const { lng, lat } = matchedOptionValue
           h.p(
             [h.Class('text-xs text-slate-500')],
-            [`You are near ${lat.toFixed(3)}, ${lng.toFixed(3)}.`],
+            [`You are near ${toFixed(lat, 3)}, ${toFixed(lng, 3)}.`],
           )
         };
       },
@@ -685,10 +686,10 @@ const boundsBadgeView = (
       ),
     ],
     [
-      h.div([], [`N ${bounds.north.toFixed(2)}`]),
-      h.div([], [`S ${bounds.south.toFixed(2)}`]),
-      h.div([], [`E ${bounds.east.toFixed(2)}`]),
-      h.div([], [`W ${bounds.west.toFixed(2)}`]),
+      h.div([], [`N ${toFixed(bounds.north, 2)}`]),
+      h.div([], [`S ${toFixed(bounds.south, 2)}`]),
+      h.div([], [`E ${toFixed(bounds.east, 2)}`]),
+      h.div([], [`W ${toFixed(bounds.west, 2)}`]),
     ],
   ));
 }

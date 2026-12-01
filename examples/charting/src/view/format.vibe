@@ -1,3 +1,4 @@
+import { makeDateTime } from '../throwingCalls.ts'
 const compactFormatter = new Intl.NumberFormat('en-US', {
   notation: 'compact',
   maximumFractionDigits: 1,
@@ -12,7 +13,7 @@ export const formatInteger = (value: number): string =>
   integerFormatter.format(value)
 
 export const formatFetchedAt = (milliseconds: number): string =>
-  DateTime.formatLocal(DateTime.makeUnsafe(milliseconds), {
+  DateTime.formatLocal(makeDateTime(milliseconds), {
     locale: 'en-US',
     month: 'short',
     day: 'numeric',

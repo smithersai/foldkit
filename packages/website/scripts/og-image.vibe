@@ -247,7 +247,7 @@ const maybeRouteCover = (route: AppRoute): Option.Option<PostCover> =>
     ({ frontmatter }) => maybePostCover(frontmatter),
   )
 
-effect function coverMimeType(src: string): string!OgImageError! {
+effect function coverMimeType(src: string): string!OgImageError {
   return match (maybeCoverMimeType(src)) {
     when { _tag: 'Some', let value }: value;
     when { _tag: 'None' }: throw new OgImageError({

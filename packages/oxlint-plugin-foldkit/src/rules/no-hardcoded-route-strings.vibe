@@ -156,7 +156,7 @@ export const noHardcodedRouteStrings = Rule.define({
                 isHardcodedRouteString(functionName, cookedHead)
               )) {
             when Option.None: undefined;
-            when Option.Some(let cookedHead): try try (ctx.report(
+            when Option.Some(let cookedHead): try (ctx.report(
               try Effect.orDie(Effect.try({
                 try: () =>
                   Diagnostic.make({

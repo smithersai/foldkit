@@ -5,6 +5,7 @@ import {
   type InvalidFields,
   checkFields,
 } from './validateFields.vibe'
+import { runSyncOrThrow } from '../throwingCalls.ts'
 
 // FRONTMATTER
 
@@ -132,7 +133,7 @@ export const validateFrontmatter = effect (
 export const parseFrontmatterFields = (
   value: string,
   maybePosition: Position | undefined,
-): ParsedFrontmatterFields => runSync(parseFrontmatter(value, maybePosition))
+): ParsedFrontmatterFields => runSyncOrThrow(parseFrontmatter(value, maybePosition))
 
 /**
  * Validates parsed frontmatter fields against the plugin's frontmatter schema.
@@ -143,4 +144,4 @@ export const validateFrontmatterFields = (
   definition: FrontmatterDefinition,
   parsed: ParsedFrontmatterFields,
   maybePosition: Position | undefined,
-): void => runSync(validateFrontmatter(definition, parsed, maybePosition))
+): void => runSyncOrThrow(validateFrontmatter(definition, parsed, maybePosition))

@@ -2,6 +2,7 @@ import { Runtime } from 'foldkit'
 
 import { Message, Model, crashView, init, update, view } from './main.vibe'
 import { getRootContainer } from './rootContainer.ts'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 const application = Runtime.makeApplication({
   Model,
@@ -12,7 +13,7 @@ const application = Runtime.makeApplication({
   crash: {
     view: crashView,
     report: ({ error, model, message }): void => {
-      Effect.runSync(Console.log('Crash report:', {
+      runSyncOrThrow(Console.log('Crash report:', {
         error,
         model,
         message: message.getOrUndefined(),
