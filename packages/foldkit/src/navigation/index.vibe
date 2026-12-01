@@ -58,7 +58,6 @@ export const openUrl = effect (href: string): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync(() =>
-        window.open(href, '_blank', 'noopener,noreferrer'))
+    try sync(() => window.open(href, '_blank', 'noopener,noreferrer'))
   }
 }

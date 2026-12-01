@@ -190,23 +190,23 @@ const listen = <EventType extends Event, Output>(
   Stream.callback<Output>(effect (queue) => {
     try Effect.acquireRelease(
       sync(() => {
-          const target = resolveTarget(config.target)
+        const target = resolveTarget(config.target)
 
-          const handleEvent = (event: Event): void => {
-            /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-            const maybeOutput = config.filterMapEvent(event as EventType)
-            if (Option.isSome(maybeOutput)) {
-              Queue.offerUnsafe(queue, maybeOutput.value)
-            }
+        const handleEvent = (event: Event): void => {
+          /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+          const maybeOutput = config.filterMapEvent(event as EventType)
+          if (Option.isSome(maybeOutput)) {
+            Queue.offerUnsafe(queue, maybeOutput.value)
           }
+        }
 
-          target.addEventListener(config.type, handleEvent, config.options)
-          return { target, handleEvent }
-        }),
+        target.addEventListener(config.type, handleEvent, config.options)
+        return { target, handleEvent }
+      }),
       ({ target, handleEvent }) =>
         sync(() => {
-            target.removeEventListener(config.type, handleEvent, config.options)
-          }),
+          target.removeEventListener(config.type, handleEvent, config.options)
+        }),
     )
     try Effect.never
   })

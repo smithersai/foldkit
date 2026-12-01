@@ -26,6 +26,7 @@ import {
   runExecute,
 } from './internal.vibe'
 import { failKeyedQueryDefinition } from './keyedQuery.plain.js'
+import { encodeUnknownSync } from '../../throwingCalls.ts'
 
 export type SyncFields = {
   readonly [x: PropertyKey]: Schema.Codec<unknown, unknown, never, never>
@@ -62,15 +63,16 @@ const canonicalizeJson = (value: Schema.Json): Schema.Json => {
   return value
 }
 
-const encodeJsonString = Schema.encodeUnknownSync(
-  Schema.fromJsonString(Schema.Json),
-)
+const JsonString = Schema.fromJsonString(Schema.Json)
 
 const encodeKey = <A, I>(schema: Schema.Codec<A, I, never, never>) => {
-  const encodeJson = Schema.encodeUnknownSync(Schema.toCodecJson(schema))
+  const JsonCodec = Schema.toCodecJson(schema)
 
   return (value: A): string =>
-    encodeJsonString(canonicalizeJson(encodeJson(value)))
+    encodeUnknownSync(
+      JsonString,
+      canonicalizeJson(encodeUnknownSync(JsonCodec, value)),
+    )
 }
 
 export type KeyedQueryConfig<

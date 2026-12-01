@@ -80,6 +80,7 @@ import {
   type SubmodelConfig,
   submodel,
 } from './submodel.js'
+import { stringifyJson } from '../throwingCalls.ts'
 
 export { createKeyedLazy, createLazy } from './lazy.vibe'
 export {
@@ -2980,7 +2981,7 @@ const assertDoubleIdlValue = (
     refuseElement(
       `[foldkit] <${tagName}> reads ${propName} as a number, and `
         + `${
-          JSON.stringify(value)
+          stringifyJson(value)
         } is not one a browser reads the same way from `
         + 'markup and from a property assignment. Use a finite decimal number.',
     )
@@ -3005,7 +3006,7 @@ const assertLongIdlValue = (
     refuseElement(
       `[foldkit] <${tagName}> reads ${propName} as an integer, and `
         + `${
-          JSON.stringify(value)
+          stringifyJson(value)
         } is not one a browser reads the same way from `
         + 'markup and from a property assignment. Use an integer from '
         + `${String(SIGNED_LONG_MINIMUM)} to ${String(SIGNED_LONG_MAXIMUM)}.`,
@@ -3191,19 +3192,21 @@ const createElement = <Message>(
   children: ReadonlyArray<Child> = [],
 ): Html => buildElement(tagName, buildVNodeData(attributes), children)
 
-const element = <Message>() =>
-(tagName: TagName) =>
-(
-  attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
-  children: ReadonlyArray<Child> = [],
-): Html => createElement(tagName, attributes, children)
+const element =
+  <Message>() =>
+  (tagName: TagName) =>
+  (
+    attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
+    children: ReadonlyArray<Child> = [],
+  ): Html => createElement(tagName, attributes, children)
 
-export const customElement = <Message>() =>
-(tagName: string) =>
-(
-  attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
-  children: ReadonlyArray<Child> = [],
-): Html => createElement(tagName, attributes, children)
+export const customElement =
+  <Message>() =>
+  (tagName: string) =>
+  (
+    attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
+    children: ReadonlyArray<Child> = [],
+  ): Html => createElement(tagName, attributes, children)
 
 const voidElement =
   <Message>() =>
@@ -3211,17 +3214,18 @@ const voidElement =
   (attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = []): Html =>
     createElement(tagName, attributes, [])
 
-const keyed = <Message>(): KeyedFunction<Message> =>
-(tagName: TagName) =>
-(
-  key: PropertyKey,
-  attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
-  children: ReadonlyArray<Child> = [],
-): Html => {
-  const data = buildVNodeData(attributes)
-  data.key = key
-  return buildElement(tagName, data, children)
-}
+const keyed =
+  <Message>(): KeyedFunction<Message> =>
+  (tagName: TagName) =>
+  (
+    key: PropertyKey,
+    attributes: ReadonlyArray<Attribute<Message> | ChildAttribute> = [],
+    children: ReadonlyArray<Child> = [],
+  ): Html => {
+    const data = buildVNodeData(attributes)
+    data.key = key
+    return buildElement(tagName, data, children)
+  }
 
 type ElementFunction<Message> = (
   attributes: ReadonlyArray<Attribute<Message> | ChildAttribute>,

@@ -7030,7 +7030,7 @@ packages:
       vite: '>=7 <9'
 
   vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz:
-    resolution: {integrity: sha512-EXe59b9IoOpod/u34CscXRW9Xc02PbeV4p1Br5YjS7HPOtqFAwnn2pg4X+T3OCktRRgkTmPQHQcca4zM7Carvg==, tarball: file:.vibelang-toolchain/vibelang-0.0.15.tgz}
+    resolution: {integrity: sha512-Rtz/agKhaI9cHL2i3wurExUchvQT/sKe31D9IhALQM+gmQRgqt/b3nCBkjy//XekSLuHHzGf/ZCWBPNotXTNAQ==, tarball: file:.vibelang-toolchain/vibelang-0.0.15.tgz}
     version: 0.0.15
     engines: {node: ^22.22.3 || >=24.11.1}
     hasBin: true

@@ -55,6 +55,7 @@ import {
   currentPageInfo,
   warnDevTools,
 } from './webSocketBridge.platform.js'
+import { encodeUnknownSync, stringifyJson } from '../throwingCalls.ts'
 
 type Hot = NonNullable<ImportMeta['hot']>
 
@@ -133,8 +134,10 @@ export const startWebSocketBridge = effect (
     tryDeriveJsonSchemaDocument,
   )
 
-  const encodeEventFrame = Schema.encodeUnknownSync(EventFrame)
-  const encodeResponseFrame = Schema.encodeUnknownSync(ResponseFrame)
+  const encodeEventFrame = (frame: unknown) =>
+    encodeUnknownSync(EventFrame, frame)
+  const encodeResponseFrame = (frame: unknown) =>
+    encodeUnknownSync(ResponseFrame, frame)
 
   const sendEvent = (event: Event): void => {
     hot.send(
@@ -379,7 +382,7 @@ const missingMessageSchemaResponse = Response.ResponseError({
 const formatInvalidMessageReason = (error: unknown, message: unknown): string =>
   `${
     error instanceof Error ? error.message : String(error)
-  }\n\nReceived (typeof ${typeof message}): ${JSON.stringify(message)}`
+  }\n\nReceived (typeof ${typeof message}): ${stringifyJson(message)}`
 
 /**
  * Fulfill one bridge Request against the DevTools store. `startWebSocketBridge`

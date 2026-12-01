@@ -3,6 +3,7 @@ import { Array, Function as EffectFunction, pipe } from 'effect'
 import type { Command } from '../../command/index.vibe'
 import type * as Update from '../../update/index.ts'
 import { invariant } from '../../invariant.ts'
+import { getOrThrowWith } from '../../throwingCalls.ts'
 
 // STATE
 
@@ -1212,7 +1213,7 @@ function defineImplementation<
       schemas.state.members,
       flattenUnionMembers,
       Array.map(member =>
-        Option.getOrThrowWith(
+        getOrThrowWith(
           extractMemberTag(member),
           () =>
             new Error(
@@ -1333,15 +1334,15 @@ function defineImplementation<
                 }
                 : selectFromGuardList(rest, state, message, context)
             };
-            when { _tag: 'Otherwise' } and let guardedOtherwise: ({
+            when { _tag: 'Otherwise' } and let guardedOtherwise: {
               _tag: 'SelectedEdge',
               edge: guardedOtherwise.edge,
               guardValue: undefined,
-            });
-            when { _tag: 'Ignore' }: ({
+            };
+            when { _tag: 'Ignore' }: {
               _tag: 'IgnoredEdge',
               reason: 'ExplicitlyIgnored',
-            });
+            };
           },
       })
 
@@ -1459,11 +1460,11 @@ function defineImplementation<
       const result = step(state, message, ...contextArguments)
 
       return match (result) {
-        when { _tag: "Transitioned" } and let transitioned: ({
+        when { _tag: "Transitioned" } and let transitioned: {
           model: transitioned.state,
           commands: transitioned.commands,
-        });
-        when { _tag: "Ignored" } and let ignored: ({ model: ignored.state });
+        };
+        when { _tag: "Ignored" } and let ignored: { model: ignored.state };
       }
     }
 

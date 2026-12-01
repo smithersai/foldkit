@@ -64,6 +64,7 @@ import {
   __resolveStartViewTransition,
 } from './viewTransition.vibe'
 import { type Visibility, isVisible } from './visibility.vibe'
+import { encodeUnknownSync, runSyncOrThrow } from '../throwingCalls.ts'
 
 type AnyCommand<T, E = never, R = never> = {
   readonly name: string
@@ -446,7 +447,8 @@ export const makeRuntime = <
             Model as Schema.Codec<Model>,
           )
           const decodePreservedModel = Schema.decodeUnknownExit(ModelJsonCodec)
-          const encodePreservedModel = Schema.encodeUnknownSync(ModelJsonCodec)
+          const encodePreservedModel = (model: unknown) =>
+            encodeUnknownSync(ModelJsonCodec, model)
 
           const currentUrl: Option<Url> = Option.fromNullishOr(
             routingConfig,
@@ -469,7 +471,7 @@ export const makeRuntime = <
 
           const init_: InitResult = preservedModel !== undefined
             ? match (decodePreservedModel(preservedModel)) {
-              when Exit.Success(let restoredModel): ({ model: restoredModel });
+              when Exit.Success(let restoredModel): { model: restoredModel };
               default: try runInit();
             }
             : try runInit()
@@ -508,7 +510,7 @@ export const makeRuntime = <
                 // race ahead to location.reload() before the encoded model
                 // reaches the plugin.
                 const handler = (): void => {
-                  runSync(preserveScheduler.flush)
+                  runSyncOrThrow(preserveScheduler.flush)
                 }
                 hot.on('vite:beforeFullReload', handler)
                 return handler
@@ -745,7 +747,7 @@ export const makeRuntime = <
               setLastDirtyMessage(message)
               PubSub.publishUnsafe(modelPubSub, nextModel)
               if (isHot) {
-                runSync(schedulePreserveModel(nextModel))
+                runSyncOrThrow(schedulePreserveModel(nextModel))
               }
               scheduleRenderFrame()
             }

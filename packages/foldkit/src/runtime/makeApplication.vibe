@@ -22,6 +22,7 @@ import {
 import type { SlowConfig } from './slowPhase.vibe'
 import type { ViewTransitionConfig } from './viewTransition.vibe'
 import { invariant } from '../invariant.ts'
+import { getOrThrow } from '../throwingCalls.ts'
 
 type BaseApplicationConfig<
   Model,
@@ -308,7 +309,7 @@ export function makeApplication<
   }
 
   const currentUrl: Url | undefined = hasRouting
-    ? Option.getOrThrow(urlFromString(locationHref()))
+    ? getOrThrow(urlFromString(locationHref()))
     : undefined
 
   const baseConfig = {

@@ -1,3 +1,4 @@
+import { encodeUnknownSync } from '../throwingCalls.ts'
 /** Browser → plugin: the runtime preserves its current Model under a stable id so it can be restored after a full reload. `isReloadFlush` is set by the runtime when flushing on `vite:beforeFullReload` to mark the entry as eligible for restoration; absent or `false` for ordinary debounced preserves. */
 export schema PreserveModelMessage {
   readonly id: string
@@ -29,10 +30,10 @@ type HotContext = Readonly<{
   ): void
 }>
 
-const encodePreserveModelMessage = Schema.encodeUnknownSync(
-  PreserveModelMessage,
-)
-const encodeRequestModelMessage = Schema.encodeUnknownSync(RequestModelMessage)
+const encodePreserveModelMessage = (message: unknown) =>
+  encodeUnknownSync(PreserveModelMessage, message)
+const encodeRequestModelMessage = (message: unknown) =>
+  encodeUnknownSync(RequestModelMessage, message)
 const decodeRestoreModelMessage = Schema.decodeUnknownExit(RestoreModelMessage)
 
 /** Browser → plugin through `hot`, the owning module's Vite hot context: preserves the Model under `id`. */

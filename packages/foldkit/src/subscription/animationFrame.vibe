@@ -22,7 +22,7 @@ const makeAnimationFrameStream = <Message>(
       sync(() =>
         startAnimationFrameLoop(deltaTime => {
           Queue.offerUnsafe(queue, toMessage(deltaTime))
-        }),
+        })
       ),
       stop => sync(() => stop()),
     )

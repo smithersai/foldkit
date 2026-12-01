@@ -9,6 +9,7 @@ import {
 
 import { Url } from '../url/index.vibe'
 import { warnIfNotSingleSegment as warnIfNotSingleSegmentPlain } from './parser.platform.js'
+import { runSyncOrThrow } from '../throwingCalls.ts'
 
 /**
  * Error type for route parsing failures.
@@ -506,7 +507,7 @@ export const mapTo: {
     make: (data: A) => T
   }): (parser: Biparser<A>) => Router<T>
 } = (appRouteConstructor: any): any => {
-  return (parser: any) => {
+  return (parser: Biparser<unknown>) => {
     const build = buildUrl(parser)
     const router = Object.assign(build, {
       parse: effect (segments: ReadonlyArray<string>, search?: string) => {
@@ -574,51 +575,55 @@ export const slash: {
  *
  * @param schema - An Effect Schema describing the expected query parameters.
  */
-export const query = <A, I extends Record.ReadonlyRecord<string, unknown>>(
-  schema: Schema.Codec<A, I>,
-) =>
-<B extends Record<string, unknown>>(
-  parser: Biparser<B>,
-): TerminalParser<B & A> => {
-  const queryParser: Biparser<B & A> = {
-    parse: effect (segments, search): ParseResult<B & A>!ParseError => {
-      const [pathValue, remainingSegments] = try parser.parse(segments, search)
-      const searchParams = new URLSearchParams(search ?? '')
-      const queryRecord = Record.fromEntries(searchParams.entries())
-      const queryValue = Schema.decodeUnknownEffect(schema)(queryRecord) catch effect (error) => {
-          throw new ParseError({
-            message: `Query parameter validation failed: ${error.message}`,
-            expected: 'valid query parameters',
-            actual: search || 'empty',
-          })
+export const query =
+  <A, I extends Record.ReadonlyRecord<string, unknown>>(
+    schema: Schema.Codec<A, I>,
+  ) =>
+  <B extends Record<string, unknown>>(
+    parser: Biparser<B>,
+  ): TerminalParser<B & A> => {
+    const queryParser: Biparser<B & A> = {
+      parse: effect (segments, search): ParseResult<B & A>!ParseError => {
+        const [pathValue, remainingSegments] = try parser.parse(
+          segments,
+          search,
+        )
+        const searchParams = new URLSearchParams(search ?? '')
+        const queryRecord = Record.fromEntries(searchParams.entries())
+        const queryValue = Schema.decodeUnknownEffect(schema)(queryRecord) catch effect (error) => {
+            throw new ParseError({
+              message: `Query parameter validation failed: ${error.message}`,
+              expected: 'valid query parameters',
+              actual: search || 'empty',
+            })
+          }
+        /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+        return [{ ...pathValue, ...queryValue }, remainingSegments] as [
+          B & A,
+          ReadonlyArray<string>,
+        ]
+      },
+      print: effect (value, state): PrintState!ParseError => {
+        const newState = try parser.print(value, state)
+        const queryValue = Schema.encodeEffect(schema)(value) catch effect (error) => {
+            throw new ParseError({
+              message: `Query parameter encoding failed: ${error.message}`,
+            })
+          }
+        const newQueryParams = new URLSearchParams(newState.queryParams)
+        Array.forEach(Record.toEntries(queryValue), ([key, val]) => {
+          if (Predicate.isNotNullish(val)) {
+            newQueryParams.set(key, val.toString())
+          }
+        })
+        return {
+          ...newState,
+          queryParams: newQueryParams,
         }
-      /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-      return [{ ...pathValue, ...queryValue }, remainingSegments] as [
-        B & A,
-        ReadonlyArray<string>,
-      ]
-    },
-    print: effect (value, state): PrintState!ParseError => {
-      const newState = try parser.print(value, state)
-      const queryValue = Schema.encodeEffect(schema)(value) catch effect (error) => {
-          throw new ParseError({
-            message: `Query parameter encoding failed: ${error.message}`,
-          })
-        }
-      const newQueryParams = new URLSearchParams(newState.queryParams)
-      Array.forEach(Record.toEntries(queryValue), ([key, val]) => {
-        if (Predicate.isNotNullish(val)) {
-          newQueryParams.set(key, val.toString())
-        }
-      })
-      return {
-        ...newState,
-        queryParams: newQueryParams,
-      }
-    },
+      },
+    }
+    return makeTerminalParser(queryParser)
   }
-  return makeTerminalParser(queryParser)
-}
 
 const parseUrl =
   <A>(parser: Biparser<A> | TerminalParser<A> | Parser<A>) =>
@@ -638,15 +643,18 @@ const parseUrl =
  * @param notFoundRouteConstructor - Constructor called with `{ path }` when
  *   no route matches.
  */
-export const parseUrlWithFallback = <A, B>(
-  parser: Parser<A>,
-  notFoundRouteConstructor: { make: (data: { path: string }) => B },
-) =>
-(url: Url): A | B =>
-  runSync(
-    Effect.orElseSucceed(parseUrl(parser)(url), () =>
-      notFoundRouteConstructor.make({ path: url.pathname })),
-  )
+export const parseUrlWithFallback =
+  <A, B>(
+    parser: Parser<A>,
+    notFoundRouteConstructor: { make: (data: { path: string }) => B },
+  ) =>
+  (url: Url): A | B =>
+    runSyncOrThrow(
+      Effect.orElseSucceed(
+        parseUrl(parser)(url),
+        () => notFoundRouteConstructor.make({ path: url.pathname }),
+      ),
+    )
 
 const buildUrl = <A>(parser: Biparser<A>) => (data: A): string => {
   const initialState: PrintState = {
@@ -654,7 +662,7 @@ const buildUrl = <A>(parser: Biparser<A>) => (data: A): string => {
     queryParams: new URLSearchParams(),
   }
 
-  const state = runSync(parser.print(data, initialState))
+  const state = runSyncOrThrow(parser.print(data, initialState))
   const path = '/' + Array.join(state.segments, '/')
   const query = state.queryParams.toString()
   return query ? `${path}?${query}` : path

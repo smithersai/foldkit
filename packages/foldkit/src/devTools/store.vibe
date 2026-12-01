@@ -1,6 +1,7 @@
 import { Array as EffectArray, String as EffectString, pipe } from 'effect'
 
 import { modifyFields } from '../struct/index.vibe'
+import { getOrThrow } from '../throwingCalls.ts'
 
 export const INIT_INDEX = -1
 const DEFAULT_KEYFRAME_INTERVAL = 31
@@ -344,10 +345,14 @@ export const createDevToolsStore = (
             commands,
             EffectArray.findFirstIndex((command) => command.id === id),
             Option.flatMap((index) =>
-              EffectArray.modify(commands, index, (command) =>
-                modifyFields(command, {
-                  maybeSubmodelPath: () => Option.some(submodelPath),
-                }))
+              EffectArray.modify(
+                commands,
+                index,
+                (command) =>
+                  modifyFields(command, {
+                    maybeSubmodelPath: () => Option.some(submodelPath),
+                  }),
+              )
             ),
           )
 
@@ -419,11 +424,14 @@ export const createDevToolsStore = (
           onNonEmpty: (entries) =>
             modifyFields(state, {
               entries: () =>
-                EffectArray.modifyLastNonEmpty(entries, (last) =>
-                  modifyFields(last, {
-                    mountStarts: EffectArray.appendAll(mountStarts),
-                    mountEnds: EffectArray.appendAll(mountEnds),
-                  })),
+                EffectArray.modifyLastNonEmpty(
+                  entries,
+                  (last) =>
+                    modifyFields(last, {
+                      mountStarts: EffectArray.appendAll(mountStarts),
+                      mountEnds: EffectArray.appendAll(mountEnds),
+                    }),
+                ),
             }),
         })
       })
@@ -433,10 +441,10 @@ export const createDevToolsStore = (
     // that invariant.
     const resolveModel = (state: StoreState, index: number): unknown => {
       if (index === INIT_INDEX) {
-        return Option.getOrThrow(state.maybeInitModel)
+        return getOrThrow(state.maybeInitModel)
       }
       if (index === latestEntryIndex(state)) {
-        return Option.getOrThrow(state.maybeLatestModel)
+        return getOrThrow(state.maybeLatestModel)
       }
       return replayToIndex(state, index)
     }

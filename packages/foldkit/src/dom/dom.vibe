@@ -83,11 +83,11 @@ export const focus = effect (
   try afterCommit
   const element = try queryHTMLElement(selector)
   try sync(() => {
-      if (options?.makeFocusable && !element.hasAttribute('tabindex')) {
-        element.setAttribute('tabindex', '-1')
-      }
-      element.focus({ preventScroll: options?.preventScroll ?? false })
-    })
+    if (options?.makeFocusable && !element.hasAttribute('tabindex')) {
+      element.setAttribute('tabindex', '-1')
+    }
+    element.focus({ preventScroll: options?.preventScroll ?? false })
+  })
 }
 
 /**
@@ -140,7 +140,8 @@ export const showDialog = effect (
   const maybeDialogRuntime = try Effect.serviceOption(DialogRuntime)
 
   return try sync(() =>
-      showDialogElement(element, options, maybeDialogRuntime))
+    showDialogElement(element, options, maybeDialogRuntime)
+  )
 }
 
 /**

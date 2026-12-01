@@ -27,6 +27,7 @@ import {
 import type { VNode } from '../../snabbdom/vnode.ts'
 import { tagNameFromSelector } from '../../tagName.ts'
 import { invariant } from '../../invariant.ts'
+import { getUnsafe } from '../../throwingCalls.ts'
 
 /** Extra attributes appended to the serialized root element, used by
  *  `renderToString` to stamp the hydration marker without threading
@@ -648,7 +649,7 @@ const scheduleContent = (
     for (let index = children.length - 1; index >= 0; index--) {
       workStack.push({
         _tag: 'VisitNode',
-        node: EffectArray.getUnsafe(children, index),
+        node: getUnsafe(children, index),
         selectValue: childSelectValue,
       })
     }

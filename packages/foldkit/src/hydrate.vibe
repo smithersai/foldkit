@@ -34,6 +34,7 @@ import { h, toVNode } from './snabbdom/index.ts'
 import { tagNameFromSelector } from './tagName.ts'
 import { dedupeSharedVNodes, patch } from './vdom.vibe'
 import { invariant } from './invariant.ts'
+import { stringifyJson } from './throwingCalls.ts'
 
 // NOTE: the differ only knows the page through the `elm` pointers on its
 // vnodes; `patch` never queries the document. On a server-rendered page the
@@ -381,7 +382,7 @@ export const __elementSignature = (element: Element, vnode: VNode): string => {
 
   const classes = Array.from(element.classList).sort()
 
-  return JSON.stringify({ attributes, properties, classes, styles })
+  return stringifyJson({ attributes, properties, classes, styles })
 }
 
 // NOTE: reconcile stale server DOM against the client's first render by

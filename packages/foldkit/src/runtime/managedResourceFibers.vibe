@@ -26,42 +26,44 @@ export const forkManagedResourceFibers = effect <Model, Message>({
     maybeMessage: Option<Message>,
   ) => void!!
 }>): void!! => {
-  const maybeRequirementsToLifecycle = (
-    config: ManagedResourceConfig<Model, Message>,
-    resourceRef: Ref<Option<unknown>>,
-  ): (maybeRequirements: unknown) => Stream<Message> =>
-  (maybeRequirements: unknown): Stream<Message> => {
-    if (
-      Option.isOption(maybeRequirements) && Option.isNone(maybeRequirements)
-    ) {
-      return Stream.empty
-    }
+  const maybeRequirementsToLifecycle =
+    (
+      config: ManagedResourceConfig<Model, Message>,
+      resourceRef: Ref<Option<unknown>>,
+    ): (maybeRequirements: unknown) => Stream<Message> =>
+    (maybeRequirements: unknown): Stream<Message> => {
+      if (
+        Option.isOption(maybeRequirements) && Option.isNone(maybeRequirements)
+      ) {
+        return Stream.empty
+      }
 
-    const requirements = Option.isOption(maybeRequirements)
-      ? Option.getOrThrow(maybeRequirements)
-      : maybeRequirements
+      const requirements =
+        Option.isOption(maybeRequirements) && Option.isSome(maybeRequirements)
+          ? maybeRequirements.value
+          : maybeRequirements
 
-    const acquire = effect {
-      const value = try config.acquire(requirements)
-      try Ref.set(resourceRef, Option.some(value))
-      return value
-    }
+      const acquire = effect {
+        const value = try config.acquire(requirements)
+        try Ref.set(resourceRef, Option.some(value))
+        return value
+      }
 
-    const release = effect (value: unknown): void!! => {
-      try Effect.catchCause(config.release(value), effect () => {})
-      try Ref.set(resourceRef, Option.none())
-      const message = try sync(() => config.onReleased())
-      try enqueueMessageEffect(message)
-    }
+      const release = effect (value: unknown): void!! => {
+        try Effect.catchCause(config.release(value), effect () => {})
+        try Ref.set(resourceRef, Option.none())
+        const message = try sync(() => config.onReleased())
+        try enqueueMessageEffect(message)
+      }
 
-    return Stream.scoped(
-      Stream.fromEffect(Effect.acquireRelease(acquire, release)),
-    )
-      .flatMap(value =>
-        Stream.concat(Stream.make(config.onAcquired(value)), Stream.never)
+      return Stream.scoped(
+        Stream.fromEffect(Effect.acquireRelease(acquire, release)),
       )
-      .catch(error => Stream.make(config.onAcquireError(error)))
-  }
+        .flatMap(value =>
+          Stream.concat(Stream.make(config.onAcquired(value)), Stream.never)
+        )
+        .catch(error => Stream.make(config.onAcquireError(error)))
+    }
 
   for concurrent (const { config, ref: resourceRef } of managedResourceRefs) {
     const modelSubscription = try effect {

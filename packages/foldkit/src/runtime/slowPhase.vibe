@@ -2,6 +2,7 @@ import { Array as EffectArray, Option, Schema } from 'effect'
 import { nowMilliseconds, warnSlowPhase } from './slowPhase.platform.ts'
 
 import type { Visibility } from './visibility.vibe'
+import { toFixed } from '../throwingCalls.ts'
 
 /** Context provided when view construction exceeds its configured time budget. */
 export type SlowViewContext<Model, Message> = Readonly<{
@@ -210,8 +211,10 @@ export const reportSlowPhase = <Context>(
 
 const messageTag = (rawMessage: unknown): string =>
   do {
-    const maybeTag = Option.liftPredicate(rawMessage, value =>
-      Predicate.isObject(value))
+    const maybeTag = Option.liftPredicate(
+      rawMessage,
+      value => Predicate.isObject(value),
+    )
       .flatMap(Record.get('_tag'))
     const stringifyTag = String
     match (maybeTag) {
@@ -244,7 +247,7 @@ export const defaultSlowCallback = (
   context: SlowContext<unknown, unknown>,
 ): void => {
   const { durationMs, thresholdMs: budget } = context
-  const duration = durationMs.toFixed(1)
+  const duration = toFixed(durationMs, 1)
 
   const summary = match (context) {
     when { _tag: "View", let message }:
