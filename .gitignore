@@ -22,4 +22,10 @@ dist-test
 
 # Declaration sidecars that vibelang writes beside each .vibe module
 *.d.vibe.ts
+.vibelang-sidecar-*.owner
+# Forwarding declarations (x.d.ts beside x.vibe) that vibelang writes for stock TypeScript tools
+*.d.ts
+!vite-env.d.ts
+!env.d.ts
+!/packages/markdown/content.d.ts
 .vibelang-toolchain/

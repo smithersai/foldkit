@@ -14,12 +14,12 @@
     "@effect/platform-node": "4.1.1",
     "@typing-game/shared": "workspace:*",
     "effect": "4.1.1",
-    "vibelang-runtime": "file:../../../.vibelang-toolchain/vibelang-runtime-0.0.13.tgz"
+    "vibelang-runtime": "file:../../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz"
   },
   "devDependencies": {
     "@types/node": "26.4.0",
     "typescript": "^7.0.2",
-    "vibelang": "file:../../../.vibelang-toolchain/vibelang-0.0.13.tgz",
+    "vibelang": "file:../../../.vibelang-toolchain/vibelang-0.0.15.tgz",
     "fast-check": "^4.10.2"
   }
 }
