@@ -1057,7 +1057,13 @@ const SaveThemePreference = Command.define('SaveThemePreference', {
       provide BrowserKeyValueStore.layerLocalStorage {
         return (effect {
           const store = try KeyValueStore.KeyValueStore
-          try store.set(THEME_STORAGE_KEY, JSON.stringify(preference))
+          const encodedPreference = try Effect.orDie(
+            Effect.try({
+              try: () => JSON.stringify(preference),
+              catch: cause => cause,
+            }),
+          )
+          try store.set(THEME_STORAGE_KEY, encodedPreference)
           return Message.CompletedSaveThemePreference()
         }) catch effect () => {
           return Message.CompletedSaveThemePreference()

@@ -1,8 +1,9 @@
 import { Array as Arr, pipe } from 'effect'
 
 import type { TypeDocItem, TypeDocSignature, TypeDocType } from './typedoc.vibe'
+import { repeatString, stringifyJson } from '../../throwingCalls.ts'
 
-const indent = (depth: number): string => '  '.repeat(depth)
+const indent = (depth: number): string => repeatString('  ', depth)
 
 /** Map from a reflection fingerprint to the qualified type name to render in
  * its place. The fingerprint identifies a Schema-derived struct by its sorted
@@ -136,7 +137,7 @@ const formatType = (
     };
     when { type: 'literal' }: do {
       const { value } = type
-      JSON.stringify(value)
+      stringifyJson(value)
     };
     when { type: 'reference' }: do {
       const { name, typeArguments } = type

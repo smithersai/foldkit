@@ -8,6 +8,7 @@ import {
 import { findBySlug } from '../src/page/example/meta.vibe'
 import { type AppRoute } from '../src/route.vibe'
 import { blogPosts } from './blogPosts.vibe'
+import { getOrThrowWith } from '../src/throwingCalls.ts'
 
 // PAGE METADATA
 
@@ -493,7 +494,7 @@ export const routeToMetadata = (
     };
     when { _tag: 'BlogPost' }: do {
       const { postSlug } = route
-      const { frontmatter } = Option.getOrThrowWith(
+      const { frontmatter } = getOrThrowWith(
         Arr.findFirst(blogPosts, ({ slug }) => slug === postSlug),
         () =>
           new Error(
@@ -504,7 +505,7 @@ export const routeToMetadata = (
     };
     when { _tag: 'ExampleDetail' }: do {
       const { exampleSlug } = route
-      const example = Option.getOrThrowWith(
+      const example = getOrThrowWith(
         findBySlug(exampleSlug),
         () =>
           new Error(
@@ -515,7 +516,7 @@ export const routeToMetadata = (
     };
     when { _tag: 'Playground' }: do {
       const { exampleSlug } = route
-      const example = Option.getOrThrowWith(
+      const example = getOrThrowWith(
         findBySlug(exampleSlug),
         () =>
           new Error(

@@ -5,6 +5,7 @@ import { SITE_URL } from '../src/route.vibe'
 import { type BlogPostEntry } from './blogPosts.vibe'
 import { SECTION_ORDER } from './markdown.vibe'
 import { type PageMetadata } from './metadata.vibe'
+import { encodeUriComponent } from '../src/throwingCalls.ts'
 
 // CONSTANTS
 
@@ -45,7 +46,7 @@ export const apiPageUrl = (urlPath: string): string => {
   const pagePath = urlPath === '/' ? 'index' : urlPath.slice(1)
 
   return `${SITE_URL}${API_BASE_PATH}/page.json?path=${
-    encodeURIComponent(pagePath)
+    encodeUriComponent(pagePath)
   }`
 }
 

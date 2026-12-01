@@ -25,18 +25,19 @@ import {
   type PageMetadata,
   routeToMetadata,
 } from './metadata.vibe'
+import { runSyncOrThrow, stringifyJson } from '../src/throwingCalls.ts'
 
 error OgImageError { message: string }
 
 // LOGO
 
-const paths = Effect.runSync(effect {
+const paths = runSyncOrThrow(effect {
   provide NodePath.layer {
     return try Path.Path
   }
 })
 
-const SCRIPT_DIRECTORY = Effect.runSync(effect {
+const SCRIPT_DIRECTORY = runSyncOrThrow(effect {
   const moduleUrl = try Effect.sync(() => new URL(import.meta.url))
   const moduleFile = try Effect.orDie(paths.fromFileUrl(moduleUrl))
   return paths.dirname(moduleFile)
@@ -317,32 +318,36 @@ const renderSatoriOgImage = effect (
 // NOTE: a failed render fails the whole prerender on purpose. The page's meta
 // tags point at this file unconditionally, so shipping without it would ship
 // an og:image URL that 404s.
-const renderOgImage = (
-  fonts: Array<Font>,
-  ogDir: string,
-  routeToUrlPath: (route: AppRoute) => string,
-  resolveApiModuleName: ApiModuleNameResolver,
-  browser: Browser,
-) =>
-effect (route: AppRoute) => {
-  const slug = urlPathToSlug(routeToUrlPath(route))
-  return (effect {
-    const png = match (maybeRouteCover(route)) {
-      when { _tag: 'None' }: try renderSatoriOgImage(
-        fonts,
-        routeToMetadata(route, resolveApiModuleName),
-      );
-      when { _tag: 'Some', let value }: try renderCoverOgImage(browser, value);
+const renderOgImage =
+  (
+    fonts: Array<Font>,
+    ogDir: string,
+    routeToUrlPath: (route: AppRoute) => string,
+    resolveApiModuleName: ApiModuleNameResolver,
+    browser: Browser,
+  ) =>
+  effect (route: AppRoute) => {
+    const slug = urlPathToSlug(routeToUrlPath(route))
+    return (effect {
+      const png = match (maybeRouteCover(route)) {
+        when { _tag: 'None' }: try renderSatoriOgImage(
+          fonts,
+          routeToMetadata(route, resolveApiModuleName),
+        );
+        when { _tag: 'Some', let value }: try renderCoverOgImage(
+          browser,
+          value,
+        );
+      }
+      const fs = try FileSystem.FileSystem
+      try fs.writeFile(paths.resolve(ogDir, `${slug}.png`), png)
+      try Console.log(`  ✓ og/${slug}.png`)
+    }) catch effect (error) => {
+      throw new OgImageError({
+        message: `og/${slug}.png failed to render: ${globalThis.String(error)}`,
+      })
     }
-    const fs = try FileSystem.FileSystem
-    try fs.writeFile(paths.resolve(ogDir, `${slug}.png`), png)
-    try Console.log(`  ✓ og/${slug}.png`)
-  }) catch effect (error) => {
-    throw new OgImageError({
-      message: `og/${slug}.png failed to render: ${globalThis.String(error)}`,
-    })
   }
-}
 
 export const generateOgImages = effect (
   routes: ReadonlyArray<AppRoute>,
@@ -455,7 +460,7 @@ const WEBSITE_SCHEMA = {
 }
 
 const jsonLdTag = (schema: Record<string, unknown>): string =>
-  `<script type="application/ld+json">${JSON.stringify(schema)}</script>`
+  `<script type="application/ld+json">${stringifyJson(schema)}</script>`
 
 const HOMEPAGE_JSON_LD = [
   jsonLdTag(ORGANIZATION_SCHEMA),

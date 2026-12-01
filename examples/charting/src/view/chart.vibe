@@ -99,14 +99,13 @@ const mountChart = (
     return (effect {
       const host = try sync(() => htmlElementOrUndefined(element))
       if (host === undefined) {
-        try sync(
-          (queue, make) =>
-            Queue.offerUnsafe(
-              queue,
-              make({ reason: 'Chart host is not an HTMLElement.' }),
-            ),
-          queue,
-          Message.FailedMountChart,
+        try sync(() =>
+          Queue.offerUnsafe(
+            queue,
+            Message.FailedMountChart({
+              reason: 'Chart host is not an HTMLElement.',
+            }),
+          )
         )
         return try Effect.never
       }
@@ -121,19 +120,14 @@ const mountChart = (
       )
       setChart(hostId, chart)
       try observeChartResizeAndClickEvents(host, chart, queue)
-      try sync(
-        (queue, make, hostId) => Queue.offerUnsafe(queue, make({ hostId })),
-        queue,
-        Message.SucceededMountChart,
-        hostId,
+      try sync(() =>
+        Queue.offerUnsafe(queue, Message.SucceededMountChart({ hostId }))
       )
       return try Effect.never
     }) catch effect (error) => {
-      try sync(
-        (queue, make, reason) => Queue.offerUnsafe(queue, make({ reason })),
-        queue,
-        Message.FailedMountChart,
-        error.message,
+      const reason = error.message
+      try sync(() =>
+        Queue.offerUnsafe(queue, Message.FailedMountChart({ reason }))
       )
     }
   })
@@ -214,10 +208,12 @@ export const chartStatusView = (
   model: Model,
   h: HtmlBuilder<Message>,
 ): Html => match (model.maybeChartError) {
-  when Option.None: h.div([h.Class('text-xs font-medium text-emerald-700')], [
-    'Chart ready',
-  ]);
-  when Option.Some(let error): h.div([
-    h.Class('max-w-md text-xs font-medium text-rose-700'),
-  ], [error]);
+  when Option.None: h.div(
+    [h.Class('text-xs font-medium text-emerald-700')],
+    ['Chart ready'],
+  );
+  when Option.Some(let error): h.div(
+    [h.Class('max-w-md text-xs font-medium text-rose-700')],
+    [error],
+  );
 }

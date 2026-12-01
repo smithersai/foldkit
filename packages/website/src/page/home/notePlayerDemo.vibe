@@ -18,6 +18,7 @@ import { Button, Input, RadioGroup } from '@foldkit/ui'
 
 import { Icon } from '../../icon/index.ts'
 import * as DemoView from '../demoView.ts'
+import { getUnsafe } from '../../throwingCalls.ts'
 
 error AudioContextUnavailable { message: string }
 
@@ -200,7 +201,7 @@ const enterNoteCommandPhase = (
   }),
   commands: [
     PlayNote({
-      note: Arr.getUnsafe(noteSequence, noteIndex),
+      note: getUnsafe(noteSequence, noteIndex),
       duration: model.noteDuration,
       noteIndex,
     }),
@@ -328,7 +329,7 @@ export const update = (model: Model, message: Message) =>
             commands: [DelayAdvancePhase({ generation: nextGeneration })],
           })
         };
-        default: ({ model });
+        default: { model };
       },
 
     ClickedStop: () => ({
@@ -365,65 +366,65 @@ export const update = (model: Model, message: Message) =>
       }
 
       return match (model.highlightPhase) {
-        when 'PlayMessage': ({
+        when 'PlayMessage': {
           model: modifyFields(model, {
             highlightPhase: () => 'PlayUpdate',
           }),
           commands: [DelayAdvancePhase({ generation: generation })],
-        });
-        when 'PauseMessage': ({
+        };
+        when 'PauseMessage': {
           model: modifyFields(model, { highlightPhase: () => 'Idle' }),
-        });
-        when 'PlayUpdate': ({
+        };
+        when 'PlayUpdate': {
           model: modifyFields(model, {
             highlightPhase: () => 'PlayModel',
           }),
           commands: [DelayAdvancePhase({ generation: generation })],
-        });
+        };
         when 'PlayModel': match (model.playbackState) {
           when { _tag: 'Playing' }: do {
             const { noteSequence, currentNoteIndex } = model.playbackState
             enterNoteCommandPhase(model, noteSequence, currentNoteIndex)
           };
-          default: ({
+          default: {
             model: modifyFields(model, {
               highlightPhase: () => 'Idle',
             }),
-          });
+          };
         };
-        when 'NoteMessage': ({
+        when 'NoteMessage': {
           model: modifyFields(model, {
             highlightPhase: () => 'NoteUpdate',
           }),
           commands: [DelayAdvancePhase({ generation: generation })],
-        });
-        when 'NoteUpdate': ({
+        };
+        when 'NoteUpdate': {
           model: modifyFields(model, {
             highlightPhase: () => 'NoteModel',
           }),
           commands: [DelayAdvancePhase({ generation: generation })],
-        });
+        };
         when 'NoteModel': match (model.playbackState) {
           when { _tag: 'Playing' }: do {
             const { noteSequence, currentNoteIndex } = model.playbackState
             const nextIndex = Num.increment(currentNoteIndex)
             match (nextIndex >= noteSequence.length) {
-              when true: ({
+              when true: {
                 model: modifyFields(model, {
                   playbackState: () => PlaybackState.Idle(),
                   highlightPhase: () => 'Idle',
                 }),
-              });
+              };
               when false: enterNoteCommandPhase(model, noteSequence, nextIndex);
             }
           };
-          default: ({
+          default: {
             model: modifyFields(model, {
               highlightPhase: () => 'Idle',
             }),
-          });
+          };
         };
-        when 'Idle' or 'NoteCommand': ({ model });
+        when 'Idle' or 'NoteCommand': { model };
       }
     },
 

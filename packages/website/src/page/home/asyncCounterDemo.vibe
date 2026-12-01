@@ -9,6 +9,7 @@ import demoCodeHtml from 'virtual:counter-demo-code'
 import { Button } from '@foldkit/ui'
 
 import * as DemoView from '../demoView.ts'
+import { durationFromInput } from '../../throwingCalls.ts'
 
 // CONSTANTS
 
@@ -110,7 +111,7 @@ export const update = (model: Model, message: Message) =>
         commands: [
           DelayAdvancePhase({
             generation: nextModel.generation,
-            duration: Duration.fromInputUnsafe(PHASE_DURATION),
+            duration: durationFromInput(PHASE_DURATION),
           }),
         ],
       }
@@ -130,7 +131,7 @@ export const update = (model: Model, message: Message) =>
         commands: [
           DelayAdvancePhase({
             generation: nextModel.generation,
-            duration: Duration.fromInputUnsafe(PHASE_DURATION),
+            duration: durationFromInput(PHASE_DURATION),
           }),
         ],
       }
@@ -148,7 +149,7 @@ export const update = (model: Model, message: Message) =>
         commands: [
           DelayAdvancePhase({
             generation: nextModel.generation,
-            duration: Duration.fromInputUnsafe(PHASE_DURATION),
+            duration: durationFromInput(PHASE_DURATION),
           }),
         ],
       }
@@ -159,90 +160,90 @@ export const update = (model: Model, message: Message) =>
         return { model }
       } else {
         return match (model.phase) {
-          when 'IncrementMessage': ({
+          when 'IncrementMessage': {
             model: modifyFields(model, {
               phase: () => 'IncrementUpdate',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'IncrementUpdate': ({
+          };
+          when 'IncrementUpdate': {
             model: modifyFields(model, {
               phase: () => 'IncrementModel',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'IncrementModel': ({
+          };
+          when 'IncrementModel': {
             model: modifyFields(model, { phase: () => 'Idle' }),
-          });
-          when 'DurationMessage': ({
+          };
+          when 'DurationMessage': {
             model: modifyFields(model, {
               phase: () => 'DurationUpdate',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'DurationUpdate': ({
+          };
+          when 'DurationUpdate': {
             model: modifyFields(model, {
               phase: () => 'DurationModel',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'DurationModel': ({
+          };
+          when 'DurationModel': {
             model: modifyFields(model, { phase: () => 'Idle' }),
-          });
-          when 'ResetMessage': ({
+          };
+          when 'ResetMessage': {
             model: modifyFields(model, { phase: () => 'ResetUpdate' }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'ResetUpdate': ({
+          };
+          when 'ResetUpdate': {
             model: modifyFields(model, {
               phase: () => 'ResetCommand',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(
+                duration: durationFromInput(
                   `${clampResetSeconds(model.resetDuration)} seconds`,
                 ),
               }),
             ],
-          });
-          when 'ResetCommand': ({
+          };
+          when 'ResetCommand': {
             model: modifyFields(model, {
               phase: () => 'ResetCommandMessage',
             }),
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'ResetCommandMessage': ({
+          };
+          when 'ResetCommandMessage': {
             model: modifyFields(model, {
               phase: () => 'ResetCommandUpdate',
               messageLog: prependToLog('CompletedDelayReset'),
@@ -250,11 +251,11 @@ export const update = (model: Model, message: Message) =>
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'ResetCommandUpdate': ({
+          };
+          when 'ResetCommandUpdate': {
             model: modifyFields(model, {
               count: () => 0,
               isResetting: () => false,
@@ -263,14 +264,14 @@ export const update = (model: Model, message: Message) =>
             commands: [
               DelayAdvancePhase({
                 generation,
-                duration: Duration.fromInputUnsafe(PHASE_DURATION),
+                duration: durationFromInput(PHASE_DURATION),
               }),
             ],
-          });
-          when 'ResetModel': ({
+          };
+          when 'ResetModel': {
             model: modifyFields(model, { phase: () => 'Idle' }),
-          });
-          when 'Idle': ({ model });
+          };
+          when 'Idle': { model };
         }
       }
     },

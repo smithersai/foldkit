@@ -130,9 +130,9 @@ export const FlyTo = Command.define('FlyTo', {
     return effect {
       // sync executes this callback as plain TypeScript against MapLibre.
       return try sync(() => {
-          map.flyTo({ center: [lng, lat], zoom, essential: true })
-          return Message.SucceededFlyTo()
-        })
+        map.flyTo({ center: [lng, lat], zoom, essential: true })
+        return Message.SucceededFlyTo()
+      })
     }
   },
 })
@@ -235,7 +235,7 @@ export const update = (model: Model, message: Message) =>
       { locationId },
     ) =>
       match (findLocation(model, locationId)) {
-        when Option.None: ({ model });
+        when Option.None: { model };
         when Option.Some(let matchedOptionValue): do {
           const { lng, lat } = matchedOptionValue
           ;({
@@ -384,9 +384,9 @@ const listenToMapMovesAndMarkerClicks = effect (
       effect {
         // sync executes this teardown callback as plain TypeScript.
         try sync(() => {
-            map.off('moveend', onMoveEnd)
-            container.removeEventListener('click', onContainerClick)
-          })
+          map.off('moveend', onMoveEnd)
+          container.removeEventListener('click', onContainerClick)
+        })
       },
   )
 }
@@ -397,7 +397,7 @@ const mountMap = (
 ): Stream<MountMapMessage, never, never> =>
   Stream.callback<MountMapMessage>(effect (queue) => {
     return (effect {
-      const host = try sync(asHtmlElement, element)
+      const host = try sync(() => asHtmlElement(element))
       if (host === null) {
         Queue.offerUnsafe(
           queue,
@@ -628,7 +628,7 @@ const footerView = (model: Model, h: HtmlBuilder<Message>): Html => {
         h,
       ),
       match (model.maybeUserLocation) {
-        when Option.None: (h.empty);
+        when Option.None: h.empty;
         when Option.Some(let matchedOptionValue): do {
           const { lng, lat } = matchedOptionValue
           h.p(
@@ -659,8 +659,8 @@ const mapErrorBannerView = (
   maybeReason: Option<string>,
   h: HtmlBuilder<Message>,
 ): Html => match (maybeReason) {
-  when Option.None: (h.empty);
-  when Option.Some(let reason): (h.div(
+  when Option.None: h.empty;
+  when Option.Some(let reason): h.div(
     [
       h.AriaLabel('Map failed to load'),
       h.Class(
@@ -671,15 +671,15 @@ const mapErrorBannerView = (
       h.div([h.Class('font-semibold mb-0.5')], ['Could not load the map.']),
       h.div([h.Class('text-xs text-rose-700')], [reason]),
     ],
-  ));
+  );
 }
 
 const boundsBadgeView = (
   maybeBounds: Option<Bounds>,
   h: HtmlBuilder<Message>,
 ): Html => match (maybeBounds) {
-  when Option.None: (h.empty);
-  when Option.Some(let bounds): (h.div(
+  when Option.None: h.empty;
+  when Option.Some(let bounds): h.div(
     [
       h.Class(
         'absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm rounded-md shadow-sm px-3 py-2 text-xs font-mono text-slate-700 border border-slate-200',
@@ -691,7 +691,7 @@ const boundsBadgeView = (
       h.div([], [`E ${toFixed(bounds.east, 2)}`]),
       h.div([], [`W ${toFixed(bounds.west, 2)}`]),
     ],
-  ));
+  );
 }
 
 const geolocateOverlayView = (

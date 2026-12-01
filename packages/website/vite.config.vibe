@@ -43,9 +43,10 @@ import {
   runnableExampleSlugs,
 } from './src/page/example/meta.vibe'
 import { shikiDarkTheme, shikiLightTheme } from './src/shikiTheme.ts'
+import { runSyncOrThrow } from './src/throwingCalls.ts'
 
 const moduleUrl = new URL(import.meta.url)
-const { paths, moduleDirectory } = Effect.runSync(effect {
+const { paths, moduleDirectory } = runSyncOrThrow(effect {
   provide NodePath.layer {
     const paths = try Path.Path
     const moduleFile = try Effect.orDie(paths.fromFileUrl(moduleUrl))
@@ -361,91 +362,96 @@ const prependDescription = (
   }\n${code}`;
 }
 
-const functionEntries = (namedSchemas: NamedSchemas) =>
-(
-  prefix: string,
-  item: TypeDocItem,
-): ReadonlyArray<readonly [string, string]> => {
-  const buildSignature = buildFunctionSignatureString(namedSchemas)
-  return item.signatures
-    .filter(Arr.isReadonlyArrayNonEmpty)
-    .match({
-      onNone: () => [],
-      onSome: (signatures) => [
-        [
-          `function-${prefix}${item.name}`,
-          prependDescription(
-            pipe(
-              signatures,
-              Arr.map(
-                (signature) => `declare function _${buildSignature(signature)}`,
+const functionEntries =
+  (namedSchemas: NamedSchemas) =>
+  (
+    prefix: string,
+    item: TypeDocItem,
+  ): ReadonlyArray<readonly [string, string]> => {
+    const buildSignature = buildFunctionSignatureString(namedSchemas)
+    return item.signatures
+      .filter(Arr.isReadonlyArrayNonEmpty)
+      .match({
+        onNone: () => [],
+        onSome: (signatures) => [
+          [
+            `function-${prefix}${item.name}`,
+            prependDescription(
+              pipe(
+                signatures,
+                Arr.map(
+                  (signature) =>
+                    `declare function _${buildSignature(signature)}`,
+                ),
+                Arr.join('\n\n'),
               ),
-              Arr.join('\n\n'),
+              signatureDescription(item),
             ),
-            signatureDescription(item),
-          ),
-        ] as const,
-      ],
-    })
-}
+          ] as const,
+        ],
+      })
+  }
 
 const isExtractedTypeAlias = (item: TypeDocItem): boolean =>
   Option.exists(item.type, ({ type }) => type === 'query')
 
-const typeAliasEntries = (namedSchemas: NamedSchemas) =>
-(
-  prefix: string,
-  item: TypeDocItem,
-): ReadonlyArray<readonly [string, string]> => {
-  if (isExtractedTypeAlias(item)) {
-    return []
+const typeAliasEntries =
+  (namedSchemas: NamedSchemas) =>
+  (
+    prefix: string,
+    item: TypeDocItem,
+  ): ReadonlyArray<readonly [string, string]> => {
+    if (isExtractedTypeAlias(item)) {
+      return []
+    }
+    const tsString = match (item.type) {
+      when { _tag: "None" }: `type ${item.name} = ${
+        typeDefFromChildren(item.children, namedSchemas)
+      }`;
+      when { _tag: "Some", value: let optionValue1 }: do {
+        void optionValue1
+        ;`type ${item.name} = ${typeToString(item.type, 0, namedSchemas)}`
+      };
+    }
+    return [
+      [
+        `type-${prefix}${item.name}`,
+        prependDescription(tsString, itemDescription(item)),
+      ] as const,
+    ]
   }
-  const tsString = match (item.type) {
-    when { _tag: "None" }: `type ${item.name} = ${
-      typeDefFromChildren(item.children, namedSchemas)
-    }`;
-    when { _tag: "Some", value: let optionValue1 }: do {
-      void optionValue1
-      ;`type ${item.name} = ${typeToString(item.type, 0, namedSchemas)}`
-    };
-  }
-  return [
+
+const interfaceEntries =
+  (namedSchemas: NamedSchemas) =>
+  (
+    prefix: string,
+    item: TypeDocItem,
+  ): ReadonlyArray<readonly [string, string]> => [
     [
-      `type-${prefix}${item.name}`,
-      prependDescription(tsString, itemDescription(item)),
+      `interface-${prefix}${item.name}`,
+      prependDescription(
+        `interface ${item.name} ${
+          typeDefFromChildren(item.children, namedSchemas)
+        }`,
+        itemDescription(item),
+      ),
     ] as const,
   ]
-}
 
-const interfaceEntries = (namedSchemas: NamedSchemas) =>
-(
-  prefix: string,
-  item: TypeDocItem,
-): ReadonlyArray<readonly [string, string]> => [
-  [
-    `interface-${prefix}${item.name}`,
-    prependDescription(
-      `interface ${item.name} ${
-        typeDefFromChildren(item.children, namedSchemas)
-      }`,
-      itemDescription(item),
-    ),
-  ] as const,
-]
-
-const variableEntries = (namedSchemas: NamedSchemas) =>
-(
-  prefix: string,
-  item: TypeDocItem,
-): ReadonlyArray<readonly [string, string]> => [
-  [
-    `const-${prefix}${item.name}`,
-    prependDescription(
-      `const ${item.name}: ${typeToString(item.type, 0, namedSchemas)}`,
-      itemDescription(item),
-    ),
-  ] as const,
-]
+const variableEntries =
+  (namedSchemas: NamedSchemas) =>
+  (
+    prefix: string,
+    item: TypeDocItem,
+  ): ReadonlyArray<readonly [string, string]> => [
+    [
+      `const-${prefix}${item.name}`,
+      prependDescription(
+        `const ${item.name}: ${typeToString(item.type, 0, namedSchemas)}`,
+        itemDescription(item),
+      ),
+    ] as const,
+  ]
 
 const itemToEntries = (namedSchemas: NamedSchemas) => {
   const fnEntries = functionEntries(namedSchemas)

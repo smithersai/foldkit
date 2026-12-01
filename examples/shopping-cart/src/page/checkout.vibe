@@ -6,6 +6,7 @@ import { Button, Textarea } from '@foldkit/ui'
 import { Cart } from '../domain/index.ts'
 import { Message } from '../main.vibe'
 import { cartRouter, productsRouter } from '../route.vibe'
+import { toFixed } from '../throwingCalls.ts'
 
 // VIEW
 
@@ -112,7 +113,8 @@ export const view = (
                           [h.Class('font-medium')],
                           [
                             `$${
-                              (cartItem.item.price * cartItem.quantity).toFixed(
+                              toFixed(
+                                cartItem.item.price * cartItem.quantity,
                                 2,
                               )
                             }`,
@@ -136,8 +138,14 @@ export const view = (
                   [],
                   [
                     `$${
-                      cart.reduce((total, item) =>
-                        total + item.item.price * item.quantity, 0).toFixed(2)
+                      toFixed(
+                        cart.reduce(
+                          (total, item) =>
+                            total + item.item.price * item.quantity,
+                          0,
+                        ),
+                        2,
+                      )
                     }`,
                   ],
                 ),

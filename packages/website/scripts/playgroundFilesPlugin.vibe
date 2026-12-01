@@ -6,6 +6,7 @@ import {
   transformTsConfig,
   type TsConfig,
 } from './playgroundManifest.ts'
+import { runSyncOrThrow } from '../src/throwingCalls.ts'
 export { PLAYGROUND_DEPENDENCY_OVERRIDES } from './playgroundManifest.ts'
 import { Array as Arr } from 'effect'
 import type { Plugin } from 'vite'
@@ -17,12 +18,12 @@ import {
 } from '../../../scripts/lib/workspace-packages.mjs'
 import { runnableExampleSlugs } from '../src/page/example/meta.vibe'
 
-const paths = Effect.runSync(effect {
+const paths = runSyncOrThrow(effect {
   provide NodePath.layer {
     return try Path.Path
   }
 })
-const SCRIPT_DIRECTORY = Effect.runSync(effect {
+const SCRIPT_DIRECTORY = runSyncOrThrow(effect {
   const moduleUrl = try Effect.sync(() => new URL(import.meta.url))
   const moduleFile = try Effect.orDie(paths.fromFileUrl(moduleUrl))
   return paths.dirname(moduleFile)

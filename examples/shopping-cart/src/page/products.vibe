@@ -8,6 +8,7 @@ import { Button, Input } from '@foldkit/ui'
 
 import { Cart, Item } from '../domain/index.ts'
 import { cartRouter, productsRouter } from '../route.vibe'
+import { toFixed } from '../throwingCalls.ts'
 
 // MODEL
 
@@ -164,7 +165,7 @@ export const view = Submodel.defineView<Model, Message, ViewInputs>(
                         ),
                         h.p(
                           [h.Class('text-gray-600')],
-                          [`$${product.price.toFixed(2)}`],
+                          [`$${toFixed(product.price, 2)}`],
                         ),
                       ],
                     ),

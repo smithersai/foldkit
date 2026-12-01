@@ -6,6 +6,7 @@ import { FileDrop } from '@foldkit/ui'
 
 import { Message } from '../message.vibe'
 import type { Model } from '../model.vibe'
+import { toFixed } from '../../../throwingCalls.ts'
 
 // DEMO CONTENT
 
@@ -36,9 +37,9 @@ const formatFileSize = (bytes: number): string => {
     return `${bytes} B`
   }
   if (bytes < BYTES_PER_MB) {
-    return `${(bytes / BYTES_PER_KB).toFixed(1)} KB`
+    return `${toFixed(bytes / BYTES_PER_KB, 1)} KB`
   }
-  return `${(bytes / BYTES_PER_MB).toFixed(1)} MB`
+  return `${toFixed(bytes / BYTES_PER_MB, 1)} MB`
 }
 
 // VIEW

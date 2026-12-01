@@ -3,6 +3,7 @@ import { Array as Arr, String as Str, pipe } from 'effect'
 
 import { PostFrontmatter } from './frontmatter.vibe'
 import { byDateThenSlugDescending } from './meta.vibe'
+import { decodeUnknownSync, getOrThrowWith } from '../../throwingCalls.ts'
 
 // POSTS
 
@@ -18,7 +19,8 @@ export type BlogPost = Readonly<{
   document: unknown
 }>
 
-const decodePostFrontmatter = Schema.decodeUnknownSync(PostFrontmatter)
+const decodePostFrontmatter = (input: unknown) =>
+  decodeUnknownSync(PostFrontmatter, input)
 
 const pathToSlug = (path: string): string =>
   pipe(path, Str.replace('./post/', ''), Str.replace(/\.md$/, ''))
@@ -32,7 +34,7 @@ const maybePostFrontmatter = (path: string): Option<{}> =>
 const toBlogPost = (path: string, document: unknown): BlogPost => ({
   slug: pathToSlug(path),
   frontmatter: decodePostFrontmatter(
-    Option.getOrThrowWith(
+    getOrThrowWith(
       maybePostFrontmatter(path),
       () => new Error(`Blog post ${path} has no frontmatter block.`),
     ),

@@ -46,12 +46,13 @@ import {
 } from './markdown.vibe'
 import { type ApiModuleNameResolver, routeToMetadata } from './metadata.vibe'
 import { generateOgImages, injectMetaTags } from './og-image.vibe'
+import { runSyncOrThrow } from '../src/throwingCalls.ts'
 
 error PrerenderError { message: string }
 
 // ROUTES
 
-const paths = Effect.runSync(effect {
+const paths = runSyncOrThrow(effect {
   provide NodePath.layer {
     return try Path.Path
   }
@@ -185,14 +186,16 @@ export const enumerateRoutes = (
   pipe(
     STATIC_ROUTES,
     EffectArray.appendAll(
-      EffectArray.map(apiModuleSlugs, (moduleSlug) =>
-        AppRoute.ApiModule({ moduleSlug })),
+      EffectArray.map(
+        apiModuleSlugs,
+        (moduleSlug) => AppRoute.ApiModule({ moduleSlug }),
+      ),
     ),
   )
 
 // PATHS
 
-const SCRIPT_DIR = Effect.runSync(effect {
+const SCRIPT_DIR = runSyncOrThrow(effect {
   const moduleUrl = try Effect.sync(() => new URL(import.meta.url))
   const moduleFile = try Effect.orDie(paths.fromFileUrl(moduleUrl))
   return paths.dirname(moduleFile)
@@ -341,67 +344,68 @@ const buildApiModuleNameResolver = (
     )
 }
 
-const prerenderRoute = (
-  serverEntry: typeof ServerEntry,
-  baseHtml: string,
-  resolveApiModuleName: ApiModuleNameResolver,
-) =>
-effect (route: AppRoute) => {
-  return (effect {
-    const urlPath = routeToUrlPath(route)
-    const outputPath = routeToOutputPath(route)
-    const outputFilePath = paths.resolve(DIST_DIR, outputPath)
+const prerenderRoute =
+  (
+    serverEntry: typeof ServerEntry,
+    baseHtml: string,
+    resolveApiModuleName: ApiModuleNameResolver,
+  ) =>
+  effect (route: AppRoute) => {
+    return (effect {
+      const urlPath = routeToUrlPath(route)
+      const outputPath = routeToOutputPath(route)
+      const outputFilePath = paths.resolve(DIST_DIR, outputPath)
 
-    const captured = try renderRoutePage(serverEntry, route)
-    const injectedHtml = try Effect.orDie(
-      Effect.try({
-        try: () =>
-          Server.injectIntoTemplate(
-            baseHtml,
-            captured.application,
-            { containerId: CONTAINER_ID },
-          ),
-        catch: error => error,
-      }),
-    )
-    const outputHtml = injectMetaTags(
-      injectedHtml,
-      route,
-      urlPath,
-      resolveApiModuleName,
-    )
-
-    const fs = try FileSystem.FileSystem
-    try fs.makeDirectory(paths.dirname(outputFilePath), {
-      recursive: true,
-    })
-    try fs.writeFileString(outputFilePath, outputHtml)
-
-    if (shouldExportMarkdown(route) && captured.markdown.length > 0) {
-      const markdownFilePath = paths.resolve(
-        DIST_DIR,
-        urlPathToMarkdownPath(urlPath),
+      const captured = try renderRoutePage(serverEntry, route)
+      const injectedHtml = try Effect.orDie(
+        Effect.try({
+          try: () =>
+            Server.injectIntoTemplate(
+              baseHtml,
+              captured.application,
+              { containerId: CONTAINER_ID },
+            ),
+          catch: error => error,
+        }),
       )
-      try fs.makeDirectory(paths.dirname(markdownFilePath), {
+      const outputHtml = injectMetaTags(
+        injectedHtml,
+        route,
+        urlPath,
+        resolveApiModuleName,
+      )
+
+      const fs = try FileSystem.FileSystem
+      try fs.makeDirectory(paths.dirname(outputFilePath), {
         recursive: true,
       })
-      try fs.writeFileString(markdownFilePath, captured.markdown)
-    }
+      try fs.writeFileString(outputFilePath, outputHtml)
 
-    try Console.log(`  ✓ ${urlPath}`)
-    return Option.some<PrerenderResult>({
-      route,
-      urlPath,
-      markdown: captured.markdown,
-      html: captured.application.html,
-    })
-  }) catch effect error => {
-    try Console.warn(
-      `  ✗ ${routeToUrlPath(route)}: ${globalThis.String(error)}`,
-    )
-    return Option.none<PrerenderResult>()
+      if (shouldExportMarkdown(route) && captured.markdown.length > 0) {
+        const markdownFilePath = paths.resolve(
+          DIST_DIR,
+          urlPathToMarkdownPath(urlPath),
+        )
+        try fs.makeDirectory(paths.dirname(markdownFilePath), {
+          recursive: true,
+        })
+        try fs.writeFileString(markdownFilePath, captured.markdown)
+      }
+
+      try Console.log(`  ✓ ${urlPath}`)
+      return Option.some<PrerenderResult>({
+        route,
+        urlPath,
+        markdown: captured.markdown,
+        html: captured.application.html,
+      })
+    }) catch effect error => {
+      try Console.warn(
+        `  ✗ ${routeToUrlPath(route)}: ${globalThis.String(error)}`,
+      )
+      return Option.none<PrerenderResult>()
+    }
   }
-}
 
 // PLAYGROUND SHELLS
 
@@ -729,7 +733,12 @@ const writeJsonDocument = effect (relativePath: string, document: unknown) => {
   try fs.makeDirectory(paths.dirname(filePath), { recursive: true })
   try fs.writeFileString(
     filePath,
-    `${JSON.stringify(document, null, 2)}\n`,
+    `${(try Effect.orDie(
+      Effect.try({
+        try: () => JSON.stringify(document, null, 2),
+        catch: cause => cause,
+      }),
+    ))}\n`,
   )
 }
 

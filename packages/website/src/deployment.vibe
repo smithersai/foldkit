@@ -1,5 +1,6 @@
 import { canaryCommit } from './deployment.env.ts'
 import { defineTaggedUnion } from 'foldkit/schema'
+import { decodeSync } from './throwingCalls.ts'
 
 export const Deployment = defineTaggedUnion({
   Production: {},
@@ -14,7 +15,7 @@ export const deploymentFromCanaryCommit = (
     return Deployment.Production()
   } else {
     return Deployment.Canary({
-      commit: Schema.decodeSync(Schema.NonEmptyString)(canaryCommit),
+      commit: decodeSync(Schema.NonEmptyString, canaryCommit),
     })
   }
 }

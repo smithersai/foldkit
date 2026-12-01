@@ -11,17 +11,18 @@ import {
   maybePostCover,
 } from '../src/page/blog/frontmatter.vibe'
 import { byDateThenSlugDescending } from '../src/page/blog/meta.vibe'
+import { runSyncOrThrow } from '../src/throwingCalls.ts'
 
 error BlogPostError { message: string }
 
 // COVER ASSETS
 
-const paths = Effect.runSync(effect {
+const paths = runSyncOrThrow(effect {
   provide NodePath.layer {
     return try Path.Path
   }
 })
-const SCRIPT_DIR = Effect.runSync(effect {
+const SCRIPT_DIR = runSyncOrThrow(effect {
   const moduleUrl = try Effect.sync(() => new URL(import.meta.url))
   const moduleFile = try Effect.orDie(paths.fromFileUrl(moduleUrl))
   return paths.dirname(moduleFile)
@@ -103,7 +104,12 @@ effect function readPostEntry(fileName: string) {
       message: `Blog post ${fileName} has no frontmatter block.`,
     });
   }
-  const frontmatter = try Effect.sync(() => decodePostFrontmatter(input))
+  const frontmatter = try Effect.orDie(
+    Effect.try({
+      try: () => decodePostFrontmatter(input),
+      catch: cause => cause,
+    }),
+  )
   const maybeCover = maybePostCover(frontmatter)
   const maybeCoverAsset = match (maybeCover) {
     when { _tag: 'None' }: Option.none<CoverAsset>();
