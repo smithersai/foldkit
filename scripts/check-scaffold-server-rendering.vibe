@@ -369,10 +369,8 @@ const stopForSignal = effect (signal: 'SIGINT' | 'SIGTERM') => {
   for concurrent (const host of [...activeHosts]) {
     try exit(stopHost(host))
   }
-  try sync(
-    (code: number) => exitProcess(code),
-    signal === 'SIGINT' ? 130 : 143,
-  )
+  const code = signal === 'SIGINT' ? 130 : 143
+  try sync(() => exitProcess(code))
 }
 
 const watchSignals = effect (
@@ -552,13 +550,16 @@ const openHydratedPage = effect (
       })()`)
       )
       throw new ScaffoldCheckError({
-        message: `${label} did not finish hydration: ${
-          JSON.stringify({
-            state,
-            diagnostics,
-            error: error instanceof Error ? error.message : String(error),
-          })
-        }`,
+        message: `${label} did not finish hydration: ${(try Effect.orDie(
+          Effect.try({
+            try: () => JSON.stringify({
+              state,
+              diagnostics,
+              error: error instanceof Error ? error.message : String(error),
+            }),
+            catch: cause => cause,
+          }),
+        ))}`,
       })
     }
 
@@ -595,13 +596,21 @@ const openHydratedPage = effect (
         && reading.rootIsConnected
         && reading.sentinelIsSame,
       `${label} rebuilt instead of adopting its parser-created DOM: `
-        + JSON.stringify(reading),
+        + (try Effect.orDie(
+          Effect.try({
+            try: () => JSON.stringify(reading),
+            catch: cause => cause,
+          }),
+        )),
     )
     try assertScaffold(
       reading.buildMarkerIsRemoved && !reading.bodyIsContained,
-      `${label} did not complete hydration normally: ${
-        JSON.stringify(reading)
-      }`,
+      `${label} did not complete hydration normally: ${(try Effect.orDie(
+        Effect.try({
+          try: () => JSON.stringify(reading),
+          catch: cause => cause,
+        }),
+      ))}`,
     )
     const opened: HydratedPage = { page, diagnostics }
     return opened
@@ -729,7 +738,12 @@ const prepareDependencyManifests = effect (workspaceDir: string) => {
     try fileSystem.makeDirectory(directory, { recursive: true })
     try fileSystem.writeFileString(
       path.join(directory, 'package.json'),
-      `${JSON.stringify(manifest, null, 2)}\n`,
+      `${(try Effect.orDie(
+        Effect.try({
+          try: () => JSON.stringify(manifest, null, 2),
+          catch: cause => cause,
+        }),
+      ))}\n`,
     )
   }
 
@@ -760,7 +774,9 @@ if (process.argv.length !== 3 || process.argv[2] !== 'install') {
   process.exit(1)
 }
 
-writeFileSync(${JSON.stringify(marker)}, '')
+writeFileSync(${(try Effect.orDie(
+    Effect.try({ try: () => JSON.stringify(marker), catch: cause => cause }),
+  ))}, '')
 `
 
   try fileSystem.makeDirectory(directory, { recursive: true })
@@ -802,10 +818,18 @@ const assertGeneratedDependencySpecs = effect (
       try assertScaffold(
         expected !== undefined && generatedDependencies[name] === expected,
         `the generated ${rendering.toUpperCase()} ${field} resolved ${name} `
-          + `to ${JSON.stringify(generatedDependencies[name])}, but the local `
-          + `release inputs require ${
-            JSON.stringify(expected)
-          }. The packed CLI `
+          + `to ${(try Effect.orDie(
+            Effect.try({
+              try: () => JSON.stringify(generatedDependencies[name]),
+              catch: cause => cause,
+            }),
+          ))}, but the local `
+          + `release inputs require ${(try Effect.orDie(
+            Effect.try({
+              try: () => JSON.stringify(expected),
+              catch: cause => cause,
+            }),
+          ))}. The packed CLI `
           + 'did not read its immutable dependency inputs.',
       )
     }
@@ -983,7 +1007,12 @@ const assertGeneratedHostPolicies = effect (origin: string) => {
       && options.body === ''
       && options.headers['allow'] === EXPECTED_ALLOW,
     'the generated SSR host did not forward OPTIONS to its entry: '
-      + JSON.stringify(options),
+      + (try Effect.orDie(
+        Effect.try({
+          try: () => JSON.stringify(options),
+          catch: cause => cause,
+        }),
+      )),
   )
   try log(
     'The generated SSR host refuses off-origin targets and missing assets, and forwards OPTIONS',

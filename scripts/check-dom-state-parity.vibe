@@ -13,6 +13,7 @@ import {
   isHtmlPropertyRepresentable,
   reflectedAttributeName,
 } from '../packages/foldkit/dist/domReflection.js'
+import { stringifyJson } from './throwingCalls.ts'
 
 // The state a served element is in, compared against the state the client puts
 // the same element in.
@@ -1169,7 +1170,7 @@ const main = effect () => {
       )
       const reflectionFailures = try Effect.promise(() =>
         page.evaluate<ReadonlyArray<string>>(
-          `${CHECK_REFLECTION_MATRIX}(${JSON.stringify(REFLECTION_MATRIX)})`,
+          `${CHECK_REFLECTION_MATRIX}(${stringifyJson(REFLECTION_MATRIX)})`,
         )
       )
       divergences.push(...reflectionFailures)
@@ -1196,7 +1197,7 @@ const main = effect () => {
         const comparison = try Effect.promise(() =>
           page.evaluate<Comparison>(
             `(${COMPARE})(${
-              JSON.stringify([
+              stringifyJson([
                 parityCase.html,
                 parityCase.selector,
                 parityCase.properties,
@@ -1226,8 +1227,18 @@ const main = effect () => {
           const fresh = comparison.fresh[key]
           if (served !== fresh) {
             divergences.push(
-              `${parityCase.name}: ${key} is ${JSON.stringify(served)} when `
-                + `served and ${JSON.stringify(fresh)} when built fresh`,
+              `${parityCase.name}: ${key} is ${(try Effect.orDie(
+                Effect.try({
+                  try: () => JSON.stringify(served),
+                  catch: cause => cause,
+                }),
+              ))} when `
+                + `served and ${(try Effect.orDie(
+                  Effect.try({
+                    try: () => JSON.stringify(fresh),
+                    catch: cause => cause,
+                  }),
+                ))} when built fresh`,
             )
           }
         }
