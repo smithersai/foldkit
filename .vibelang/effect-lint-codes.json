@@ -1,6 +1,6 @@
 {
-  "version": "0.0.13",
-  "source": "https://raw.githubusercontent.com/smithersai/vibelang/0af26a5fbc85b4fb596d1f44db8b0e2df21a5be6/docs/tools/lint-code-assignments.json",
+  "version": "0.0.15",
+  "source": "https://raw.githubusercontent.com/smithersai/vibelang/21ea99419129c76bb219dac6757f6efee3bca6cb/docs/tools/lint-code-assignments.json",
   "rules": {
     "floatingEffect": "EK3801",
     "abortControllerInEffect": "EK3802",

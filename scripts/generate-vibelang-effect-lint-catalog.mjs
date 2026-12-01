@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const version = '0.0.13'
+const version = '0.0.15'
 const source =
-  'https://raw.githubusercontent.com/smithersai/vibelang/0af26a5fbc85b4fb596d1f44db8b0e2df21a5be6/docs/tools/lint-code-assignments.json'
+  'https://raw.githubusercontent.com/smithersai/vibelang/21ea99419129c76bb219dac6757f6efee3bca6cb/docs/tools/lint-code-assignments.json'
 const input = process.argv[2]
 const response = input ? undefined : await fetch(source)
 if (response && !response.ok) {
