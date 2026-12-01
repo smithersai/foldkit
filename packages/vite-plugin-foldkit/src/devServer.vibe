@@ -284,7 +284,12 @@ const broadcastResponseToMcpClients = effect (
   state: State,
   frame: typeof ResponseFrame.Type,
 ) => {
-  const payload = encodeResponseFrameJson(frame)
+  const payload = try Effect.orDie(
+    Effect.try({
+      try: () => encodeResponseFrameJson(frame),
+      catch: cause => cause,
+    }),
+  )
   for (const client of state.mcpClients) {
     if (client.readyState === client.OPEN) {
       try Effect.orDie(
@@ -649,7 +654,12 @@ const acceptRelayUpgrades = effect (
   token: string,
   enqueue: (event: Event) => void,
 ): Relay!! => {
-  const wss = new WebSocketServer({ noServer: true })
+  const wss = try Effect.orDie(
+    Effect.try({
+      try: () => new WebSocketServer({ noServer: true }),
+      catch: cause => cause,
+    }),
+  )
   attachRelayHandlers(wss, enqueue)
   try Effect.orDie(
     Effect.try({
@@ -707,29 +717,29 @@ const acceptRelayUpgrades = effect (
 }
 
 const bindLoopbackHttpServer = effect (): Server!RelayBindFailed => {
-  return try callback<Server, RelayBindFailed, [string]>((host, resume) => {
+  return try callback<Server, RelayBindFailed>(resume => {
     const httpServer = createRelayHttpServer()
     const onBindFailed = (cause: Error) => {
       httpServer.close()
-      resume.fail(new RelayBindFailed({ maybePort: Option.none(), cause }))
+      resume(fail(new RelayBindFailed({ maybePort: Option.none(), cause })))
     }
 
     httpServer.once('error', onBindFailed)
 
-    httpServer.listen(0, host, () => {
+    httpServer.listen(0, RELAY_LOOPBACK_HOST, () => {
       httpServer.off('error', onBindFailed)
 
       httpServer.on('error', error => {
         reportRelayError('[foldkit:devTools] MCP relay error', error)
       })
 
-      resume(httpServer)
+      resume(succeed(httpServer))
     })
 
-    return () => {
+    return sync(() => {
       httpServer.close()
-    }
-  }, RELAY_LOOPBACK_HOST)
+    })
+  })
 }
 
 const bindLoopbackRelay = effect (
@@ -746,46 +756,36 @@ const bindStandaloneRelay = effect (
   id: string,
   enqueue: (event: Event) => void,
 ): Relay!RelayBindFailed => {
-  return try callback<
-    Relay,
-    RelayBindFailed,
-    [number, string, string, string, (wss: WebSocketServer) => void]
-  >(
-    (port, id, host, noBoundPort, attach, resume) => {
-      const wss = new WebSocketServer({ port })
-      attach(wss)
+  return try callback<Relay, RelayBindFailed>(resume => {
+    const wss = new WebSocketServer({ port })
+    attachRelayHandlers(wss, enqueue)
 
-      const onListening = () => {
-        wss.off('error', onBindFailed)
-        wss.on('error', error => {
-          reportRelayError('[foldkit:devTools] MCP relay error', error)
-        })
-        const address = requireRelayTcpAddress(wss.address(), noBoundPort)
-        resume({
-          id,
-          wss,
-          url: `ws://${host}:${address.port}`,
-          closeListener: () => undefined,
-        })
-      }
+    const onListening = () => {
+      wss.off('error', onBindFailed)
+      wss.on('error', error => {
+        reportRelayError('[foldkit:devTools] MCP relay error', error)
+      })
+      const address = requireRelayTcpAddress(
+        wss.address(),
+        RELAY_HAS_NO_BOUND_PORT,
+      )
+      resume(succeed({
+        id,
+        wss,
+        url: `ws://${RELAY_CONFIGURED_PORT_HOST}:${address.port}`,
+        closeListener: () => undefined,
+      }))
+    }
 
-      const onBindFailed = (cause: Error) => {
-        wss.off('listening', onListening)
-        wss.close()
-        resume.fail(
-          new RelayBindFailed({ maybePort: Option.some(port), cause }),
-        )
-      }
+    const onBindFailed = (cause: Error) => {
+      wss.off('listening', onListening)
+      wss.close()
+      resume(fail(new RelayBindFailed({ maybePort: Option.some(port), cause })))
+    }
 
-      wss.once('listening', onListening)
-      wss.once('error', onBindFailed)
-    },
-    port,
-    id,
-    RELAY_CONFIGURED_PORT_HOST,
-    RELAY_HAS_NO_BOUND_PORT,
-    (wss: WebSocketServer) => attachRelayHandlers(wss, enqueue),
-  )
+    wss.once('listening', onListening)
+    wss.once('error', onBindFailed)
+  })
 }
 
 const reportRelayBindFailed = effect (

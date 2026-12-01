@@ -1,6 +1,7 @@
 import type { DocumentRenderer } from 'foldkit/experimental/server'
 
 import type { FOLDKIT_FETCH_MODULE_ID } from './buildPlugin.ts'
+import { encodeSync, stringifyJsonIndented } from './throwingCalls.ts'
 
 export {
   FOLDKIT_FETCH_MODULE_ID,
@@ -123,13 +124,7 @@ export const makeBuildManifest = (
 
 /** The manifest as the pretty-printed JSON document the build writes. */
 export const encodeBuildManifest = (manifest: FoldkitBuildManifest): string =>
-  `${
-    JSON.stringify(
-      Schema.encodeSync(FoldkitBuildManifest)(manifest),
-      undefined,
-      2,
-    )
-  }\n`
+  `${stringifyJsonIndented(encodeSync(FoldkitBuildManifest, manifest), 2)}\n`
 
 /** Validated build metadata from its fields. */
 export const makeBuildMetadata = (

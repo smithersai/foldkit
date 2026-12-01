@@ -20,6 +20,7 @@ import { crawlFoldkitPackages } from './foldkitPackages.vibe'
 import { withSsrPlugins } from './index.plain.ts'
 import type { FoldkitSsrOptions } from './ssr.vibe'
 import { foldkitViewIdentity } from './viewIdentity.ts'
+import { runSyncOrThrow } from './throwingCalls.ts'
 
 export { type BrandDistResult, brandDistDirectory } from './brandDist.ts'
 export type {
@@ -249,7 +250,7 @@ export const foldkit = (options: FoldkitPluginOptions = {}): Array<Plugin> => {
           : undefined,
     },
     configureServer: server => {
-      const events = Effect.runSync(Queue.unbounded<Event>())
+      const events = runSyncOrThrow(Queue.unbounded<Event>())
       const fiber = Effect.runFork(runMain(server, events, options))
       mainRuns.set(server.config, { events, fiber })
     },

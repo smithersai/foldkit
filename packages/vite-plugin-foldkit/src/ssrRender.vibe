@@ -41,13 +41,8 @@ const renderRequest = effect (
   const { pathname, search } = new URL(requestUrl)
   const route = `${pathname}${search}`
 
-  // sync's first argument is plain TypeScript, not VibeLang.
-  const loadedModule = try sync(
-    async (server: ViteDevServer, serverEntry: string) =>
-      server.ssrLoadModule(serverEntry),
-    server,
-    options.serverEntry,
-  )
+  const serverEntry = options.serverEntry
+  const loadedModule = try promise(() => server.ssrLoadModule(serverEntry))
 
   if (!isEntryModule(loadedModule)) {
     return try die(
@@ -57,16 +52,12 @@ const renderRequest = effect (
     )
   }
 
-  const result = try sync(
-    async (entry: Server.EntryModule, request: globalThis.Request) =>
-      entry.renderPage(request),
-    loadedModule,
-    toWebRequest(
-      requestUrl,
-      nodeRequest,
-      requestHeaderEntries(nodeRequest.headers),
-    ),
+  const request = toWebRequest(
+    requestUrl,
+    nodeRequest,
+    requestHeaderEntries(nodeRequest.headers),
   )
+  const result = try promise(() => loadedModule.renderPage(request))
 
   if (result._tag === 'Responded') {
     return result.response
@@ -100,17 +91,8 @@ const renderRequest = effect (
         catch: cause => cause,
       }),
     )
-    const transformed = try sync(
-      async (
-        server: ViteDevServer,
-        pathname: string,
-        document: string,
-        route: string,
-      ) => server.transformIndexHtml(pathname, document, route),
-      server,
-      pathname,
-      document,
-      route,
+    const transformed = try promise(() =>
+      server.transformIndexHtml(pathname, document, route)
     )
 
     return Server.toResponse(() => transformed, result)
@@ -125,12 +107,8 @@ const renderRequest = effect (
 
   // NOTE: Vite resolves template-relative URLs against the first argument;
   // the template-based host's index lives at the root for nested page requests.
-  const template = try sync(
-    async (server: ViteDevServer, rawTemplate: string, route: string) =>
-      server.transformIndexHtml('/index.html', rawTemplate, route),
-    server,
-    rawTemplate,
-    route,
+  const template = try promise(() =>
+    server.transformIndexHtml('/index.html', rawTemplate, route)
   )
 
   return Server.toResponse(

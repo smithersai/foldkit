@@ -83,7 +83,9 @@ const relayRecordPath = effect (
   const path = try Path.Path
   return path.join(
     directory,
-    `${encodeURIComponent(id)}${RECORD_FILE_EXTENSION}`,
+    `${try Effect.orDie(
+      Effect.try({ try: () => encodeURIComponent(id), catch: cause => cause }),
+    )}${RECORD_FILE_EXTENSION}`,
   )
 }
 
@@ -122,9 +124,13 @@ const retireStaleRecord = effect (
   record: RelayRecord,
 ): void!!FileSystem.FileSystem => {
   const fileSystem = try FileSystem.FileSystem
-  const retiringPath = `${filePath}.${
-    encodeURIComponent(record.id)
-  }${RETIRING_RECORD_SUFFIX}`
+  const encodedId = try Effect.orDie(
+    Effect.try({
+      try: () => encodeURIComponent(record.id),
+      catch: cause => cause,
+    }),
+  )
+  const retiringPath = `${filePath}.${encodedId}${RETIRING_RECORD_SUFFIX}`
   const wasRecordMoved = fileSystem.rename(filePath, retiringPath).as(true)
     catch () => false
 
@@ -186,7 +192,10 @@ export const publishRelayRecord = effect (
 
   const recordPath = try relayRecordPath(trustedDirectory, record.id)
   const pendingPath = `${recordPath}${PENDING_RECORD_SUFFIX}`
-  try fileSystem.writeFileString(pendingPath, encodeRelayRecord(record), {
+  const encodedRecord = try Effect.orDie(
+    Effect.try({ try: () => encodeRelayRecord(record), catch: cause => cause }),
+  )
+  try fileSystem.writeFileString(pendingPath, encodedRecord, {
     flag: 'wx',
     mode: RECORD_FILE_MODE,
   })
