@@ -6,18 +6,21 @@ export const isPrintableKey = (key: string): boolean => key.length === 1
 export const wrapIndex = (index: number, length: number): number =>
   ((index % length) + length) % length
 
-export const findFirstEnabledIndex = (
-  itemCount: number,
-  focusedIndex: number,
-  isDisabled: (index: number) => boolean,
-) =>
-(startIndex: number, direction: 1 | -1): number =>
-  pipe(
-    itemCount,
-    Array.makeBy((step) => wrapIndex(startIndex + step * direction, itemCount)),
-    Array.findFirst(Predicate.not(isDisabled)),
-    Option.getOrElse(() => focusedIndex),
-  )
+export const findFirstEnabledIndex =
+  (
+    itemCount: number,
+    focusedIndex: number,
+    isDisabled: (index: number) => boolean,
+  ) =>
+  (startIndex: number, direction: 1 | -1): number =>
+    pipe(
+      itemCount,
+      Array.makeBy((step) =>
+        wrapIndex(startIndex + step * direction, itemCount)
+      ),
+      Array.findFirst(Predicate.not(isDisabled)),
+      Option.getOrElse(() => focusedIndex),
+    )
 
 export const keyToIndex = (
   nextKey: string,

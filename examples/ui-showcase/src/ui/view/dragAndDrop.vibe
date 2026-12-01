@@ -132,10 +132,10 @@ const columnView = (
     )
 
   const visibleCards = match (maybeItemId) {
-    when Option.None: (column.cards);
-    when Option.Some(let draggedId): (isDragging
+    when Option.None: column.cards;
+    when Option.Some(let draggedId): isDragging
       ? Arr.filter(column.cards, ({ id }) => id !== draggedId)
-      : column.cards);
+      : column.cards;
   }
 
   const cardElements = Arr.map(
@@ -148,7 +148,7 @@ const columnView = (
   }
 
   const targetIndex = match (maybeTarget) {
-    when Option.None: (visibleCards.length);
+    when Option.None: visibleCards.length;
     when Option.Some(let matchedOptionValue): do {
       const { index } = matchedOptionValue
       Math.min(index, visibleCards.length)
@@ -158,9 +158,14 @@ const columnView = (
   const insertElement = isPointerDragging
     ? dropPlaceholder(h)
     : match (findDraggedCard(columns, maybeItemId)) {
-      when Option.None: (dropPlaceholder(h));
-      when Option.Some(let card):
-        (cardView(card, targetIndex, column.id, dragAndDropModel, h));
+      when Option.None: dropPlaceholder(h);
+      when Option.Some(let card): cardView(
+        card,
+        targetIndex,
+        column.id,
+        dragAndDropModel,
+        h,
+      );
     }
 
   const withInsert: ReadonlyArray<Html> = pipe(

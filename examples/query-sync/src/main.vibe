@@ -63,7 +63,7 @@ const sortingFromParam = (() => {
           maybeRaw: Option<string>,
         ): Sorting =>
           match (maybeRaw) {
-            when Option.None: (Sorting.Unsorted());
+            when Option.None: Sorting.Unsorted();
             when Option.Some(let value): do {
               const parts = Str.split(value, SORT_PARAM_SEPARATOR)
               Option.all({
@@ -384,17 +384,20 @@ const columnOrders: Record<SortColumn, Order<Dinosaur>> = {
   Weight: Order.mapInput(Order.Number, ({ weightKg }: Dinosaur) => weightKg),
 }
 
-const filterWhenSome = <A, B>(
-  maybeValue: Option<A>,
-  predicate: (value: A, item: B) => boolean,
-) =>
-(
-  items: ReadonlyArray<B>,
-): ReadonlyArray<B> => match (maybeValue) {
-  when Option.None: items;
-  when Option.Some(let value):
-    (Arr.filter(items, item => predicate(value, item)));
-}
+const filterWhenSome =
+  <A, B>(
+    maybeValue: Option<A>,
+    predicate: (value: A, item: B) => boolean,
+  ) =>
+  (
+    items: ReadonlyArray<B>,
+  ): ReadonlyArray<B> => match (maybeValue) {
+    when Option.None: items;
+    when Option.Some(let value): Arr.filter(
+      items,
+      item => predicate(value, item),
+    );
+  }
 
 const sortBySorting =
   <A>(sorting: Sorting, orders: Record<SortColumn, Order<A>>) =>
@@ -408,17 +411,18 @@ const sortBySorting =
 const filterAndSort = (fields: BrowseFields): ReadonlyArray<Dinosaur> =>
   pipe(
     dinosaurs,
-    filterWhenSome(fields.search, (query, dinosaur) =>
-      dinosaur.name.toLowerCase().includes(query.toLowerCase())),
+    filterWhenSome(
+      fields.search,
+      (query, dinosaur) =>
+        dinosaur.name.toLowerCase().includes(query.toLowerCase()),
+    ),
     filterWhenSome(
       fields.diet,
-      (dietValue, dinosaur) =>
-        dinosaur.diet === dietValue,
+      (dietValue, dinosaur) => dinosaur.diet === dietValue,
     ),
     filterWhenSome(
       fields.period,
-      (periodValue, dinosaur) =>
-        dinosaur.period === periodValue,
+      (periodValue, dinosaur) => dinosaur.period === periodValue,
     ),
     sortBySorting(fields.sorting, columnOrders),
   )

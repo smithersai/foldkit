@@ -25,8 +25,11 @@ const FetchWeather = Command.define('FetchWeather', {
       )
       return Message.SucceededFetchWeather({ weather })
     }
-    |> Effect.catch(%, error =>
-      Effect.succeed(Message.FailedFetchWeather({ error: String(error) })))
+    |> Effect.catch(
+      %,
+      error =>
+        Effect.succeed(Message.FailedFetchWeather({ error: String(error) })),
+    )
     |> Effect.provide(%, Http.layer),
 })
 

@@ -19,14 +19,14 @@ const generateSortKeyAtIndex = (
   const maybeAfter = Arr.get(cards, targetIndex)
   return generateKeyBetween(
     match (maybeBefore) {
-      when Option.None: (null);
+      when Option.None: null;
       when Option.Some(let matchedOptionValue): do {
         const { sortKey } = matchedOptionValue
         sortKey
       };
     },
     match (maybeAfter) {
-      when Option.None: (null);
+      when Option.None: null;
       when Option.Some(let matchedOptionValue): do {
         const { sortKey } = matchedOptionValue
         sortKey
@@ -103,7 +103,7 @@ export const reorder = (
       const { column: withoutCard, maybeCard } = removeCard(column, itemId)
       return (match (maybeCard) {
         when Option.None: column;
-        when Option.Some(let card): (insertCard(withoutCard, card, toIndex));
+        when Option.Some(let card): insertCard(withoutCard, card, toIndex);
       })
     })
   }

@@ -186,17 +186,16 @@ const previewCardElements = (
     }
 
     const targetIndex = match (maybeTarget) {
-      when Option.None: (visibleCards.length);
-      when Option.Some(let target):
-        (Math.min(target.index, visibleCards.length));
+      when Option.None: visibleCards.length;
+      when Option.Some(let target): Math.min(target.index, visibleCards.length);
     }
 
     const isPointerDrag = model.dragAndDrop.dragState._tag === 'Dragging'
     const insertElement = isPointerDrag
       ? dropPlaceholder(h)
       : match (findDraggedCard(model, draggedId)) {
-        when Option.None: (dropPlaceholder(h));
-        when Option.Some(let card): (cardView(
+        when Option.None: dropPlaceholder(h);
+        when Option.Some(let card): cardView(
           model,
           card,
           column.id,
@@ -204,7 +203,7 @@ const previewCardElements = (
           message =>
             toParentMessage(Message.GotDragAndDropMessage({ message })),
           h,
-        ));
+        );
       }
 
     return pipe(

@@ -144,7 +144,7 @@ export const applyTransition = <Model, Args, A, E, Message, R>(
   args: Args,
   transition: AsyncDataTransition,
 ): Update.Return<Model, Message, R> => match (transition(store.read(model, args))) {
-  when Option.None: ({ model });
+  when Option.None: { model };
   when Option.Some(let nextData): store.start(model, args, nextData) |> ({
     model: %.model,
     commands: [store.fetch(args, %.generation)],

@@ -167,27 +167,28 @@ export type EntryBuilder<Model, Message, Services> = <
  * }))
  * ```
  */
-export const make = <Model, Message, Services = never>() =>
-<
-  Entries extends Readonly<
-    Record<string, Entry<Model, Message, any, Services>>
-  >,
->(
-  build: (entry: EntryBuilder<Model, Message, Services>) => Entries,
-): {
-  readonly [K in keyof Entries]: Entries[K] & SubscriptionBrand
-} => {
-  /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-  const entryBuilder = ((
-    fields: Schema.Struct.Fields,
-    callbacks: Record<string, unknown>,
-  ) => ({
-    dependenciesSchema: Schema.Struct(fields),
-    ...callbacks,
-  })) as unknown as EntryBuilder<Model, Message, Services>
-  /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-  return build(entryBuilder) as any
-}
+export const make =
+  <Model, Message, Services = never>() =>
+  <
+    Entries extends Readonly<
+      Record<string, Entry<Model, Message, any, Services>>
+    >,
+  >(
+    build: (entry: EntryBuilder<Model, Message, Services>) => Entries,
+  ): {
+    readonly [K in keyof Entries]: Entries[K] & SubscriptionBrand
+  } => {
+    /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+    const entryBuilder = ((
+      fields: Schema.Struct.Fields,
+      callbacks: Record<string, unknown>,
+    ) => ({
+      dependenciesSchema: Schema.Struct(fields),
+      ...callbacks,
+    })) as unknown as EntryBuilder<Model, Message, Services>
+    /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+    return build(entryBuilder) as any
+  }
 
 type AnySubscriptions = Readonly<
   Record<string, Subscription<any, any, any, any>>
@@ -495,11 +496,14 @@ const toLiftedEntry = (
             onSome: (dependencies) =>
               toParentStream(
                 config,
-                subscription.dependenciesToStream(dependencies, () =>
-                  Option.getOrElse(
-                    readGatedDependencies().maybeDependencies,
-                    () => dependencies,
-                  )),
+                subscription.dependenciesToStream(
+                  dependencies,
+                  () =>
+                    Option.getOrElse(
+                      readGatedDependencies().maybeDependencies,
+                      () => dependencies,
+                    ),
+                ),
               ),
           }
           const { onNone: $optionNone, onSome: $optionSome } = $optionHandlers
@@ -579,19 +583,20 @@ const toLiftedEntry = (
  * })
  * ```
  */
-export const lift = <
-  Subscriptions extends Readonly<
-    Record<string, Subscription<any, any, any, any>>
-  >,
->(
-  subscriptions: Subscriptions,
-) =>
-<ParentModel, ParentMessage>(
-  config: LiftConfig<ParentModel, ParentMessage, Subscriptions>,
-): LiftedSubscriptions<ParentModel, ParentMessage, Subscriptions> =>
-  /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-  Record.map(
-    subscriptions,
-    (subscription, key) =>
-      toLiftedEntry(subscription, config, toEntryWhen(config.when, key)),
-  ) as any
+export const lift =
+  <
+    Subscriptions extends Readonly<
+      Record<string, Subscription<any, any, any, any>>
+    >,
+  >(
+    subscriptions: Subscriptions,
+  ) =>
+  <ParentModel, ParentMessage>(
+    config: LiftConfig<ParentModel, ParentMessage, Subscriptions>,
+  ): LiftedSubscriptions<ParentModel, ParentMessage, Subscriptions> =>
+    /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+    Record.map(
+      subscriptions,
+      (subscription, key) =>
+        toLiftedEntry(subscription, config, toEntryWhen(config.when, key)),
+    ) as any

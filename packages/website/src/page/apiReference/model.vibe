@@ -26,8 +26,10 @@ export const sliceApiDataToModule = (
     resolveModule(apiData.parsedApi, moduleSlug),
     (module) => ({
       parsedApi: { modules: [module] },
-      highlights: Record.filter(apiData.highlights, (_, id) =>
-        scopedIdBelongsToModule(id, module.name)),
+      highlights: Record.filter(
+        apiData.highlights,
+        (_, id) => scopedIdBelongsToModule(id, module.name),
+      ),
     }),
   )
 

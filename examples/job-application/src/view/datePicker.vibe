@@ -22,8 +22,8 @@ export const triggerContent = (
     [ih.Class('flex w-full items-center justify-between gap-2')],
     [
       match (maybeDate) {
-        when Option.None: (ih.span([ih.Class('text-gray-400')], [placeholder]));
-        when Option.Some(let date): (ih.span([], [fullDate(date)]));
+        when Option.None: ih.span([ih.Class('text-gray-400')], [placeholder]);
+        when Option.Some(let date): ih.span([], [fullDate(date)]);
       },
       ih.span([ih.Class('text-gray-400 shrink-0')], [Icon.chevronDown()]),
     ],

@@ -152,38 +152,39 @@ const prepareRequestTarget = (
   return requestUrl
 }
 
-export const requestTargetMiddleware = (
-  server: ViteDevServer,
-  options: FoldkitSsrOptions,
-  requestUrls: WeakMap<Connect.IncomingMessage, string>,
-  render: Connect.NextHandleFunction,
-): Connect.NextHandleFunction =>
-(nodeRequest, nodeResponse, next): void => {
-  const requestUrl = prepareRequestTarget(
-    server,
-    options,
-    requestUrls,
-    nodeRequest,
-  )
-  if (requestUrl === undefined) {
-    nodeResponse.statusCode = 400
-    nodeResponse.end()
-    return
-  }
-  if (nodeRequest.method === 'OPTIONS') {
-    const proxy = server.config.server.proxy
-    if (
-      isProxyRequest(nodeRequest, proxy)
-      || shouldViteCorsAnswerPreflight(nodeRequest, proxy, server.config.base)
-    ) {
-      next()
+export const requestTargetMiddleware =
+  (
+    server: ViteDevServer,
+    options: FoldkitSsrOptions,
+    requestUrls: WeakMap<Connect.IncomingMessage, string>,
+    render: Connect.NextHandleFunction,
+  ): Connect.NextHandleFunction =>
+  (nodeRequest, nodeResponse, next): void => {
+    const requestUrl = prepareRequestTarget(
+      server,
+      options,
+      requestUrls,
+      nodeRequest,
+    )
+    if (requestUrl === undefined) {
+      nodeResponse.statusCode = 400
+      nodeResponse.end()
       return
     }
-    render(nodeRequest, nodeResponse, next)
-    return
+    if (nodeRequest.method === 'OPTIONS') {
+      const proxy = server.config.server.proxy
+      if (
+        isProxyRequest(nodeRequest, proxy)
+        || shouldViteCorsAnswerPreflight(nodeRequest, proxy, server.config.base)
+      ) {
+        next()
+        return
+      }
+      render(nodeRequest, nodeResponse, next)
+      return
+    }
+    next()
   }
-  next()
-}
 
 const renderDecision = (
   nodeRequest: Connect.IncomingMessage,
@@ -477,46 +478,47 @@ export const findViteCorsLayer = (
  * headers CORS wrote are recorded so the render middleware can restore the
  * application's own.
  */
-export const wrapCorsHandle = (
-  viteCors: Connect.HandleFunction,
-  server: ViteDevServer,
-  options: FoldkitSsrOptions,
-  requestUrls: WeakMap<Connect.IncomingMessage, string>,
-  stateByRequest: WeakMap<Connect.IncomingMessage, CorsResponseState>,
-): Connect.NextHandleFunction =>
-(nodeRequest, nodeResponse, next): void => {
-  if (
-    prepareRequestTarget(server, options, requestUrls, nodeRequest)
+export const wrapCorsHandle =
+  (
+    viteCors: Connect.HandleFunction,
+    server: ViteDevServer,
+    options: FoldkitSsrOptions,
+    requestUrls: WeakMap<Connect.IncomingMessage, string>,
+    stateByRequest: WeakMap<Connect.IncomingMessage, CorsResponseState>,
+  ): Connect.NextHandleFunction =>
+  (nodeRequest, nodeResponse, next): void => {
+    if (
+      prepareRequestTarget(server, options, requestUrls, nodeRequest)
       === undefined
-  ) {
-    nodeResponse.statusCode = 400
-    nodeResponse.end()
-    return
-  }
-  if (
-    nodeRequest.method === 'OPTIONS'
-    && !shouldViteCorsAnswerPreflight(
+    ) {
+      nodeResponse.statusCode = 400
+      nodeResponse.end()
+      return
+    }
+    if (
+      nodeRequest.method === 'OPTIONS'
+      && !shouldViteCorsAnswerPreflight(
+        nodeRequest,
+        server.config.server.proxy,
+        server.config.base,
+      )
+    ) {
+      next()
+      return
+    }
+    const before = responseHeaders(nodeResponse)
+    Reflect.apply(viteCors, undefined, [
       nodeRequest,
-      server.config.server.proxy,
-      server.config.base,
-    )
-  ) {
-    next()
-    return
+      nodeResponse,
+      (error: unknown) => {
+        stateByRequest.set(nodeRequest, {
+          mutations: headerMutations(before, responseHeaders(nodeResponse)),
+          tracking: trackHeaderWrites(nodeResponse),
+        })
+        next(error)
+      },
+    ])
   }
-  const before = responseHeaders(nodeResponse)
-  Reflect.apply(viteCors, undefined, [
-    nodeRequest,
-    nodeResponse,
-    (error: unknown) => {
-      stateByRequest.set(nodeRequest, {
-        mutations: headerMutations(before, responseHeaders(nodeResponse)),
-        tracking: trackHeaderWrites(nodeResponse),
-      })
-      next(error)
-    },
-  ])
-}
 
 const setNegotiatedVary = (nodeResponse: ServerResponse): void => {
   const existing = varyHeaderValue(nodeResponse.getHeader('vary'))
@@ -585,73 +587,74 @@ const sendWebResponse = async (
 // The handler that turns an application-owned request into a response. OPTIONS
 // reaches it at the host boundary. Other methods reach it after Vite's modules
 // and assets have had an opportunity to answer.
-export const renderMiddleware = (
-  server: ViteDevServer,
-  options: FoldkitSsrOptions,
-  requestUrls: WeakMap<Connect.IncomingMessage, string>,
-  stateByRequest: WeakMap<Connect.IncomingMessage, CorsResponseState>,
-) =>
-(
-  nodeRequest: Connect.IncomingMessage,
-  nodeResponse: ServerResponse,
-  next: Connect.NextFunction,
-): void => {
-  const corsState = stateByRequest.get(nodeRequest)
-  stateByRequest.delete(nodeRequest)
-  corsState?.tracking.stop()
-  restoreResponseHeaders(
-    nodeResponse,
-    corsState?.mutations ?? [],
-    corsState?.tracking.names ?? new Set(),
-  )
-
-  const requestUrl = requestUrls.get(nodeRequest)
-    ?? resolvedRequestUrl(server, options, nodeRequest)
-  requestUrls.delete(nodeRequest)
-  if (requestUrl === undefined) {
-    // The target names an origin other than the one being served, so there is
-    // no request to render: answering it would hand the entry a client-chosen
-    // origin to build redirects and canonical URLs from.
-    nodeResponse.statusCode = 400
-    nodeResponse.end()
-    return
-  }
-  const method = nodeRequest.method ?? 'GET'
-  if (Server.isHostSettledMethod(method)) {
-    nodeResponse.statusCode = Server.HOST_METHOD_ANSWERS.refusedStatus
-    nodeResponse.setHeader('allow', Server.HOST_METHOD_ANSWERS.allow)
-    nodeResponse.end()
-    return
-  }
-  const decision = renderDecision(nodeRequest, requestUrl)
-  if (decision === 'RefusedPathAsset') {
-    // The path names an asset whatever the request headers say, so this
-    // refusal is the same for every client and needs no Vary.
-    nodeResponse.statusCode = 404
-    nodeResponse.end()
-    return
-  }
-  if (decision === 'RefusedDestinationAsset') {
-    nodeResponse.statusCode = 404
-    setNegotiatedVary(nodeResponse)
-    nodeResponse.end()
-    return
-  }
-  if (decision === 'RefusedNegotiated') {
-    nodeResponse.statusCode = 404
-    setNegotiatedVary(nodeResponse)
-    nodeResponse.end()
-    return
-  }
-  const isNegotiated = decision === 'RenderNegotiated'
-  void runPromise(renderPage(server, options, nodeRequest, requestUrl))
-    .then(response =>
-      sendWebResponse(response, nodeRequest, nodeResponse, isNegotiated)
+export const renderMiddleware =
+  (
+    server: ViteDevServer,
+    options: FoldkitSsrOptions,
+    requestUrls: WeakMap<Connect.IncomingMessage, string>,
+    stateByRequest: WeakMap<Connect.IncomingMessage, CorsResponseState>,
+  ) =>
+  (
+    nodeRequest: Connect.IncomingMessage,
+    nodeResponse: ServerResponse,
+    next: Connect.NextFunction,
+  ): void => {
+    const corsState = stateByRequest.get(nodeRequest)
+    stateByRequest.delete(nodeRequest)
+    corsState?.tracking.stop()
+    restoreResponseHeaders(
+      nodeResponse,
+      corsState?.mutations ?? [],
+      corsState?.tracking.names ?? new Set(),
     )
-    .catch((error: unknown) => {
-      if (error instanceof Error) {
-        server.ssrFixStacktrace(error)
-      }
-      next(error)
-    })
-}
+
+    const requestUrl = requestUrls.get(nodeRequest)
+      ?? resolvedRequestUrl(server, options, nodeRequest)
+    requestUrls.delete(nodeRequest)
+    if (requestUrl === undefined) {
+      // The target names an origin other than the one being served, so there is
+      // no request to render: answering it would hand the entry a client-chosen
+      // origin to build redirects and canonical URLs from.
+      nodeResponse.statusCode = 400
+      nodeResponse.end()
+      return
+    }
+    const method = nodeRequest.method ?? 'GET'
+    if (Server.isHostSettledMethod(method)) {
+      nodeResponse.statusCode = Server.HOST_METHOD_ANSWERS.refusedStatus
+      nodeResponse.setHeader('allow', Server.HOST_METHOD_ANSWERS.allow)
+      nodeResponse.end()
+      return
+    }
+    const decision = renderDecision(nodeRequest, requestUrl)
+    if (decision === 'RefusedPathAsset') {
+      // The path names an asset whatever the request headers say, so this
+      // refusal is the same for every client and needs no Vary.
+      nodeResponse.statusCode = 404
+      nodeResponse.end()
+      return
+    }
+    if (decision === 'RefusedDestinationAsset') {
+      nodeResponse.statusCode = 404
+      setNegotiatedVary(nodeResponse)
+      nodeResponse.end()
+      return
+    }
+    if (decision === 'RefusedNegotiated') {
+      nodeResponse.statusCode = 404
+      setNegotiatedVary(nodeResponse)
+      nodeResponse.end()
+      return
+    }
+    const isNegotiated = decision === 'RenderNegotiated'
+    void runPromise(renderPage(server, options, nodeRequest, requestUrl))
+      .then(response =>
+        sendWebResponse(response, nodeRequest, nodeResponse, isNegotiated)
+      )
+      .catch((error: unknown) => {
+        if (error instanceof Error) {
+          server.ssrFixStacktrace(error)
+        }
+        next(error)
+      })
+  }

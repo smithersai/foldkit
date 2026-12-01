@@ -83,7 +83,12 @@ export const noEmptyCommandsArray = Rule.define({
             isObjectProperty(property)
             && Option.contains(staticPropertyName(property), COMMANDS_PROPERTY),
         )
-        const comments = try Effect.orDie(Effect.try({ try: () => ctx.sourceCode.getCommentsInside(node), catch: cause => cause }))
+        const comments = try Effect.orDie(
+          Effect.try({
+            try: () => ctx.sourceCode.getCommentsInside(node),
+            catch: cause => cause,
+          }),
+        )
         const hasComments = EffectArray.isReadonlyArrayNonEmpty(comments)
 
         return try Effect.forEach(

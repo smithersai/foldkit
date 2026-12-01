@@ -115,8 +115,8 @@ const educationTimeline = (entry: Education.Entry.Model): string => {
     return ' (Currently enrolled)'
   }
   return (match (entry.maybeGraduationYear) {
-    when Option.None: ('');
-    when Option.Some(let graduationYear): (` – ${graduationYear}`);
+    when Option.None: '';
+    when Option.Some(let graduationYear): ` – ${graduationYear}`;
   })
 }
 
@@ -207,17 +207,17 @@ const attachmentsSection = (
       [h.Class('space-y-1')],
       [
         match (attachments.maybeResume) {
-          when Option.None: (h.p(
+          when Option.None: h.p(
             [h.Class('text-sm text-gray-400 italic')],
             ['No resume uploaded'],
-          ));
-          when Option.Some(let resume): (h.div(
+          );
+          when Option.Some(let resume): h.div(
             [h.Class('flex items-center gap-2')],
             [
               h.span([], ['📄']),
               h.span([h.Class('text-sm text-gray-700')], [File.name(resume)]),
             ],
-          ));
+          );
         },
         ...attachments.additionalFiles.map(file =>
           h.div(
@@ -358,9 +358,10 @@ export const review = (
   h: HtmlBuilder<Message>,
 ): Html => {
   const pronounLabel = match (model.personalInfo.maybeSelectedPronoun) {
-    when Option.None: ('');
-    when Option.Some(let value):
-      (value === 'Other' ? model.personalInfo.customPronouns : value);
+    when Option.None: '';
+    when Option.Some(let value): value === 'Other'
+      ? model.personalInfo.customPronouns
+      : value;
   }
 
   const isApplicationComplete = PersonalInfo.isComplete(model.personalInfo)

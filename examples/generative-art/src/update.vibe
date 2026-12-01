@@ -120,47 +120,48 @@ const isOutsideCanvas = (point: Point): boolean =>
   || point.y < -SETTLE_BAND_PX
   || point.y > CANVAS_HEIGHT + SETTLE_BAND_PX
 
-const advanceParticle = (
-  deltaSeconds: number,
-  elapsedSeconds: number,
-  flowStrength: number,
-  noiseScaleMultiplier: number,
-  maybeMousePosition: Option.Option<Point>,
-) =>
-(particle: Particle): Result.Result<Particle, void> => {
-  if (Arr.last(particle.trail) is Option.Some(let currentPosition)) {
-    const fieldAngle = computeFieldAngle(
-      currentPosition,
-      elapsedSeconds,
-      flowStrength,
-      noiseScaleMultiplier,
-    )
-    const angleWithMouse = applyMouseInfluence(
-      fieldAngle,
-      currentPosition,
-      maybeMousePosition,
-    )
-    const angle = blendWithInitialAngle(particle, angleWithMouse)
-    const speed = computeSpeed(particle)
-    const nextX = currentPosition.x + Math.cos(angle) * speed * deltaSeconds
-    const nextY = currentPosition.y + Math.sin(angle) * speed * deltaSeconds
-    const nextPosition: Point = { x: nextX, y: nextY }
-    const nextAgeMs = particle.ageMs + deltaSeconds * MS_PER_SECOND
-    if (nextAgeMs >= particle.lifespanMs || isOutsideCanvas(nextPosition)) {
+const advanceParticle =
+  (
+    deltaSeconds: number,
+    elapsedSeconds: number,
+    flowStrength: number,
+    noiseScaleMultiplier: number,
+    maybeMousePosition: Option.Option<Point>,
+  ) =>
+  (particle: Particle): Result.Result<Particle, void> => {
+    if (Arr.last(particle.trail) is Option.Some(let currentPosition)) {
+      const fieldAngle = computeFieldAngle(
+        currentPosition,
+        elapsedSeconds,
+        flowStrength,
+        noiseScaleMultiplier,
+      )
+      const angleWithMouse = applyMouseInfluence(
+        fieldAngle,
+        currentPosition,
+        maybeMousePosition,
+      )
+      const angle = blendWithInitialAngle(particle, angleWithMouse)
+      const speed = computeSpeed(particle)
+      const nextX = currentPosition.x + Math.cos(angle) * speed * deltaSeconds
+      const nextY = currentPosition.y + Math.sin(angle) * speed * deltaSeconds
+      const nextPosition: Point = { x: nextX, y: nextY }
+      const nextAgeMs = particle.ageMs + deltaSeconds * MS_PER_SECOND
+      if (nextAgeMs >= particle.lifespanMs || isOutsideCanvas(nextPosition)) {
+        return Result.failVoid
+      }
+      const appendedTrail = Arr.append(particle.trail, nextPosition)
+      const trimmedTrail = Arr.takeRight(appendedTrail, TRAIL_LENGTH)
+      return Result.succeed(
+        modifyFields(particle, {
+          trail: () => trimmedTrail,
+          ageMs: () => nextAgeMs,
+        }),
+      )
+    } else {
       return Result.failVoid
     }
-    const appendedTrail = Arr.append(particle.trail, nextPosition)
-    const trimmedTrail = Arr.takeRight(appendedTrail, TRAIL_LENGTH)
-    return Result.succeed(
-      modifyFields(particle, {
-        trail: () => trimmedTrail,
-        ageMs: () => nextAgeMs,
-      }),
-    )
-  } else {
-    return Result.failVoid
   }
-}
 
 const cappedDeltaSeconds = (deltaTimeMs: number): number =>
   Math.min(deltaTimeMs / MS_PER_SECOND, DELTA_SECONDS_CAP)
@@ -194,31 +195,32 @@ const spawnAmbientParticles = (
   return Arr.makeBy(clamped, () => GenerateAmbientParticle())
 }
 
-const appendGeneratedParticle = (model: Model) =>
-(
-  generatedParticle:
-    | typeof Message.CompletedGenerateAmbientParticle.Type
-    | typeof Message.CompletedGenerateBurstParticle.Type,
-): UpdateReturn => {
-  const newParticle: Particle = {
-    id: model.nextId,
-    trail: [{ x: generatedParticle.x, y: generatedParticle.y }],
-    baseHue: generatedParticle.baseHue,
-    hueDriftPerSecond: generatedParticle.hueDriftPerSecond,
-    ageMs: 0,
-    lifespanMs: generatedParticle.lifespanMs,
-    speed: generatedParticle.speed,
-    bornAtSeconds: model.elapsedSeconds,
-    initialAngle: generatedParticle.initialAngle,
-    initialSpeedScale: generatedParticle.initialSpeedScale,
+const appendGeneratedParticle =
+  (model: Model) =>
+  (
+    generatedParticle:
+      | typeof Message.CompletedGenerateAmbientParticle.Type
+      | typeof Message.CompletedGenerateBurstParticle.Type,
+  ): UpdateReturn => {
+    const newParticle: Particle = {
+      id: model.nextId,
+      trail: [{ x: generatedParticle.x, y: generatedParticle.y }],
+      baseHue: generatedParticle.baseHue,
+      hueDriftPerSecond: generatedParticle.hueDriftPerSecond,
+      ageMs: 0,
+      lifespanMs: generatedParticle.lifespanMs,
+      speed: generatedParticle.speed,
+      bornAtSeconds: model.elapsedSeconds,
+      initialAngle: generatedParticle.initialAngle,
+      initialSpeedScale: generatedParticle.initialSpeedScale,
+    }
+    return {
+      model: modifyFields(model, {
+        particles: Arr.append(newParticle),
+        nextId: Num.increment,
+      }),
+    }
   }
-  return {
-    model: modifyFields(model, {
-      particles: Arr.append(newParticle),
-      nextId: Num.increment,
-    }),
-  }
-}
 
 const foldFlowStrengthSliderOutMessage = Slider.OutMessage.match<
   Update.Step<Model, Message>

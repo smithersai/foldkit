@@ -136,13 +136,13 @@ export const update = (model: Model, message: Message) =>
       }
 
       return match (model.connection) {
-        when { _tag: 'Connected' }: ({
+        when { _tag: 'Connected' }: {
           model: modifyFields(model, {
             messageInput: () => '',
           }),
           commands: [SendMessage({ text: trimmedMessage })],
-        });
-        default: ({ model });
+        };
+        default: { model };
       }
     },
 

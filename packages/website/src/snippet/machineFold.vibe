@@ -29,9 +29,9 @@ export const update = (
   model: Model,
   message: Message,
 ): Update.Return<Model, Message> => match (message) {
-  when { _tag: 'ToggledHelp', let isOpen }: ({
+  when { _tag: 'ToggledHelp', let isOpen }: {
     model: modifyFields(model, { isHelpOpen: () => isOpen }),
-  });
+  };
   when { _tag: 'SelectedEdition' }: foldCheckout(model, message);
   when { _tag: 'ClickedContinue' }: foldCheckout(model, message);
   when { _tag: 'ClickedBack' }: foldCheckout(model, message);

@@ -294,9 +294,10 @@ const tabsView = (
   )
 
 const postsTabView = (model: Model, h: HtmlBuilder<Message>): Html => match (model.maybeSelectedPostId) {
-  when Option.None: h.section([h.Class('flex flex-col gap-4')], [
-    postsListView(model, h),
-  ]);
+  when Option.None: h.section(
+    [h.Class('flex flex-col gap-4')],
+    [postsListView(model, h)],
+  );
   when Option.Some(let postId): h.keyed('section')(
     postId,
     [h.Class('flex flex-col gap-4')],

@@ -311,15 +311,16 @@ const parseSignatures = (
   }
 }
 
-const parseFunction = (namedSchemas: NamedSchemas) =>
-(
-  item: TypeDocItem,
-): ApiFunction => ({
-  name: item.name,
-  description: signatureToDescription(item),
-  sourceUrl: itemToSourceUrl(item),
-  signatures: parseSignatures(namedSchemas, item),
-})
+const parseFunction =
+  (namedSchemas: NamedSchemas) =>
+  (
+    item: TypeDocItem,
+  ): ApiFunction => ({
+    name: item.name,
+    description: signatureToDescription(item),
+    sourceUrl: itemToSourceUrl(item),
+    signatures: parseSignatures(namedSchemas, item),
+  })
 
 const parseType =
   (namedSchemas: NamedSchemas) => (item: TypeDocItem): ApiType => ({
@@ -332,25 +333,27 @@ const parseType =
     sourceUrl: itemToSourceUrl(item),
   })
 
-const parseInterface = (namedSchemas: NamedSchemas) =>
-(
-  item: TypeDocItem,
-): ApiInterface => ({
-  name: item.name,
-  description: itemToDescription(item),
-  typeDefinition: typeDefFromChildren(item.children, namedSchemas),
-  sourceUrl: itemToSourceUrl(item),
-})
+const parseInterface =
+  (namedSchemas: NamedSchemas) =>
+  (
+    item: TypeDocItem,
+  ): ApiInterface => ({
+    name: item.name,
+    description: itemToDescription(item),
+    typeDefinition: typeDefFromChildren(item.children, namedSchemas),
+    sourceUrl: itemToSourceUrl(item),
+  })
 
-const parseVariable = (namedSchemas: NamedSchemas) =>
-(
-  item: TypeDocItem,
-): ApiVariable => ({
-  name: item.name,
-  description: itemToDescription(item),
-  type: typeToString(item.type, 0, namedSchemas),
-  sourceUrl: itemToSourceUrl(item),
-})
+const parseVariable =
+  (namedSchemas: NamedSchemas) =>
+  (
+    item: TypeDocItem,
+  ): ApiVariable => ({
+    name: item.name,
+    description: itemToDescription(item),
+    type: typeToString(item.type, 0, namedSchemas),
+    sourceUrl: itemToSourceUrl(item),
+  })
 
 const parseItemsAsModule = (
   namedSchemas: NamedSchemas,

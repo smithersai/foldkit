@@ -119,8 +119,8 @@ const orderPricing = (
   }))
   const discountedSubtotal = subtotal
     - match (maybeAppliedDiscount) {
-      when Option.None: (0);
-      when Option.Some(let appliedDiscount): (appliedDiscount.amount);
+      when Option.None: 0;
+      when Option.Some(let appliedDiscount): appliedDiscount.amount;
     }
   const tax = roundToCents(discountedSubtotal * SALES_TAX_RATE)
 
@@ -1475,8 +1475,10 @@ const transitionLogView = (model: Model, h: HtmlBuilder<Message>): Html => {
           h.Role('log'),
           h.Class(clsx(transitionLogClassName, 'max-h-40 overflow-y-auto')),
         ],
-        Arr.map(transitionLog, entry =>
-          h.keyed('li')(String(entry.id), [], [entry.summary])),
+        Arr.map(
+          transitionLog,
+          entry => h.keyed('li')(String(entry.id), [], [entry.summary]),
+        ),
       ),
   })
 }

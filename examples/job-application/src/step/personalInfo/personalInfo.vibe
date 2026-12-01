@@ -212,19 +212,19 @@ export const update = (model: Model, message: Message) =>
     UpdatedEmail: ({ value }) => {
       const validationId = Num.increment(model.emailValidationId)
       return match (validateEmail(value)) {
-        when { _tag: 'Valid' }: ({
+        when { _tag: 'Valid' }: {
           model: modifyFields(model, {
             email: () => Validating({ value }),
             emailValidationId: () => validationId,
           }),
           commands: [ValidateEmailAsync({ emailInput: value, validationId })],
-        });
-        when let syncResult: ({
+        };
+        when let syncResult: {
           model: modifyFields(model, {
             email: () => syncResult,
             emailValidationId: () => validationId,
           }),
-        });
+        };
       }
     },
 

@@ -44,11 +44,12 @@ const headingLinkButton = <Message>(
 /**
  * Builds a copy-link renderer for the supplied Message boundary.
  */
-export const renderHeadingLink = <Message>(
-  toMessage: (id: string) => Message,
-  h: HtmlBuilder<Message>,
-): RenderHeadingLink =>
-(id, text) => headingLinkButton(id, text, toMessage, h)
+export const renderHeadingLink =
+  <Message>(
+    toMessage: (id: string) => Message,
+    h: HtmlBuilder<Message>,
+  ): RenderHeadingLink =>
+  (id, text) => headingLinkButton(id, text, toMessage, h)
 
 export const link = (href: string, text: string): Html =>
   ih.a([ih.Href(href), ih.Class('link-accent')], [text])

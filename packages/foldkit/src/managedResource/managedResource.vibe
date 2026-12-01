@@ -35,31 +35,32 @@ export interface ManagedResource<in out Value, out Service = unknown> {
 }
 
 /** Creates a managed resource identity with a `.get` accessor for use in commands. */
-export const tag = <Value>() =>
-<const Key extends string>(
-  key: Key,
-): ManagedResource<Value, ManagedResourceService<Key>> => {
-  const serviceTag = Context.Service<
-    ManagedResourceService<Key>,
-    Ref<Option<Value>>
-  >(`@foldkit/ManagedResource/${key}`)
+export const tag =
+  <Value>() =>
+  <const Key extends string>(
+    key: Key,
+  ): ManagedResource<Value, ManagedResourceService<Key>> => {
+    const serviceTag = Context.Service<
+      ManagedResourceService<Key>,
+      Ref<Option<Value>>
+    >(`@foldkit/ManagedResource/${key}`)
 
-  const get = effect {
-    const ref = try serviceTag
-    const maybeValue = try Ref.get(ref)
-    if (Option.isNone(maybeValue)) {
-      throw new ResourceNotAvailable({ resource: key })
+    const get = effect {
+      const ref = try serviceTag
+      const maybeValue = try Ref.get(ref)
+      if (Option.isNone(maybeValue)) {
+        throw new ResourceNotAvailable({ resource: key })
+      }
+      return maybeValue.value
     }
-    return maybeValue.value
-  }
 
-  return {
-    [ManagedResourceTypeId]: ManagedResourceTypeId,
-    key,
-    get,
-    _tag: serviceTag,
+    return {
+      [ManagedResourceTypeId]: ManagedResourceTypeId,
+      key,
+      get,
+      _tag: serviceTag,
+    }
   }
-}
 
 /** Type-level utility to extract the value type from a ManagedResource. */
 export type Value<T> = T extends ManagedResource<infer V, any> ? V : never
@@ -281,24 +282,25 @@ export type EntryBuilder<Model, Message> = <
  *
  * @see {@link ManagedResource.tag} for creating the resource identity.
  */
-export const make = <Model, Message>() =>
-// NOTE: the Entries constraint is the brand alone, not Entry. Naming Entry
-// here hands the checker a concrete onAcquired signature through the return
-// position, which poisons contextual typing of destructured onAcquired
-// parameters at every entry call site (their bindings become any).
-<Entries extends Record<string, EntryBrand<Model, Message>>>(
-  build: (entry: EntryBuilder<Model, Message>) => Entries,
-): Entries => {
-  /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-  const entry = ((
-    schema: Schema.Schema<any>,
-    config: Record<string, unknown>,
-  ) => ({
-    schema,
-    ...config,
-  })) as unknown as EntryBuilder<Model, Message>
-  return build(entry)
-}
+export const make =
+  <Model, Message>() =>
+  // NOTE: the Entries constraint is the brand alone, not Entry. Naming Entry
+  // here hands the checker a concrete onAcquired signature through the return
+  // position, which poisons contextual typing of destructured onAcquired
+  // parameters at every entry call site (their bindings become any).
+  <Entries extends Record<string, EntryBrand<Model, Message>>>(
+    build: (entry: EntryBuilder<Model, Message>) => Entries,
+  ): Entries => {
+    /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+    const entry = ((
+      schema: Schema.Schema<any>,
+      config: Record<string, unknown>,
+    ) => ({
+      schema,
+      ...config,
+    })) as unknown as EntryBuilder<Model, Message>
+    return build(entry)
+  }
 
 type ChildModelOf<Resources> = Resources[keyof Resources] extends
   Entry<infer ChildModel, any, any, any, any> ? ChildModel
@@ -325,56 +327,57 @@ type ChildMessageOf<Resources> = Resources[keyof Resources] extends Entry<
  * requirements must be `Schema.Option`-wrapped so child absence and the
  * child's own release condition follow the same acquire/release lifecycle.
  */
-export const lift = <
-  Resources extends Record<
-    string,
-    Entry<any, any, Option<any>, any, any>
-  >,
->(
-  resources: Resources,
-) =>
-<ParentModel, ParentMessage>(config: {
-  readonly read: (
-    parentModel: ParentModel,
-  ) => Option<ChildModelOf<Resources>>
-  readonly toParentMessage: (
-    message: ChildMessageOf<Resources>,
-  ) => ParentMessage
-}): {
-  readonly [Key in keyof Resources]: Resources[Key] extends Entry<
-    any,
-    any,
-    infer Requirements,
-    infer Value,
-    infer Service,
-    infer OnAcquired extends (...args: ReadonlyArray<any>) => any
-  > ? Entry<
-      ParentModel,
-      ParentMessage,
-      Requirements,
-      Value,
-      Service,
-      (...args: Parameters<OnAcquired>) => ParentMessage
-    >
-    : never
-} =>
-  /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
-  Record.map(resources, (resource) => ({
-    schema: resource.schema,
-    resource: resource.resource,
-    modelToMaybeRequirements: (parentModel: ParentModel) =>
-      Option.flatMap(
-        config.read(parentModel),
-        resource.modelToMaybeRequirements,
-      ),
-    acquire: resource.acquire,
-    release: resource.release,
-    onAcquired: (value: unknown) =>
-      config.toParentMessage(resource.onAcquired(value)),
-    onReleased: () => config.toParentMessage(resource.onReleased()),
-    onAcquireError: (error: unknown) =>
-      config.toParentMessage(resource.onAcquireError(error)),
-  })) as any
+export const lift =
+  <
+    Resources extends Record<
+      string,
+      Entry<any, any, Option<any>, any, any>
+    >,
+  >(
+    resources: Resources,
+  ) =>
+  <ParentModel, ParentMessage>(config: {
+    readonly read: (
+      parentModel: ParentModel,
+    ) => Option<ChildModelOf<Resources>>
+    readonly toParentMessage: (
+      message: ChildMessageOf<Resources>,
+    ) => ParentMessage
+  }): {
+    readonly [Key in keyof Resources]: Resources[Key] extends Entry<
+      any,
+      any,
+      infer Requirements,
+      infer Value,
+      infer Service,
+      infer OnAcquired extends (...args: ReadonlyArray<any>) => any
+    > ? Entry<
+        ParentModel,
+        ParentMessage,
+        Requirements,
+        Value,
+        Service,
+        (...args: Parameters<OnAcquired>) => ParentMessage
+      >
+      : never
+  } =>
+    /* eslint-disable-next-line @typescript-eslint/consistent-type-assertions */
+    Record.map(resources, (resource) => ({
+      schema: resource.schema,
+      resource: resource.resource,
+      modelToMaybeRequirements: (parentModel: ParentModel) =>
+        Option.flatMap(
+          config.read(parentModel),
+          resource.modelToMaybeRequirements,
+        ),
+      acquire: resource.acquire,
+      release: resource.release,
+      onAcquired: (value: unknown) =>
+        config.toParentMessage(resource.onAcquired(value)),
+      onReleased: () => config.toParentMessage(resource.onReleased()),
+      onAcquireError: (error: unknown) =>
+        config.toParentMessage(resource.onAcquireError(error)),
+    })) as any
 
 type RuntimeKey<Key> = Key extends string ? Key
   : Key extends number ? `${Key}`

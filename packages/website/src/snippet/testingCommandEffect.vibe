@@ -6,7 +6,7 @@ error UnexpectedRequestUrl { url: string }
 const testFetchWeather = async () => {
   const mockClient = HttpClient.make(effect request => {
     const responseData = match (request.url) {
-      when let url and if (url.includes('geocoding')): ({
+      when let url and if (url.includes('geocoding')): {
         results: [
           {
             name: 'Beverly Hills',
@@ -15,8 +15,8 @@ const testFetchWeather = async () => {
             admin1: 'California',
           },
         ],
-      });
-      when let url and if (url.includes('forecast')): ({
+      };
+      when let url and if (url.includes('forecast')): {
         current: {
           time: '2026-03-10T01:30',
           interval: 900,
@@ -25,7 +25,7 @@ const testFetchWeather = async () => {
           wind_speed_10m: 9.8,
           weather_code: 0,
         },
-      });
+      };
       default: try die(new UnexpectedRequestUrl({ url: request.url }));
     }
     return HttpClientResponse.fromWeb(

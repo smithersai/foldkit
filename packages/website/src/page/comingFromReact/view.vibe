@@ -42,10 +42,10 @@ const faqItem = (
   model: Model,
   h: HtmlBuilder<Message>,
 ): Html => match (Record.get(model, id)) {
-  when { _tag: "None" }: h.div([], [
-    h.p([h.Class('font-bold')], [question]),
-    ...answerContent,
-  ]);
+  when { _tag: "None" }: h.div(
+    [],
+    [h.p([h.Class('font-bold')], [question]), ...answerContent],
+  );
   when { _tag: "Some", value: let isFaqOpen }: Disclosure.view(
     {
       id,

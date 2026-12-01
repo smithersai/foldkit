@@ -306,8 +306,10 @@ const variantsAtPathPrefix = (
         currentMembers: Option<ReadonlyArray<unknown>>,
         segment: string,
       ): Option<ReadonlyArray<unknown>> =>
-        Option.flatMap(currentMembers, members =>
-          stepToNextUnionMembers(members, segment)),
+        Option.flatMap(
+          currentMembers,
+          members => stepToNextUnionMembers(members, segment),
+        ),
     ))
 
 /**

@@ -60,10 +60,10 @@ const groupToHeading = (
   h: HtmlBuilder<UiMessage>,
 ): Menu.GroupHeading | undefined => {
   return match (groupKey) {
-    when 'Danger': ({
+    when 'Danger': {
       content: h.span([], ['Danger Zone']),
       className: headingClassName,
-    });
+    };
     default: undefined;
   }
 }

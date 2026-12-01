@@ -176,7 +176,7 @@ const syncHeadElement = (
 
   if (
     element.getAttribute(descriptor.identityAttribute)
-      !== descriptor.identityValue
+    !== descriptor.identityValue
   ) {
     element.setAttribute(descriptor.identityAttribute, descriptor.identityValue)
   }

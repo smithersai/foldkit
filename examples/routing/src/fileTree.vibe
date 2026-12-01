@@ -89,9 +89,9 @@ const BYTES_PER_MEGABYTE = BYTES_PER_KILOBYTE * 1024
 
 export const formatFileSize = (sizeInBytes: number): string => {
   if (sizeInBytes >= BYTES_PER_MEGABYTE) {
-    return `${toFixed((sizeInBytes / BYTES_PER_MEGABYTE), 1)} MB`
+    return `${toFixed(sizeInBytes / BYTES_PER_MEGABYTE, 1)} MB`
   } else if (sizeInBytes >= BYTES_PER_KILOBYTE) {
-    return `${toFixed((sizeInBytes / BYTES_PER_KILOBYTE), 1)} KB`
+    return `${toFixed(sizeInBytes / BYTES_PER_KILOBYTE, 1)} KB`
   } else {
     return `${sizeInBytes} B`
   }

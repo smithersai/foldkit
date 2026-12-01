@@ -728,14 +728,14 @@ export type PageNeighbors = Readonly<{
 }>
 
 export const pageNeighbors = (_tag: string): PageNeighbors => match (Arr.findFirstIndex(allPages, (page) => page._tag === _tag)) {
-  when Option.None: ({
+  when Option.None: {
     maybePrevious: Option.none(),
     maybeNext: Option.none(),
-  });
-  when Option.Some(let index): ({
+  };
+  when Option.Some(let index): {
     maybePrevious: Arr.get(allPages, Num.decrement(index)),
     maybeNext: Arr.get(allPages, Num.increment(index)),
-  });
+  };
 }
 
 export const findActiveSectionKey = (

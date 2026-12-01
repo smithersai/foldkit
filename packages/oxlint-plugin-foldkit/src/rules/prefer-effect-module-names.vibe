@@ -162,8 +162,10 @@ const canRenameBinding = (
   variable.scope.set.get(name) === undefined
   && !hasUnshadowedReference(ctx, name)
   && !hasCompetingRenameTarget(variable, name)
-  && EffectArray.every(variable.references, (reference) =>
-    referenceCanBeRenamed(reference, variable.scope, name))
+  && EffectArray.every(
+    variable.references,
+    (reference) => referenceCanBeRenamed(reference, variable.scope, name),
+  )
 
 const fixesForAlias = (
   ctx: RuleContext['Service'],

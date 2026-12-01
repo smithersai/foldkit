@@ -375,25 +375,25 @@ export const update = (model: Model, message: Message) =>
                   }),
               }),
             }))(nativeMatched27_2);
-          default: ({ model });
+          default: { model };
         }
         nativeMatchResult27
       },
 
     ReleasedPointer: () => match (model.dragState) {
-      when { _tag: 'Pending' }: ({
+      when { _tag: 'Pending' }: {
         model: modifyFields(model, {
           dragState: () => DragState.Idle(),
         }),
-      });
+      };
       when { _tag: 'Dragging' } and let dragging: match (dragging.maybeDropTarget) {
-        when Option.None: ({
+        when Option.None: {
           model: modifyFields(model, {
             dragState: () => DragState.Idle(),
           }),
           outMessage: OutMessage.Cancelled(),
-        });
-        when Option.Some(let dropTarget): ({
+        };
+        when Option.Some(let dropTarget): {
           model: modifyFields(model, {
             dragState: () => DragState.Idle(),
           }),
@@ -404,9 +404,9 @@ export const update = (model: Model, message: Message) =>
             toContainerId: dropTarget.containerId,
             toIndex: dropTarget.index,
           }),
-        });
+        };
       };
-      default: ({ model });
+      default: { model };
     },
 
     CancelledDrag: () => {
@@ -475,7 +475,7 @@ export const update = (model: Model, message: Message) =>
               }),
               commands: [FocusItem({ itemId: keyboardDragging.itemId })],
             }))(nativeMatched26_1);
-          default: ({ model });
+          default: { model };
         }
         nativeMatchResult26
       },
@@ -498,13 +498,13 @@ export const update = (model: Model, message: Message) =>
                 toIndex: keyboardDragging.targetIndex,
               }),
             }))(nativeMatched25_1);
-          default: ({ model });
+          default: { model };
         }
         nativeMatchResult25
       },
 
     PressedArrowKey: ({ direction }) => match (model.dragState) {
-      when { _tag: 'KeyboardDragging' } and let keyboardDragging: ({
+      when { _tag: 'KeyboardDragging' } and let keyboardDragging: {
         model,
         commands: [
           ResolveKeyboardMove({
@@ -514,8 +514,8 @@ export const update = (model: Model, message: Message) =>
             direction,
           }),
         ],
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     AdvancedAutoScrollFrame: () => ({ model }),

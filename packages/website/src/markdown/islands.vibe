@@ -28,9 +28,10 @@ const demoRegion = (
   demo: Html,
 ): Html => match (Option.fromNullishOr(demoLabels.get(name))) {
   when { _tag: "None" }: demo;
-  when { _tag: "Some", value: let headingId }: ih.section([
-    ih.AriaLabelledBy(headingId),
-  ], [demo]);
+  when { _tag: "Some", value: let headingId }: ih.section(
+    [ih.AriaLabelledBy(headingId)],
+    [demo],
+  );
 }
 
 /**
@@ -61,14 +62,17 @@ export const docIslands = (
       when { _tag: "None" }: ih.empty;
       when { _tag: "Some", value: let snippet }: CodeBlock.highlightedView(
         `${pageId}-snippet-${name}-${occurrenceIndex}`,
-        ih.div([], [
-          snippetNotice(name, snippet.language),
-          ih.div([
-            ih.Class('text-sm'),
-            ih.DataAttribute('language', snippet.language),
-            ih.InnerHTML(snippet.highlighted),
-          ]),
-        ]),
+        ih.div(
+          [],
+          [
+            snippetNotice(name, snippet.language),
+            ih.div([
+              ih.Class('text-sm'),
+              ih.DataAttribute('language', snippet.language),
+              ih.InnerHTML(snippet.highlighted),
+            ]),
+          ],
+        ),
         snippet.raw,
         `Copy ${label} to clipboard`,
         slots.renderSnippet,

@@ -318,7 +318,7 @@ const personView = (personId: number, h: HtmlBuilder<Message>): Html => {
   const person = People.findPerson(personId)
 
   return (match (person) {
-    when Option.None: (h.div(
+    when Option.None: h.div(
       [h.Class('max-w-4xl mx-auto px-4')],
       [
         h.h2(
@@ -337,8 +337,8 @@ const personView = (personId: number, h: HtmlBuilder<Message>): Html => {
           ['← Back to People'],
         ),
       ],
-    ));
-    when Option.Some(let person): (h.div(
+    );
+    when Option.Some(let person): h.div(
       [h.Class('max-w-4xl mx-auto px-4')],
       [
         h.a(
@@ -404,7 +404,7 @@ const personView = (personId: number, h: HtmlBuilder<Message>): Html => {
           ],
         ),
       ],
-    ));
+    );
   })
 }
 

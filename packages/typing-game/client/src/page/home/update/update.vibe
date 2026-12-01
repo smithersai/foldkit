@@ -37,19 +37,19 @@ export const update = (model: Model, message: Message) =>
           const result = { model: nextModel }
           result
         };
-        default: ({ model });
+        default: { model };
       },
 
     PressedKey: (message) => handleKeyPressed(model)(message),
 
     ChangedUsername: ({ value }) => match (model.homeStep) {
-      when { _tag: 'EnterUsername' }: ({
+      when { _tag: 'EnterUsername' }: {
         model: modifyFields(model, {
           homeStep: () => HomeStep.EnterUsername({ username: value }),
           formError: () => Option.none(),
         }),
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     BlurredUsernameInput: () => ({
@@ -63,7 +63,7 @@ export const update = (model: Model, message: Message) =>
     }),
 
     ChangedRoomId: ({ value }) => match (model.homeStep) {
-      when { _tag: 'EnterRoomId', let username }: ({
+      when { _tag: 'EnterRoomId', let username }: {
         model: modifyFields(model, {
           homeStep: () =>
             HomeStep.EnterRoomId({
@@ -72,8 +72,8 @@ export const update = (model: Model, message: Message) =>
             }),
           formError: () => Option.none(),
         }),
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     SubmittedJoinRoomForm: () =>
@@ -97,7 +97,7 @@ export const update = (model: Model, message: Message) =>
               const result = { model, commands: Arr.fromOption(maybeJoin) }
               result
             };
-        default: ({ model });
+        default: { model };
       },
 
     SucceededCreateRoom: ({ roomId, player }) => ({

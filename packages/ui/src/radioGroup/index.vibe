@@ -260,14 +260,14 @@ const internalView = defineView<Model, Message, ViewInputs>(
     const { nextKey, previousKey } = do {
       const nativeMatchInput20 = orientation
       const nativeMatchResult20 = match (nativeMatchInput20) {
-        when 'Horizontal': ({
+        when 'Horizontal': {
           nextKey: 'ArrowRight',
           previousKey: 'ArrowLeft',
-        });
-        when 'Vertical': ({
+        };
+        when 'Vertical': {
           nextKey: 'ArrowDown',
           previousKey: 'ArrowUp',
-        });
+        };
       }
       nativeMatchResult20
     }

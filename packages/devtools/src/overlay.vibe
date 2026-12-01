@@ -275,7 +275,7 @@ const formatTimeDelta = (deltaMs: number): string => match (deltaMs) {
   when let ms and if (numberIsLessThan(MILLIS_PER_SECOND)(ms)): `+${
     Math.round(ms)
   }ms`;
-  when let ms: `+${toFixed((ms / MILLIS_PER_SECOND), 1)}s`;
+  when let ms: `+${toFixed(ms / MILLIS_PER_SECOND, 1)}s`;
 }
 
 const MESSAGE_LIST_SELECTOR = '.message-list'
@@ -549,8 +549,10 @@ export const PersistDevToolsState = Command.define('PersistDevToolsState', {
         catch: (error) => error,
       }))
     })
-    |> Effect.catch(%, () =>
-      Effect.succeed(Message.CompletedPersistDevToolsState()))
+    |> Effect.catch(
+      %,
+      () => Effect.succeed(Message.CompletedPersistDevToolsState()),
+    )
     |> Effect.provide(%, BrowserKeyValueStore.layerLocalStorage),
 })
 
@@ -779,17 +781,17 @@ const makeUpdate = (
       ClickedRow: ({ index }) =>
         do {
           const $matchResult: UpdateReturn = match (mode) {
-            when 'TimeTravel': ({
+            when 'TimeTravel': {
               model,
               commands: [jumpToAndInspect(index)],
-            });
-            when 'Inspect': ({
+            };
+            when 'Inspect': {
               model: modifyFields(model, {
                 selectedIndex: () => index,
                 isFollowingLatest: () => false,
               }),
               commands: [inspectState(index)],
-            });
+            };
           }
           $matchResult
         },
@@ -2392,7 +2394,7 @@ const buildOverlayView = (
           ),
           maybeAction: Option.none(),
         };
-      when 'Inspect': ({
+      when 'Inspect': {
         status: h.span(
           [h.Class(`${statusClass} text-dt-accent`)],
           [
@@ -2411,7 +2413,7 @@ const buildOverlayView = (
             ['Follow Latest →'],
           ),
         ),
-      });
+      };
     }
 
     const maybeClearHistoryButton = OptionExt.when(

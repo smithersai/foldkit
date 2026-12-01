@@ -100,7 +100,7 @@ export const update = (model: Model, message: Message) =>
             commands: [GenerateApplePosition({ snake: nextSnake })],
           })
         };
-        default: ({ model });
+        default: { model };
       },
 
     TickedClock: () => {

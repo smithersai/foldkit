@@ -91,47 +91,48 @@ const scheduleDelayedCleanup = effect (
   try Effect.forkDetach(scheduledCleanup)
 }
 
-export const subscribeToRoom = (
-  roomByIdRef: SubscriptionRef<Shared.RoomById>,
-  progressByGamePlayerRef: SubscriptionRef<ProgressByGamePlayer>,
-  pendingCleanupPlayerIdsRef: Ref<PendingCleanupPlayerIds>,
-) =>
-(
-  payload: Rpc.Payload<typeof Shared.subscribeToRoomRpc>,
-): Stream<Shared.RoomWithPlayerProgress, Shared.RoomNotFoundError> =>
-  Stream.fromEffect(
-    cancelPendingCleanup(pendingCleanupPlayerIdsRef, payload.playerId),
-  ).pipe(
-    Stream.drain,
-    Stream.concat(SubscriptionRef.changes(roomByIdRef)),
-    Stream.mapEffect(effect roomById => {
-      const room = try getById(roomById, payload.roomId)
-      const maybePlayerProgress = match (room.maybeGame) {
-        when Option.Some(let game): try getPlayerProgress(
-          progressByGamePlayerRef,
-          payload.playerId,
-          game.id,
-        );
-        when Option.None: Option.none<Shared.PlayerProgress>();
-      }
+export const subscribeToRoom =
+  (
+    roomByIdRef: SubscriptionRef<Shared.RoomById>,
+    progressByGamePlayerRef: SubscriptionRef<ProgressByGamePlayer>,
+    pendingCleanupPlayerIdsRef: Ref<PendingCleanupPlayerIds>,
+  ) =>
+  (
+    payload: Rpc.Payload<typeof Shared.subscribeToRoomRpc>,
+  ): Stream<Shared.RoomWithPlayerProgress, Shared.RoomNotFoundError> =>
+    Stream.fromEffect(
+      cancelPendingCleanup(pendingCleanupPlayerIdsRef, payload.playerId),
+    ).pipe(
+      Stream.drain,
+      Stream.concat(SubscriptionRef.changes(roomByIdRef)),
+      Stream.mapEffect(effect roomById => {
+        const room = try getById(roomById, payload.roomId)
+        const maybePlayerProgress = match (room.maybeGame) {
+          when Option.Some(let game): try getPlayerProgress(
+            progressByGamePlayerRef,
+            payload.playerId,
+            game.id,
+          );
+          when Option.None: Option.none<Shared.PlayerProgress>();
+        }
 
-      return Shared.RoomWithPlayerProgress.make({
-        room,
-        maybePlayerProgress,
-      })
-    }),
-    Stream.throttle({
-      cost: () => 1,
-      duration: Duration.millis(ROOM_UPDATE_THROTTLE_MS),
-      units: 1,
-    }),
-    Stream.ensuring(
-      scheduleDelayedCleanup(
-        roomByIdRef,
-        progressByGamePlayerRef,
-        pendingCleanupPlayerIdsRef,
-        payload.roomId,
-        payload.playerId,
+        return Shared.RoomWithPlayerProgress.make({
+          room,
+          maybePlayerProgress,
+        })
+      }),
+      Stream.throttle({
+        cost: () => 1,
+        duration: Duration.millis(ROOM_UPDATE_THROTTLE_MS),
+        units: 1,
+      }),
+      Stream.ensuring(
+        scheduleDelayedCleanup(
+          roomByIdRef,
+          progressByGamePlayerRef,
+          pendingCleanupPlayerIdsRef,
+          payload.roomId,
+          payload.playerId,
+        ),
       ),
-    ),
-  )
+    )

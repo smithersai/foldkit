@@ -143,8 +143,8 @@ export type AppTransition = Transition.Transition<AppRoute>
 const nextSequenceNumber = (
   transitionLog: ReadonlyArray<LoggedTransition>,
 ): number => match (Arr.head(transitionLog)) {
-  when Option.None: (1);
-  when Option.Some(let newestEntry): (newestEntry.sequenceNumber + 1);
+  when Option.None: 1;
+  when Option.Some(let newestEntry): newestEntry.sequenceNumber + 1;
 }
 
 const logTransition = (transition: AppTransition): Step => model => ({
@@ -467,14 +467,14 @@ const neighborView = (
   maybeNeighbor: Option<Painting>,
   h: HtmlBuilder<Message>,
 ): Html => match (maybeNeighbor) {
-  when Option.None: (h.span([h.Class('text-gray-300')], [label]));
-  when Option.Some(let neighbor): (h.a(
+  when Option.None: h.span([h.Class('text-gray-300')], [label]);
+  when Option.Some(let neighbor): h.a(
     [
       h.Href(paintingRouter({ paintingId: neighbor.id })),
       h.Class('text-indigo-600 hover:underline font-medium'),
     ],
     [label],
-  ));
+  );
 }
 
 const paintingNeighborsView = (
@@ -563,7 +563,7 @@ const paintingView = (
   h: HtmlBuilder<Message>,
 ): Html =>
   match (findPaintingWithIndex(paintingId)) {
-    when Option.None: (missingPaintingView(paintingId, h));
+    when Option.None: missingPaintingView(paintingId, h);
     when Option.Some(let matchedOptionValue): do {
       const { painting, paintingIndex } = matchedOptionValue
       foundPaintingView(painting, paintingIndex, paintingStatus, h)
@@ -597,9 +597,11 @@ const studioView = (
         [h.Class('mt-6')],
         [
           match (maybeSavedDraft) {
-            when Option.None:
-              (h.p([h.Class('text-sm text-gray-500')], ['Nothing saved yet.']));
-            when Option.Some(let savedDraft): (h.div(
+            when Option.None: h.p(
+              [h.Class('text-sm text-gray-500')],
+              ['Nothing saved yet.'],
+            );
+            when Option.Some(let savedDraft): h.div(
               [h.Class('bg-white border border-gray-200 rounded-lg p-4')],
               [
                 h.h2(
@@ -612,7 +614,7 @@ const studioView = (
                 ),
                 h.p([h.Class('text-gray-800')], [savedDraft]),
               ],
-            ));
+            );
           },
         ],
       ),

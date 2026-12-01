@@ -230,16 +230,16 @@ const engineControlsView = (
   h: HtmlBuilder<Message>,
 ): Html => {
   const controls = match (engine) {
-    when { _tag: 'Booting' } or { _tag: 'Ready' }: ({
+    when { _tag: 'Booting' } or { _tag: 'Ready' }: {
       label: 'Stop engine',
       message: Message.ClickedStopEngine(),
       colorClassName: 'bg-red-500 hover:bg-red-600',
-    });
-    when { _tag: 'Off' } or { _tag: 'Failed' }: ({
+    };
+    when { _tag: 'Off' } or { _tag: 'Failed' }: {
       label: 'Start engine',
       message: Message.ClickedStartEngine(),
       colorClassName: 'bg-green-500 hover:bg-green-600',
-    });
+    };
   }
 
   return h.div(

@@ -275,8 +275,8 @@ const artworkDetailView = (artworkId: number, h: HtmlBuilder<Message>): Html =>
     [h.Class('mx-auto max-w-5xl px-6')],
     [
       match (findArtwork(artworkId)) {
-        when Option.None: (missingArtworkView(artworkId, h));
-        when Option.Some(let artwork): (foundArtworkView(artwork, h));
+        when Option.None: missingArtworkView(artworkId, h);
+        when Option.Some(let artwork): foundArtworkView(artwork, h);
       },
     ],
   )
@@ -306,8 +306,8 @@ const routeTitle = (route: AppRoute): string =>
     Artwork: (
       { artworkId },
     ) => match (findArtwork(artworkId)) {
-      when Option.None: ('Artwork Not Found | View Transitions');
-      when Option.Some(let artwork): (`${artwork.title} | View Transitions`);
+      when Option.None: 'Artwork Not Found | View Transitions';
+      when Option.Some(let artwork): `${artwork.title} | View Transitions`;
     },
     NotFound: () => 'Page Not Found | View Transitions',
   })

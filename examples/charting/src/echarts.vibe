@@ -103,10 +103,10 @@ const adoptionOption = (
   args: ChartOptionArgs,
 ): EChartsOption =>
   match (findPackageSnapshot(args.telemetry, args.selectedPackageId)) {
-    when Option.None: (baseOption(
+    when Option.None: baseOption(
       'Adoption',
       `${packageIdToSpec(args.selectedPackageId).displayName} telemetry`,
-    ));
+    );
     when Option.Some(let snapshot): do {
       const weeks = visibleWeeks(args.telemetry, args.period)
       const weekLabels = Arr.map(weeks, ({ weekStart }) => weekLabel(weekStart))
@@ -325,27 +325,28 @@ const packageSnapshotToDownloadDatumLabel =
     } ${snapshot.displayName} downloads`,
   })
 
-const weekToDatumLabels = (
-  telemetry: Telemetry,
-): (week: WeeklyTelemetry) => ReadonlyArray<DatumLabel> =>
-(week: WeeklyTelemetry): ReadonlyArray<DatumLabel> => [
-  ...Arr.map(
-    telemetry.packages,
-    packageSnapshotToDownloadDatumLabel(week.weekStart),
-  ),
-  {
-    id: datumId('Adoption', 'Stars', week.weekStart),
-    label: `${week.weekStart}: ${week.cumulativeStars} stars`,
-  },
-  {
-    id: datumId('Velocity', 'Commits', week.weekStart),
-    label: `${week.weekStart}: ${week.commits} commits`,
-  },
-  {
-    id: datumId('Velocity', 'Releases', week.weekStart),
-    label: `${week.weekStart}: ${week.releases} releases`,
-  },
-]
+const weekToDatumLabels =
+  (
+    telemetry: Telemetry,
+  ): (week: WeeklyTelemetry) => ReadonlyArray<DatumLabel> =>
+  (week: WeeklyTelemetry): ReadonlyArray<DatumLabel> => [
+    ...Arr.map(
+      telemetry.packages,
+      packageSnapshotToDownloadDatumLabel(week.weekStart),
+    ),
+    {
+      id: datumId('Adoption', 'Stars', week.weekStart),
+      label: `${week.weekStart}: ${week.cumulativeStars} stars`,
+    },
+    {
+      id: datumId('Velocity', 'Commits', week.weekStart),
+      label: `${week.weekStart}: ${week.commits} commits`,
+    },
+    {
+      id: datumId('Velocity', 'Releases', week.weekStart),
+      label: `${week.weekStart}: ${week.releases} releases`,
+    },
+  ]
 
 export const makeChartOption = (args: ChartOptionArgs) => match (args.chartMode) {
   when 'Adoption': adoptionOption(args);

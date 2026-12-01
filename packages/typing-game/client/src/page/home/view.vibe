@@ -21,9 +21,10 @@ export const view = Submodel.defineView<Model, Message>((model, h): Html => {
 
   const welcomeText = match (maybeUsername) {
     when Option.None: h.empty;
-    when Option.Some(let username): h.h2([h.Class('mb-6')], [
-      `Welcome, ${username}!`,
-    ]);
+    when Option.Some(let username): h.h2(
+      [h.Class('mb-6')],
+      [`Welcome, ${username}!`],
+    );
   }
 
   return h.div(

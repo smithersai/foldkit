@@ -43,11 +43,11 @@ const syncChart = (args: {
 const refetchTelemetry = (
   model: Model,
 ): UpdateReturn => match (AsyncData.revalidateOrLoad(model.telemetry)) {
-  when Option.None: ({ model });
-  when Option.Some(let nextTelemetry): ({
+  when Option.None: { model };
+  when Option.Some(let nextTelemetry): {
     model: modifyFields(model, { telemetry: () => nextTelemetry }),
     commands: [FetchTelemetry()],
-  });
+  };
 }
 
 const selectedControl =

@@ -568,7 +568,7 @@ export const view = (
           when { _tag: "None" }: withoutTableOfContents(
             NotFound.view(moduleSlug, homeRouter()),
           );
-          when { _tag: "Some", value: let module }: ({
+          when { _tag: "Some", value: let module }: {
             content: lazyApiReference(renderApiReference, [
               model.apiReference,
               module,
@@ -578,7 +578,7 @@ export const view = (
             tableOfContents: Option.some(
               ApiReference.toModuleTableOfContents(module),
             ),
-          });
+          };
         },
         onFailure: (error) =>
           withoutTableOfContents(ApiReference.failureView(error)),

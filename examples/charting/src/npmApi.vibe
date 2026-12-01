@@ -58,10 +58,13 @@ export const NpmApiLive: Layer<NpmApi, never, HttpClient> = Layer.effect(
           encodePackageName(spec.npmName)
         }`
         return effect {
-          return try all({
-            downloads: fetch_(NpmDownloadsResponse)(downloadsUrl),
-            packument: fetch_(NpmPackument)(packumentUrl),
-          }, { concurrency: 'unbounded' })
+          return try all(
+            {
+              downloads: fetch_(NpmDownloadsResponse)(downloadsUrl),
+              packument: fetch_(NpmPackument)(packumentUrl),
+            },
+            { concurrency: 'unbounded' },
+          )
         }
       },
     }

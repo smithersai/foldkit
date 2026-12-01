@@ -126,7 +126,7 @@ export const update = (model: Model, message: Message) =>
         model,
         message,
       );
-      default: ({ model });
+      default: { model };
     },
     CompletedNavigateInternal: () => ({ model }),
     CompletedLoadExternal: () => ({ model }),

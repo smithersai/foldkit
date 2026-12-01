@@ -200,16 +200,17 @@ export type Refreshable<Model, Message, A, E, R = never> = Readonly<{
  *    load: LoadAllNotes(),
  *  })
  *  ``` */
-export const refresh = <Model, Message, A, E, R = never>(
-  refreshable: Refreshable<Model, Message, A, E, R>,
-): Step<Model, Message, R> =>
-model => match (refreshable.read(model).flatMap(refreshable.revalidate)) {
-  when Option.Some(let next): ({
-    model: refreshable.write(model, next),
-    commands: [refreshable.load],
-  });
-  default: ({ model });
-}
+export const refresh =
+  <Model, Message, A, E, R = never>(
+    refreshable: Refreshable<Model, Message, A, E, R>,
+  ): Step<Model, Message, R> =>
+  model => match (refreshable.read(model).flatMap(refreshable.revalidate)) {
+    when Option.Some(let next): {
+      model: refreshable.write(model, next),
+      commands: [refreshable.load],
+    };
+    default: { model };
+  }
 
 /** The four capabilities that fold one child Submodel's update into the
  *  parent, for a child whose update cannot emit an OutMessage.

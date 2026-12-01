@@ -112,7 +112,7 @@ export function update(model: Model, message: Message): UpdateReturn {
       }
 
       return match (model.transitionState) {
-        when 'EnterStart': ({
+        when 'EnterStart': {
           model: modifyFields(model, {
             transitionState: () => 'EnterAnimating',
           }),
@@ -122,16 +122,16 @@ export function update(model: Model, message: Message): UpdateReturn {
               generation: model.transitionGeneration,
             }),
           ],
-        });
-        when 'LeaveStart': ({
+        };
+        when 'LeaveStart': {
           model: modifyFields(model, {
             transitionState: () => 'LeaveAnimating',
           }),
           outMessage: OutMessage.StartedLeaveAnimating({
             generation: model.transitionGeneration,
           }),
-        });
-        default: ({ model });
+        };
+        default: { model };
       }
     },
 
@@ -141,18 +141,18 @@ export function update(model: Model, message: Message): UpdateReturn {
       }
 
       return match (model.transitionState) {
-        when 'EnterAnimating': ({
+        when 'EnterAnimating': {
           model: modifyFields(model, {
             transitionState: () => 'Idle',
           }),
-        });
-        when 'LeaveAnimating': ({
+        };
+        when 'LeaveAnimating': {
           model: modifyFields(model, {
             transitionState: () => 'Idle',
           }),
           outMessage: OutMessage.TransitionedOut(),
-        });
-        default: ({ model });
+        };
+        default: { model };
       }
     },
   })

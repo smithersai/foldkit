@@ -51,16 +51,16 @@ export const collectDemoLabels = (
         entries: Arr.empty<DemoLabelEntry>(),
       },
       (walk: DemoLabelWalk, block) => match (block) {
-        when { _tag: 'Heading' } and let heading: ({
+        when { _tag: 'Heading' } and let heading: {
           maybeHeadingId: Option.fromNullishOr(idByHeading.get(heading)),
           entries: walk.entries,
-        });
+        };
         when { _tag: 'Island' } and let island: match (demoLabelEntry(island, walk.maybeHeadingId)) {
           when { _tag: "None" }: walk;
-          when { _tag: "Some", value: let entry }: ({
+          when { _tag: "Some", value: let entry }: {
             maybeHeadingId: walk.maybeHeadingId,
             entries: Arr.append(walk.entries, entry),
-          });
+          };
         };
         default: walk;
       },

@@ -66,8 +66,10 @@ const entryMatchesPatterns = (
     } = {
       onNone: () => true,
       onSome: patterns =>
-        HashSet.some(entry.diff.changedPaths, path =>
-          matchesAnyPathPattern(path, patterns)),
+        HashSet.some(
+          entry.diff.changedPaths,
+          path => matchesAnyPathPattern(path, patterns),
+        ),
     }
     const { onNone: $optionNone, onSome: $optionSome } = $optionHandlers
     match ($optionSubject) {

@@ -151,7 +151,7 @@ export const update = (model: Model, message: Message) =>
     }),
 
     SubmittedNewCard: () => match (model.maybeNewCardColumnId) {
-      when Option.None: ({ model });
+      when Option.None: { model };
       when Option.Some(let columnId): submitNewCard(model, columnId);
     },
 

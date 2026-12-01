@@ -256,11 +256,12 @@ const staticPage = <Tag extends string>(
   route: StaticRouteConstructor<Tag>,
 ) => pipe(literal(slug), mapTo(route))
 
-const section = (sectionSlug: string) =>
-<Tag extends string>(
-  pageSlug: string,
-  route: StaticRouteConstructor<Tag>,
-) => pipe(literal(sectionSlug), slash(literal(pageSlug)), mapTo(route))
+const section =
+  (sectionSlug: string) =>
+  <Tag extends string>(
+    pageSlug: string,
+    route: StaticRouteConstructor<Tag>,
+  ) => pipe(literal(sectionSlug), slash(literal(pageSlug)), mapTo(route))
 
 const getStarted = section('get-started')
 const introduction = section('introduction')

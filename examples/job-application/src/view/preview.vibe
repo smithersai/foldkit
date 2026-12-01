@@ -142,10 +142,10 @@ const educationSection = (education: Education.Model): Html =>
     [ih.Class('mb-4')],
     [
       sectionHeading('Education'),
-      ...Arr.filter(education.entries, entry =>
-        Str.isNonEmpty(entry.school.value)).map(entry =>
-          educationEntryView(entry)
-        ),
+      ...Arr.filter(
+        education.entries,
+        entry => Str.isNonEmpty(entry.school.value),
+      ).map(entry => educationEntryView(entry)),
     ],
   )
 
@@ -233,8 +233,8 @@ export const preview = ({
     : 'Your Name'
 
   const pronounLabel = match (maybeSelectedPronoun) {
-    when Option.None: ('');
-    when Option.Some(let value): (value === 'Other' ? customPronouns : value);
+    when Option.None: '';
+    when Option.Some(let value): value === 'Other' ? customPronouns : value;
   }
 
   const hasExperience = Arr.some(

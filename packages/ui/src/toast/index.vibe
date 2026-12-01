@@ -66,44 +66,44 @@ const positionToContainerStyle = (
   }
 
   return match (position) {
-    when 'TopLeft': ({
+    when 'TopLeft': {
       ...base,
       top: '0',
       left: '0',
       flexDirection: 'column-reverse',
-    });
-    when 'TopCenter': ({
+    };
+    when 'TopCenter': {
       ...base,
       top: '0',
       left: '50%',
       transform: 'translateX(-50%)',
       flexDirection: 'column-reverse',
-    });
-    when 'TopRight': ({
+    };
+    when 'TopRight': {
       ...base,
       top: '0',
       right: '0',
       flexDirection: 'column-reverse',
-    });
-    when 'BottomLeft': ({
+    };
+    when 'BottomLeft': {
       ...base,
       bottom: '0',
       left: '0',
       flexDirection: 'column',
-    });
-    when 'BottomCenter': ({
+    };
+    when 'BottomCenter': {
       ...base,
       bottom: '0',
       left: '50%',
       transform: 'translateX(-50%)',
       flexDirection: 'column',
-    });
-    when 'BottomRight': ({
+    };
+    when 'BottomRight': {
       ...base,
       bottom: '0',
       right: '0',
       flexDirection: 'column',
-    });
+    };
   }
 }
 

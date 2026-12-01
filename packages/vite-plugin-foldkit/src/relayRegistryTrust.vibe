@@ -400,8 +400,10 @@ const symbolicAccessRights = (
     ),
     codes => {
       const isComplete = Arr.length(codes) * 2 === rights.length
-      const areKnown = Arr.every(codes, code =>
-        Arr.contains(SDDL_ACCESS_RIGHT_CODES, code))
+      const areKnown = Arr.every(
+        codes,
+        code => Arr.contains(SDDL_ACCESS_RIGHT_CODES, code),
+      )
 
       return isComplete && areKnown && Arr.isArrayNonEmpty(codes)
         ? Option.some(codes)

@@ -168,8 +168,8 @@ export const update = (model: Model, message: Message) =>
             EditingState.Editing({
               id,
               text: match (maybeTodo) {
-                when Option.None: ('');
-                when Option.Some(let todo): (todo.text);
+                when Option.None: '';
+                when Option.Some(let todo): todo.text;
               },
             }),
         }),
@@ -299,8 +299,8 @@ const todoItemView = (
   maybeEditingText: Option<string>,
   h: HtmlBuilder<Message>,
 ): Html => match (maybeEditingText) {
-  when Option.None: (nonEditingTodoView(todo, h));
-  when Option.Some(let text): (editingTodoView(todo, text, h));
+  when Option.None: nonEditingTodoView(todo, h);
+  when Option.Some(let text): editingTodoView(todo, text, h);
 }
 
 const editingTodoView = (

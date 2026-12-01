@@ -195,7 +195,12 @@ export const noEmptyToParentOutMessage = Rule.define({
               TO_PARENT_OUT_MESSAGE_PROPERTY,
             ),
         )
-        const comments = try Effect.orDie(Effect.try({ try: () => ctx.sourceCode.getCommentsInside(node), catch: cause => cause }))
+        const comments = try Effect.orDie(
+          Effect.try({
+            try: () => ctx.sourceCode.getCommentsInside(node),
+            catch: cause => cause,
+          }),
+        )
         const hasComments = EffectArray.isReadonlyArrayNonEmpty(comments)
 
         return try Effect.forEach(

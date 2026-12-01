@@ -312,9 +312,11 @@ export const noArrayIndexViewKeys = Rule.define({
       },
       'ArrowFunctionExpression:exit': effect (node: ESTree.Node) => match (mapCallbackIndexParameter(node, scopeManager)) {
         when Option.None: undefined;
-        when Option.Some:
-          try (Ref.update(indexBindingStack, (activeIndexBindings) =>
-            EffectArray.dropRight(activeIndexBindings, 1)));
+        when Option.Some: try (Ref.update(
+          indexBindingStack,
+          (activeIndexBindings) =>
+            EffectArray.dropRight(activeIndexBindings, 1),
+        ));
       },
       CallExpression: effect (node: ESTree.Node) => {
         if (!isCallExpression(node)) {
@@ -350,8 +352,7 @@ export const noArrayIndexViewKeys = Rule.define({
                 message:
                   `The array index parameter \`${maybeIndexBinding.value.name}\` is used as a view key. Positions shift when the list reorders or loses an item, so the runtime patches the wrong rows. Key this row or Submodel by a stable Model identifier such as \`item.id\` instead.`,
               }),
-            catch: error =>
-              error,
+            catch: error => error,
           })),
         )
       },

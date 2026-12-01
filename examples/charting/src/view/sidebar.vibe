@@ -33,15 +33,15 @@ export const sidebarView = (
     [h.Class('flex flex-col gap-4')],
     [
       match (maybeBanner) {
-        when Option.None: (h.empty);
-        when Option.Some(let banner): (h.div(
+        when Option.None: h.empty;
+        when Option.Some(let banner): h.div(
           [
             h.Class(
               'rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950',
             ),
           ],
           [banner],
-        ));
+        );
       },
       summaryGridView(telemetry, h),
       controlPanelView(model, h),
@@ -241,11 +241,10 @@ export const packagePanelView = (
                           [h.Class('mt-0.5 text-xs text-zinc-500')],
                           [
                             match (maybeSnapshot) {
-                              when Option.None: (spec.role);
-                              when Option.Some(let snapshot):
-                                (`${
-                                  formatCompact(snapshot.lastWeekDownloads)
-                                } last week, v${snapshot.latestVersion}`);
+                              when Option.None: spec.role;
+                              when Option.Some(let snapshot): `${
+                                formatCompact(snapshot.lastWeekDownloads)
+                              } last week, v${snapshot.latestVersion}`;
                             },
                           ],
                         ),

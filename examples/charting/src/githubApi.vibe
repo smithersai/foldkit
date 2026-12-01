@@ -103,20 +103,20 @@ const fetchOptionalGitHubStat =
           return try Schema.decodeUnknownEffect(schema)(json)
         })
         return match (data) {
-          when Option.None: ({
+          when Option.None: {
             data: Option.none<A>(),
             warnings: [`${label} returned an unexpected response shape.`],
-          });
-          when Option.Some(let value): ({
+          };
+          when Option.Some(let value): {
             data: Option.some(value),
             warnings: [],
-          });
+          };
         }
       }) catch effect (error) => match (error) {
-        when GitHubStatError: ({
+        when GitHubStatError: {
           data: Option.none<A>(),
           warnings: [`${label} is unavailable right now.`],
-        });
+        };
         default: throw error;
       }
     }
@@ -127,10 +127,10 @@ const fetchOptionalGitHubStat =
         schedule: Schedule.spaced(STAT_RETRY_DELAY),
         times: STAT_MAX_RETRIES,
       }) catch effect (error) => match (error) {
-        when GitHubStatsPending: ({
+        when GitHubStatsPending: {
           data: Option.none<A>(),
           warnings: [`${label} is still being prepared by GitHub.`],
-        });
+        };
         default: throw error;
       }
     }

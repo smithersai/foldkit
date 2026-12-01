@@ -561,7 +561,7 @@ export const update = (model: Model, message: Message) =>
                   focused,
                   model.locale.firstDayOfWeek,
                 )) {
-                when Option.None: ({ model });
+                when Option.None: { model };
                 when Option.Some(let matchedOption11): do {
                   const [candidate, direction, cap] = matchedOption11
                   const result = applyFocusMove(
@@ -576,11 +576,11 @@ export const update = (model: Model, message: Message) =>
             }
           })();
           when 'Months': match (resolveMonthsKey(key)) {
-            when Option.None: ({ model });
+            when Option.None: { model };
             when Option.Some(let shift): applyMonthsFocusShift(model, shift);
           };
           when 'Years': match (resolveYearsKey(key)) {
-            when Option.None: ({ model });
+            when Option.None: { model };
             when Option.Some(let shift): applyYearsFocusShift(model, shift);
           };
         }
@@ -607,15 +607,15 @@ export const update = (model: Model, message: Message) =>
       do {
         const nativeMatchInput5 = model.viewMode
         const nativeMatchResult5: UpdateReturn = match (nativeMatchInput5) {
-          when 'Days': ({
+          when 'Days': {
             model: modifyFields(model, { viewMode: () => 'Months' }),
             commands: [FocusGrid({ id: model.id })],
-          });
-          when 'Months': ({
+          };
+          when 'Months': {
             model: modifyFields(model, { viewMode: () => 'Years' }),
             commands: [FocusGrid({ id: model.id })],
-          });
-          when 'Years': ({ model });
+          };
+          when 'Years': { model };
         }
         nativeMatchResult5
       },
@@ -1154,8 +1154,7 @@ const buildMonthsAttributes = (
 
   const focusedMonth = match (maybeFocusedDate) {
     when Option.None: viewMonth;
-    when Option.Some(let date):
-      (date.year === viewYear ? date.month : viewMonth);
+    when Option.Some(let date): date.year === viewYear ? date.month : viewMonth;
   }
 
   const handleKeyDown = (

@@ -269,13 +269,13 @@ const postView = (
   const maybePost = findPost(slug)
 
   const contentKey = match (maybePost) {
-    when Option.None: ('Missing');
-    when Option.Some(let post): (`Post-${post.slug}`);
+    when Option.None: 'Missing';
+    when Option.Some(let post): `Post-${post.slug}`;
   }
 
   const content = match (maybePost) {
-    when Option.None: (missingPostView(slug, h));
-    when Option.Some(let post): (h.article(
+    when Option.None: missingPostView(slug, h);
+    when Option.Some(let post): h.article(
       [],
       [
         h.h1([h.Class('text-3xl font-bold text-stone-900')], [post.title]),
@@ -285,7 +285,7 @@ const postView = (
         ),
         proseView(post.document, islandViews(model, h)),
       ],
-    ));
+    );
   }
 
   return h.div(
@@ -333,8 +333,8 @@ const routeTitle = (route: Route.AppRoute): string =>
     Post: (
       { slug },
     ) => match (findPost(slug)) {
-      when Option.None: ('Post Not Found | Devin Jameson');
-      when Option.Some(let post): (`${post.title} | Devin Jameson`);
+      when Option.None: 'Post Not Found | Devin Jameson';
+      when Option.Some(let post): `${post.title} | Devin Jameson`;
     },
     NotFound: () => 'Not Found | Devin Jameson',
   })

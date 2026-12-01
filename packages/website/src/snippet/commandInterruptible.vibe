@@ -28,8 +28,10 @@ const UploadFile = Command.define('UploadFile', {
   execute: ({ uploadId, file }) =>
     postFile(file)
     |> Effect.as(%, Message.SucceededUploadFile({ uploadId }))
-    |> Effect.catch(%, () =>
-      Effect.succeed(Message.FailedUploadFile({ uploadId }))),
+    |> Effect.catch(
+      %,
+      () => Effect.succeed(Message.FailedUploadFile({ uploadId })),
+    ),
 })
 
 const setStatusForId = (uploadId: number, status: UploadStatus) =>

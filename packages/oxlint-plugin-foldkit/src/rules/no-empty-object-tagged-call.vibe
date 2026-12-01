@@ -165,7 +165,13 @@ export const noEmptyObjectTaggedCall = Rule.define({
         ) {
           const unionName = node.id.name
           unionNamespaceNames.add(unionName)
-          const declaredVariables = try Effect.orDie(Effect.try({ try: () => ctx.sourceCode.scopeManager?.getDeclaredVariables(node), catch: cause => cause }))
+          const declaredVariables = try Effect.orDie(
+            Effect.try({
+              try: () =>
+                ctx.sourceCode.scopeManager?.getDeclaredVariables(node),
+              catch: cause => cause,
+            }),
+          )
           const unionVariable = declaredVariables
             ?.find((variable) => variable.name === unionName)
           if (unionVariable !== undefined) {

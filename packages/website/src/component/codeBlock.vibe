@@ -105,21 +105,22 @@ export const highlightedView = (
  * rendered inside a Submodel. Bind once at the top of the view and the call
  * sites below it are unchanged.
  */
-export const highlightedViewFor = (renderSnippet: RenderSnippet) =>
-(
-  id: string,
-  content: Html,
-  rawCode: string,
-  ariaLabel: string,
-  className?: string,
-  title?: string,
-): Html =>
-  highlightedView(
-    id,
-    content,
-    rawCode,
-    ariaLabel,
-    renderSnippet,
-    className,
-    title,
-  )
+export const highlightedViewFor =
+  (renderSnippet: RenderSnippet) =>
+  (
+    id: string,
+    content: Html,
+    rawCode: string,
+    ariaLabel: string,
+    className?: string,
+    title?: string,
+  ): Html =>
+    highlightedView(
+      id,
+      content,
+      rawCode,
+      ariaLabel,
+      renderSnippet,
+      className,
+      title,
+    )

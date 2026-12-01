@@ -42,8 +42,11 @@ const FetchUser = Command.define('FetchUser', {
       const data = try Schema.decodeUnknownEffect(UserSchema)(response)
       return Message.SucceededFetchUser({ data })
     }
-    |> Effect.catch(%, error =>
-      Effect.succeed(Message.FailedFetchUser({ error: String(error) }))),
+    |> Effect.catch(
+      %,
+      error =>
+        Effect.succeed(Message.FailedFetchUser({ error: String(error) })),
+    ),
 })
 
 // UPDATE

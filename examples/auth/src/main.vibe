@@ -43,28 +43,32 @@ export const init: Runtime.RoutingApplicationInit<Model, Message, Flags> = (
 
   return match (flags.maybeSession) {
     when Option.None: match (route) {
-      when { _tag: 'Home' } and let allowed:
-        ({ model: LoggedOut.init(allowed) });
-      when { _tag: 'Login' } and let allowed:
-        ({ model: LoggedOut.init(allowed) });
-      when { _tag: 'NotFound' } and let allowed:
-        ({ model: LoggedOut.init(allowed) });
-      default: ({
+      when { _tag: 'Home' } and let allowed: { model: LoggedOut.init(allowed) };
+      when { _tag: 'Login' } and let allowed: {
+        model: LoggedOut.init(allowed),
+      };
+      when { _tag: 'NotFound' } and let allowed: {
+        model: LoggedOut.init(allowed),
+      };
+      default: {
         model: LoggedOut.init(AppRoute.Login()),
         commands: [RedirectToLogin()],
-      });
+      };
     };
     when Option.Some(let session): match (route) {
-      when { _tag: 'Dashboard' } and let allowed:
-        ({ model: LoggedIn.init(allowed, session) });
-      when { _tag: 'Settings' } and let allowed:
-        ({ model: LoggedIn.init(allowed, session) });
-      when { _tag: 'NotFound' } and let allowed:
-        ({ model: LoggedIn.init(allowed, session) });
-      default: ({
+      when { _tag: 'Dashboard' } and let allowed: {
+        model: LoggedIn.init(allowed, session),
+      };
+      when { _tag: 'Settings' } and let allowed: {
+        model: LoggedIn.init(allowed, session),
+      };
+      when { _tag: 'NotFound' } and let allowed: {
+        model: LoggedIn.init(allowed, session),
+      };
+      default: {
         model: LoggedIn.init(AppRoute.Dashboard(), session),
         commands: [RedirectToDashboard()],
-      });
+      };
     };
   }
 }

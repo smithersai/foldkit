@@ -243,12 +243,15 @@ export const view = (model: Model, h: HtmlBuilder<Message>): Document => {
           lazyToggleAllLabel(toggleAllLabelView, [h]),
           h.ul(
             [h.Class('todo-list')],
-            EffectArray.map(filteredTodos, (todo) =>
-              lazyTodo(todo.id, todoItemView, [
-                todo,
-                maybeEditingTextFor(model.editing, todo.id),
-                h,
-              ])),
+            EffectArray.map(
+              filteredTodos,
+              (todo) =>
+                lazyTodo(todo.id, todoItemView, [
+                  todo,
+                  maybeEditingTextFor(model.editing, todo.id),
+                  h,
+                ]),
+            ),
           ),
         ],
       ),

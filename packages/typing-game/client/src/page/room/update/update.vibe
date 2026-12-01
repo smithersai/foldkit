@@ -172,13 +172,14 @@ export const update = (
 
     CompletedWaitForExitCountdownInterval: () => {
       const nextSecondsLeft = Num.decrement(model.exitCountdownSecondsLeft)
-      const maybeTick = optionWhen(nextSecondsLeft > 0, () =>
-        WaitForExitCountdownInterval())
+      const maybeTick = optionWhen(
+        nextSecondsLeft > 0,
+        () => WaitForExitCountdownInterval(),
+      )
 
       return {
         model: modifyFields(model, {
-          exitCountdownSecondsLeft: () =>
-            nextSecondsLeft,
+          exitCountdownSecondsLeft: () => nextSecondsLeft,
         }),
         commands: Arr.fromOption(maybeTick),
       }
@@ -207,11 +208,11 @@ export const update = (
 
 const handleKeyPressed =
   (model: Model) => ({ key }: { key: string }): UpdateReturn => match (AsyncData.getData(model.roomAsyncData)) {
-    when Option.None: ({ model });
+    when Option.None: { model };
     when Option.Some(let room): match (room.status) {
       when { _tag: 'Waiting' }: whenWaiting(model, key, room);
       when { _tag: 'Finished' }: whenFinished(model, key, room);
-      default: ({ model });
+      default: { model };
     };
   }
 
@@ -224,7 +225,7 @@ const whenWaiting = (
   return match (key) {
     when 'Backspace': leaveRoom(model);
     when 'Enter': startGame();
-    default: ({ model });
+    default: { model };
   }
 }
 
@@ -239,7 +240,7 @@ const whenFinished = (
       ? leaveRoom(model)
       : { model };
     when 'Enter': startGame();
-    default: ({ model });
+    default: { model };
   }
 }
 
@@ -253,7 +254,7 @@ const leaveRoom = (model: Model): UpdateReturn => ({
 
 const handleStartGame = (model: Model, room: Shared.Room) => (): UpdateReturn =>
   match (model.maybeSession) {
-    when Option.None: ({ model });
+    when Option.None: { model };
     when Option.Some(let session): do {
       const isHost = session.player.id === room.hostId
       const maybeStartGame = optionWhen(

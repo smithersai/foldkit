@@ -127,7 +127,7 @@ export const resolveColor = (
   theme: PaletteTheme,
 ): HexColor => match (cell) {
   when Option.None: EMPTY_COLOR;
-  when Option.Some(let index): (theme.colors[index] ?? EMPTY_COLOR);
+  when Option.Some(let index): theme.colors[index] ?? EMPTY_COLOR;
 }
 
 export const currentPaletteTheme = (

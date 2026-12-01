@@ -439,8 +439,10 @@ const symbolicAccessRights = (
     ),
     codes => {
       const isComplete = Effect.Array.length(codes) * 2 === rights.length
-      const areKnown = Effect.Array.every(codes, code =>
-        Effect.Array.contains(SDDL_ACCESS_RIGHT_CODES, code))
+      const areKnown = Effect.Array.every(
+        codes,
+        code => Effect.Array.contains(SDDL_ACCESS_RIGHT_CODES, code),
+      )
 
       return isComplete && areKnown && Effect.Array.isArrayNonEmpty(codes)
         ? Option.some(codes)

@@ -39,7 +39,7 @@ export const employmentRange = (
   }
   return (match (maybeEnd) {
     when Option.None: startText;
-    when Option.Some(let end): (`${startText} \u2013 ${yearMonth(end)}`);
+    when Option.Some(let end): `${startText} \u2013 ${yearMonth(end)}`;
   })
 }
 

@@ -22,12 +22,12 @@ export const addItem = (item: Item) => (cart: Cart): Cart => {
 
   return (match (existingCartItem) {
     when Option.None: [...cart, { item, quantity: 1 }];
-    when Option.Some: (mapCartItem(
+    when Option.Some: mapCartItem(
       item.id,
       modifyFields({
         quantity: Num.increment,
       }),
-    )(cart));
+    )(cart);
   })
 }
 

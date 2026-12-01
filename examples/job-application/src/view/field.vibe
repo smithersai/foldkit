@@ -52,9 +52,10 @@ export const input = <ParentMessage>(
                 ),
                 ...match (config.field) {
                   when { _tag: 'Validating' }: [
-                    h.span([h.Class('text-blue-600 text-sm animate-spin')], [
-                      '◐',
-                    ]),
+                    h.span(
+                      [h.Class('text-blue-600 text-sm animate-spin')],
+                      ['◐'],
+                    ),
                   ];
                   when { _tag: 'Valid' }: [
                     h.span([h.Class('text-green-600 text-sm')], ['✓']),

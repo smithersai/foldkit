@@ -16,8 +16,8 @@ const formatFileSize = (bytes: number): string => {
   const belowMegabyte = Num.isLessThan(BYTES_PER_MB)
   return match (bytes) {
     when belowKilobyte: `${bytes} B`;
-    when belowMegabyte: `${toFixed((bytes / BYTES_PER_KB), 1)} KB`;
-    default: `${toFixed((bytes / BYTES_PER_MB), 1)} MB`;
+    when belowMegabyte: `${toFixed(bytes / BYTES_PER_KB, 1)} KB`;
+    default: `${toFixed(bytes / BYTES_PER_MB, 1)} MB`;
   }
 }
 
@@ -125,7 +125,7 @@ export const view = Submodel.defineView<Model, Message>((model, h): Html => {
     [
       h.h3([h.Class('text-sm font-medium text-gray-700')], ['Resume (PDF)']),
       match (maybeResume) {
-        when Option.None: (h.submodel({
+        when Option.None: h.submodel({
           slotId: resumeDrop.id,
           model: resumeDrop,
           view: FileDrop.view,
@@ -151,8 +151,8 @@ export const view = Submodel.defineView<Model, Message>((model, h): Html => {
               ),
           },
           toParentMessage: message => Message.GotResumeDropMessage({ message }),
-        }));
-        when Option.Some(let resume): (resumeView(resume, h));
+        });
+        when Option.Some(let resume): resumeView(resume, h);
       },
     ],
   )

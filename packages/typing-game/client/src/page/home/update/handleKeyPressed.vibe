@@ -20,7 +20,7 @@ export const handleKeyPressed =
     const selectAction = whenSelectAction(model, key)
     return match (homeStep) {
       when { _tag: 'SelectAction' } and let step: selectAction(step);
-      default: ({ model });
+      default: { model };
     }
   }
 
@@ -30,22 +30,23 @@ const whenSelectAction =
     when 'ArrowUp': moveSelection(Num.decrement)(model, selectAction);
     when 'ArrowDown': moveSelection(Num.increment)(model, selectAction);
     when 'Enter': confirmSelection(model)(selectAction);
-    default: ({ model });
+    default: { model };
   }
 
-const moveSelection = (f: (index: number) => number) =>
-(
-  model: Model,
-  { username, selectedAction }: typeof HomeStep.SelectAction.Type,
-): UpdateReturn => ({
-  model: modifyFields(model, {
-    homeStep: () =>
-      HomeStep.SelectAction({
-        username,
-        selectedAction: cycleAction(f)(selectedAction),
-      }),
-  }),
-})
+const moveSelection =
+  (f: (index: number) => number) =>
+  (
+    model: Model,
+    { username, selectedAction }: typeof HomeStep.SelectAction.Type,
+  ): UpdateReturn => ({
+    model: modifyFields(model, {
+      homeStep: () =>
+        HomeStep.SelectAction({
+          username,
+          selectedAction: cycleAction(f)(selectedAction),
+        }),
+    }),
+  })
 
 const cycleAction =
   (f: (a: number) => number) => (selectedAction: HomeAction) => {
@@ -70,11 +71,11 @@ const cycleAction =
 const confirmSelection =
   (model: Model) =>
   (selectAction: typeof HomeStep.SelectAction.Type): UpdateReturn => match (selectAction.selectedAction) {
-    when 'CreateRoom': ({
+    when 'CreateRoom': {
       model,
       commands: [CreateRoom({ username: selectAction.username })],
-    });
-    when 'JoinRoom': ({
+    };
+    when 'JoinRoom': {
       model: modifyFields(model, {
         homeStep: () =>
           HomeStep.EnterRoomId({
@@ -83,11 +84,11 @@ const confirmSelection =
           }),
       }),
       commands: [FocusRoomIdInput()],
-    });
-    when 'ChangeUsername': ({
+    };
+    when 'ChangeUsername': {
       model: modifyFields(model, {
         homeStep: () => HomeStep.EnterUsername({ username: '' }),
       }),
       commands: [FocusUsernameInput()],
-    });
+    };
   }

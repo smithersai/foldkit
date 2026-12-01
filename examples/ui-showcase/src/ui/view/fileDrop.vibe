@@ -34,8 +34,8 @@ const formatFileSize = (bytes: number): string => {
   const isKilobytes = Num.isLessThan(BYTES_PER_MB)
   return match (value) {
     when isBytes: `${bytes} B`;
-    when isKilobytes: `${toFixed((bytes / BYTES_PER_KB), 1)} KB`;
-    default: `${toFixed((bytes / BYTES_PER_MB), 1)} MB`;
+    when isKilobytes: `${toFixed(bytes / BYTES_PER_KB, 1)} KB`;
+    default: `${toFixed(bytes / BYTES_PER_MB, 1)} MB`;
   }
 }
 

@@ -514,14 +514,14 @@ export const WritePlaygroundFile = Command.define('WritePlaygroundFile', {
         )
         return Message.ScheduledWritePlaygroundFile()
       }) catch effect (error) => match (error) {
-        when { _tag: 'ResourceNotAvailable' }: (try Effect.orDie(Effect.try({
+        when { _tag: 'ResourceNotAvailable' }: try Effect.orDie(Effect.try({
           try: () =>
             Message
               .FailedWritePlaygroundFile({
                 reason: 'WebContainer not yet ready',
               }),
           catch: error => error,
-        })));
+        }));
         default: throw error;
       }
     },

@@ -164,12 +164,17 @@ const yearsView = <Message>(
     ],
   )
 
-export const calendarView = <Message>(
-  rootClassName: string,
-  h: HtmlBuilder<Message>,
-) =>
-(u: Calendar.CalendarAttributes) => match (u) {
-  when { _tag: "Days" } and let days: daysView(days, rootClassName, h);
-  when { _tag: "Months" } and let months: monthsView(months, rootClassName, h);
-  when { _tag: "Years" } and let years: yearsView(years, rootClassName, h);
-}
+export const calendarView =
+  <Message>(
+    rootClassName: string,
+    h: HtmlBuilder<Message>,
+  ) =>
+  (u: Calendar.CalendarAttributes) => match (u) {
+    when { _tag: "Days" } and let days: daysView(days, rootClassName, h);
+    when { _tag: "Months" } and let months: monthsView(
+      months,
+      rootClassName,
+      h,
+    );
+    when { _tag: "Years" } and let years: yearsView(years, rootClassName, h);
+  }

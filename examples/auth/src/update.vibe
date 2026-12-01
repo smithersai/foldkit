@@ -140,22 +140,28 @@ export const update = (model: Model, message: Message) =>
 
       return match (model) {
         when { _tag: 'LoggedOut' } and let child: match (route) {
-          when { _tag: 'Home' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          when { _tag: 'Login' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          when { _tag: 'NotFound' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          default: ({ model, commands: [RedirectToLogin()] });
+          when { _tag: 'Home' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          when { _tag: 'Login' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          when { _tag: 'NotFound' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          default: { model, commands: [RedirectToLogin()] };
         };
         when { _tag: 'LoggedIn' } and let child: match (route) {
-          when { _tag: 'Dashboard' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          when { _tag: 'Settings' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          when { _tag: 'NotFound' } and let allowed:
-            ({ model: modifyFields(child, { route: () => allowed }) });
-          default: ({ model, commands: [RedirectToDashboard()] });
+          when { _tag: 'Dashboard' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          when { _tag: 'Settings' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          when { _tag: 'NotFound' } and let allowed: {
+            model: modifyFields(child, { route: () => allowed }),
+          };
+          default: { model, commands: [RedirectToDashboard()] };
         };
       }
     },

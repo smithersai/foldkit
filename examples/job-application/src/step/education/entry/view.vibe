@@ -47,10 +47,14 @@ export const view = Submodel.defineView<Model, Message, ViewInputs>(
               [h.Class('flex w-full items-center justify-between gap-2')],
               [
                 match (model.maybeGraduationYear) {
-                  when Option.None:
-                    (h.span([h.Class('text-gray-400')], ['Select year']));
-                  when Option.Some(let graduationYear):
-                    (h.span([], [graduationYear]));
+                  when Option.None: h.span(
+                    [h.Class('text-gray-400')],
+                    ['Select year'],
+                  );
+                  when Option.Some(let graduationYear): h.span(
+                    [],
+                    [graduationYear],
+                  );
                 },
                 h.span(
                   [h.Class('text-gray-400 shrink-0')],

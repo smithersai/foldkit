@@ -224,8 +224,11 @@ const nonGotMapperOffense = (
     .flatMap((call) => {
       const maybeCalleePath = resolveMemberPath(call.callee)
       const isGotWrapper = references === undefined
-        ? Option.exists(maybeCalleePath, (calleePath) =>
-          gotMessagePattern.test(Array.lastNonEmpty(calleePath)))
+        ? Option.exists(
+          maybeCalleePath,
+          (calleePath) =>
+            gotMessagePattern.test(Array.lastNonEmpty(calleePath)),
+        )
         : Option.exists(
           resolveImportedPath(references, call.callee),
           (importedPath) => {

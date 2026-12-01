@@ -128,7 +128,13 @@ export const noEmptyChildrenArray = Rule.define({
         // dropping the argument would delete along with it.
         if (
           Arr.isReadonlyArrayNonEmpty(
-            try Effect.orDie(Effect.try({ try: () => ctx.sourceCode.getCommentsInside(maybeChildren.value), catch: cause => cause })),
+            try Effect.orDie(
+              Effect.try({
+                try: () =>
+                  ctx.sourceCode.getCommentsInside(maybeChildren.value),
+                catch: cause => cause,
+              }),
+            ),
           )
         ) {
           return undefined

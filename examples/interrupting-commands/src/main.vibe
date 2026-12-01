@@ -155,15 +155,15 @@ export const update = (model: Model, message: Message) =>
         model.uploads,
         upload => upload.id === uploadId && upload.status === 'Cancelled',
       )) {
-      when Option.None: ({ model });
-      when Option.Some(let upload): ({
+      when Option.None: { model };
+      when Option.Some(let upload): {
         model: modifyFields(model, {
           uploads: setStatusForId(uploadId, 'Uploading'),
         }),
         commands: [
           UploadFile({ uploadId, sizeMegabytes: upload.sizeMegabytes }),
         ],
-      });
+      };
     },
 
     SucceededUploadFile: ({ uploadId }) => ({

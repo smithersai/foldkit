@@ -52,12 +52,14 @@ export const basicDemo = (model: Model, h: HtmlBuilder<Message>) => {
       [h.Class(triggerContentClassName)],
       [
         match (maybeDate) {
-          when { _tag: "None" }: h.span([h.Class(placeholderClassName)], [
-            'Pick a date',
-          ]);
-          when { _tag: "Some", value: let date }: h.span([], [
-            formatTriggerLabel(date),
-          ]);
+          when { _tag: "None" }: h.span(
+            [h.Class(placeholderClassName)],
+            ['Pick a date'],
+          );
+          when { _tag: "Some", value: let date }: h.span(
+            [],
+            [formatTriggerLabel(date)],
+          );
         },
         Icon.chevronDown('w-4 h-4'),
       ],

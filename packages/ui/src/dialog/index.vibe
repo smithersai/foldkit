@@ -190,11 +190,11 @@ export const AcquireResources = Mount.define('AcquireResources', {
         const isAcquired = try acquireDialogResources(id, focusSelector)
         return {
           isAcquired,
-          message: (Message.SucceededAcquireResources()),
+          message: Message.SucceededAcquireResources(),
         }
       } catch effect () => ({
         isAcquired: false,
-        message: (Message.FailedAcquireResources()),
+        message: Message.FailedAcquireResources(),
       })
     }
     const { message } = try Effect.acquireRelease(
@@ -276,8 +276,8 @@ const wrapAnimationMessage = (message: Animation.Message): Message =>
 const resumeAnimationAfterAcquisition = (
   model: Model,
 ): Update.Return<Model, Message> => match (model.animation.transitionState) {
-  when 'Idle': ({ model });
-  when 'EnterStart': ({
+  when 'Idle': { model };
+  when 'EnterStart': {
     model,
     commands: [
       Command.mapMessage(
@@ -287,8 +287,8 @@ const resumeAnimationAfterAcquisition = (
         wrapAnimationMessage,
       ),
     ],
-  });
-  when 'EnterAnimating': ({
+  };
+  when 'EnterAnimating': {
     model,
     commands: [
       Command.mapMessage(
@@ -299,8 +299,8 @@ const resumeAnimationAfterAcquisition = (
         wrapAnimationMessage,
       ),
     ],
-  });
-  when 'LeaveStart': ({
+  };
+  when 'LeaveStart': {
     model,
     commands: [
       Command.mapMessage(
@@ -310,8 +310,8 @@ const resumeAnimationAfterAcquisition = (
         wrapAnimationMessage,
       ),
     ],
-  });
-  when 'LeaveAnimating': ({
+  };
+  when 'LeaveAnimating': {
     model,
     commands: [
       Command.mapMessage(
@@ -322,7 +322,7 @@ const resumeAnimationAfterAcquisition = (
         wrapAnimationMessage,
       ),
     ],
-  });
+  };
 }
 
 const foldAnimationOutMessage: (

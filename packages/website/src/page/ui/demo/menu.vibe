@@ -67,10 +67,10 @@ const MENU_ANCHOR: AnchorConfig = {
 
 const menuViewConfig = (itemsClassName: string) => {
   const groupToHeading = (groupKey: string) => match (groupKey) {
-    when 'Danger': ({
+    when 'Danger': {
       content: ih.span([], ['Danger Zone']),
       className: headingClassName,
-    });
+    };
     default: undefined;
   }
 

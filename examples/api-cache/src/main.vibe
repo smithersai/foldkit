@@ -87,22 +87,22 @@ const applyPostsTransition = (
   model: Model,
   maybeNextPosts: Option<PostsData>,
 ): UpdateReturn => match (maybeNextPosts) {
-  when Option.None: ({ model });
-  when Option.Some(let nextPosts): ({
+  when Option.None: { model };
+  when Option.Some(let nextPosts): {
     model: modifyFields(model, { posts: () => nextPosts }),
     commands: [FetchPosts()],
-  });
+  };
 }
 
 const applyStatsTransition = (
   model: Model,
   maybeNextStats: Option<StatsData>,
 ): UpdateReturn => match (maybeNextStats) {
-  when Option.None: ({ model });
-  when Option.Some(let nextStats): ({
+  when Option.None: { model };
+  when Option.Some(let nextStats): {
     model: modifyFields(model, { stats: () => nextStats }),
     commands: [FetchStats()],
-  });
+  };
 }
 
 const setPostDetail = (postId: string, postDetail: PostDetailData) =>
@@ -148,13 +148,13 @@ export const update = (model: Model, message: Message) =>
       })
 
       return match (HashMap.get(model.postDetailById, postId)) {
-        when Option.None: ({
+        when Option.None: {
           model: modifyFields(selectedModel, {
             postDetailById: setPostDetail(postId, PostDetailData.Loading()),
           }),
           commands: [FetchPostDetail({ postId })],
-        });
-        when Option.Some: ({ model: selectedModel });
+        };
+        when Option.Some: { model: selectedModel };
       }
     },
 
@@ -365,9 +365,10 @@ const headerView = (h: HtmlBuilder<Message>): Html =>
   )
 
 const postsTabView = (model: Model, h: HtmlBuilder<Message>): Html => match (model.maybeSelectedPostId) {
-  when Option.None: h.section([h.Class('flex flex-col gap-4')], [
-    postsListView(model, h),
-  ]);
+  when Option.None: h.section(
+    [h.Class('flex flex-col gap-4')],
+    [postsListView(model, h)],
+  );
   when Option.Some(let postId): h.keyed('section')(
     postId,
     [h.Class('flex flex-col gap-4')],

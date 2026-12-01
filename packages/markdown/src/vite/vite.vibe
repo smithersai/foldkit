@@ -187,7 +187,9 @@ export const parseMarkdownWithFrontmatter = (
  * document has no frontmatter block.
  */
 export const markdown = (options: MarkdownPluginOptions = {}): Plugin => {
-  const validatedOptions = runSyncOrThrow(validateMarkdownPluginOptions(options))
+  const validatedOptions = runSyncOrThrow(
+    validateMarkdownPluginOptions(options),
+  )
 
   return {
     name: 'foldkit-markdown',

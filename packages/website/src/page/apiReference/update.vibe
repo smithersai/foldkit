@@ -54,8 +54,11 @@ const disclosuresForApiData = (apiData: ApiData): Disclosures =>
   apiData.parsedApi.modules
   |> Arr.flatMap(%, (module) =>
     module.functions
-    |> Arr.filter(%, (apiFunction) =>
-      signaturesLength(apiFunction) > SIGNATURE_COLLAPSE_THRESHOLD)
+    |> Arr.filter(
+      %,
+      (apiFunction) =>
+        signaturesLength(apiFunction) > SIGNATURE_COLLAPSE_THRESHOLD,
+    )
     |> Arr.map(%, (apiFunction) => {
       const id = scopedId('function', module.name, apiFunction.name)
       return [id, false] as const
@@ -65,11 +68,11 @@ const disclosuresForApiData = (apiData: ApiData): Disclosures =>
 export const update = (model: Model, message: Message) =>
   Message.match<UpdateReturn>(message, {
     RequestedApiData: () => match (AsyncData.loadIfMissing(model.apiData)) {
-      when Option.None: ({ model });
-      when Option.Some(let apiData): ({
+      when Option.None: { model };
+      when Option.Some(let apiData): {
         model: modifyFields(model, { apiData: () => apiData }),
         commands: [LoadApiData()],
-      });
+      };
     },
 
     SucceededLoadApiData: ({ apiData }) => ({

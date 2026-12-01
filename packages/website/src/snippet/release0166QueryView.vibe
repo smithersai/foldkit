@@ -16,8 +16,10 @@ const view = (model: Model, h: HtmlBuilder<Message>): Document => ({
         onData: posts =>
           h.ul(
             [],
-            EffectArray.map(posts, post =>
-              h.keyed('li')(post.id, [], [post.title])),
+            EffectArray.map(
+              posts,
+              post => h.keyed('li')(post.id, [], [post.title]),
+            ),
           ),
       }),
     ],

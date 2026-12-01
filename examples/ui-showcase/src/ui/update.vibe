@@ -58,7 +58,7 @@ const reorderColumns = (
 
   return (match (maybeCard) {
     when Option.None: columns;
-    when Option.Some(let card): (Arr.map(columns, column => {
+    when Option.Some(let card): Arr.map(columns, column => {
       const withRemoved = column.id === fromContainerId
         ? Arr.filter(column.cards, ({ id }) => id !== itemId)
         : column.cards
@@ -74,7 +74,7 @@ const reorderColumns = (
       ]
 
       return modifyFields(column, { cards: () => inserted })
-    }));
+    });
   })
 }
 

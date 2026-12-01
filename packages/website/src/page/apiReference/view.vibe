@@ -171,7 +171,7 @@ const signaturesView = (
   const isInDisclosure = isSignatureDisclosureOpen !== undefined
 
   const { wrapperClass, content } = match (maybeHighlighted) {
-    when { _tag: "None" }: ({
+    when { _tag: "None" }: {
       wrapperClass: clsx('bg-cream dark:bg-gray-800 p-4 font-mono text-sm', {
         rounded: !isInDisclosure,
         'rounded-b-lg rounded-t-none': isInDisclosure,
@@ -183,8 +183,8 @@ const signaturesView = (
           (signature) => signatureChildrenFallback(signature),
         ),
       ],
-    });
-    when { _tag: "Some", value: let highlighted }: ({
+    };
+    when { _tag: "Some", value: let highlighted }: {
       wrapperClass: clsx(
         'text-sm [&_pre]:!py-4 [&_pre]:!pl-4 [&_pre]:!pr-0 [&_code]:block [&_code]:w-fit [&_code]:min-w-full [&_code]:pr-4',
         {
@@ -197,7 +197,7 @@ const signaturesView = (
         h.div([h.InnerHTML(highlighted)]),
         ...allParameterDescriptions(apiFunction),
       ],
-    });
+    };
   }
 
   if (isSignatureDisclosureOpen !== undefined) {

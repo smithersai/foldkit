@@ -215,14 +215,14 @@ export const update = (model: Model, message: Message) =>
   Message.match<UpdateReturn>(message, {
     PressedCell: ({ x, y }) =>
       match (model.tool) {
-        when 'Brush': ({
+        when 'Brush': {
           model: modifyFields(model, {
             grid: () => applyBrush(model, x, y),
             undoStack: () => pushHistory(model.undoStack, model.grid),
             redoStack: () => [],
             isDrawing: () => true,
           }),
-        });
+        };
         when 'Fill': do {
           const nextModel = modifyFields(model, {
             grid: () => applyFill(model, x, y),
@@ -231,14 +231,14 @@ export const update = (model: Model, message: Message) =>
           })
           ;({ model: nextModel, commands: [saveCanvas(nextModel)] })
         };
-        when 'Eraser': ({
+        when 'Eraser': {
           model: modifyFields(model, {
             grid: () => applyEraser(model, x, y),
             undoStack: () => pushHistory(model.undoStack, model.grid),
             redoStack: () => [],
             isDrawing: () => true,
           }),
-        });
+        };
       },
 
     EnteredCell: ({ x, y }) => {
@@ -426,15 +426,15 @@ export const update = (model: Model, message: Message) =>
     GotThemeListboxMessage: ({ message }) => foldThemeListbox(model, message),
 
     ConfirmedGridSizeChange: () => match (model.maybePendingGridSize) {
-      when Option.None: ({ model });
-      when Option.Some(let pendingSize): (Update.combine(model, [
+      when Option.None: { model };
+      when Option.Some(let pendingSize): Update.combine(model, [
         stepModel => applyGridSizeChange(stepModel, pendingSize),
         foldGridSizeConfirmDialogClose,
         stepModel => ({
           model: stepModel,
           commands: [saveCanvas(stepModel)],
         }),
-      ]));
+      ]);
     },
 
     GotGridSizeConfirmDialogMessage: ({ message }) =>

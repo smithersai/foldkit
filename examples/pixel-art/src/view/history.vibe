@@ -167,12 +167,15 @@ const thumbnailEntry = (
       ),
       ...Arr.fromOption(Option.map(maybeOnClick, h.OnClick)),
       ...Arr.fromOption(
-        Option.map(maybeOnClick, clickMessage =>
-          h.OnKeyDownPreventDefault(key =>
-            key === 'Enter' || key === ' '
-              ? Option.some(clickMessage)
-              : Option.none()
-          )),
+        Option.map(
+          maybeOnClick,
+          clickMessage =>
+            h.OnKeyDownPreventDefault(key =>
+              key === 'Enter' || key === ' '
+                ? Option.some(clickMessage)
+                : Option.none()
+            ),
+        ),
       ),
       ...(Option.isSome(maybeOnClick) ? [h.Role('button'), h.Tabindex(0)] : []),
     ],

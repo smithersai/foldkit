@@ -43,7 +43,7 @@ export const flags: Flags!! = effect {
 export const init: Runtime.ApplicationInit<Model, Message, Flags> = flags => ({
   model: {
     grid: match (flags.maybeSavedCanvas) {
-      when Option.None: (createEmptyGrid(DEFAULT_GRID_SIZE));
+      when Option.None: createEmptyGrid(DEFAULT_GRID_SIZE);
       when Option.Some(let matchedOptionValue): do {
         const { grid } = matchedOptionValue
         grid

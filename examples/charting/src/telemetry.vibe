@@ -253,18 +253,19 @@ export const cumulativeStarsByWeek = (
   ).weeks
 }
 
-const commitCountForWeek = (weekStart: string) =>
-(
-  activity: ReadonlyArray<typeof GitHubCommitActivityResponse.Type>,
-): number => match (Arr.findFirst(
-    activity,
-    item =>
-      weekStartForDateTime(DateTime.fromEpochSeconds(item.week))
+const commitCountForWeek =
+  (weekStart: string) =>
+  (
+    activity: ReadonlyArray<typeof GitHubCommitActivityResponse.Type>,
+  ): number => match (Arr.findFirst(
+      activity,
+      item =>
+        weekStartForDateTime(DateTime.fromEpochSeconds(item.week))
         === weekStart,
-  )) {
-  when Option.None: 0;
-  when Option.Some(let item): item.total;
-}
+    )) {
+    when Option.None: 0;
+    when Option.Some(let item): item.total;
+  }
 
 export const weeklyCommitTotals = (
   maybeCommitActivity: Option<

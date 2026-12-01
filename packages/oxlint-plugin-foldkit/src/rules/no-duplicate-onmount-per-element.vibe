@@ -44,9 +44,9 @@ export const noDuplicateOnmountPerElement = Rule.define({
     return {
       ArrayExpression: effect (node: ESTree.Node) => {
         if (!isArrayExpression(node)) return undefined
-        const onMountCallCount = node.elements.filter((element) =>
-          isOnMountCall(element, references)
-        ).length
+        const onMountCallCount =
+          node.elements.filter((element) => isOnMountCall(element, references))
+            .length
         if (onMountCallCount <= 1) {
           return undefined
         }
