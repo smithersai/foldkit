@@ -10,6 +10,7 @@ import {
   type RelayClient,
   errorReason,
 } from './relayClient.vibe'
+import { stringifyJsonIndented } from './throwingCalls.ts'
 
 const RUNTIME_ID_DESCRIPTION =
   'Optional connection id of a specific Foldkit runtime. Defaults to the most recently connected runtime of the most recently started dev server. Call `foldkit_list_runtimes` to find runtimes in other applications, each with its `projectRoot`.'
@@ -211,7 +212,7 @@ export type ToolDefinition = Readonly<{
 }>
 
 const formatResult = (value: unknown): ToolResult => ({
-  content: [{ type: 'text', text: JSON.stringify(value, null, 2) }],
+  content: [{ type: 'text', text: stringifyJsonIndented(value, 2) }],
 })
 
 const formatError = (reason: string): ToolResult => ({
@@ -284,7 +285,7 @@ const callRuntimeRequest = effect (
     return responseToToolResult(response)
   } catch effect (error) => {
     return formatError(
-      try sync((failure: Error) => errorReason(failure), error),
+      try sync(() => errorReason(error)),
     )
   }
 }
@@ -296,26 +297,27 @@ type RuntimeToolInput = Readonly<{ runtime_id?: string | undefined }>
  * issues a typed `Request`, and formats the response. Used for every tool
  * except `foldkit_list_runtimes`, which does not target a specific runtime.
  */
-const runRuntimeTool = <Input extends RuntimeToolInput>(
-  inputSchema: Schema.Codec<Input>,
-  buildRequest: (input: Input) => typeof Request.Type,
-  relayClient: RelayClient,
-): (rawInput: unknown) => ToolResult!! =>
-effect (rawInput: unknown): ToolResult!! => {
-  return effect {
-    const input = try decodeInput(inputSchema, rawInput)
+const runRuntimeTool =
+  <Input extends RuntimeToolInput>(
+    inputSchema: Schema.Codec<Input>,
+    buildRequest: (input: Input) => typeof Request.Type,
+    relayClient: RelayClient,
+  ): (rawInput: unknown) => ToolResult!! =>
+  effect (rawInput: unknown): ToolResult!! => {
+    return effect {
+      const input = try decodeInput(inputSchema, rawInput)
 
-    return try callRuntimeRequest(
-      relayClient,
-      input.runtime_id,
-      () => buildRequest(input),
-    )
-  } catch effect (error) => {
-    return formatError(
-      try sync((failure: Error) => errorReason(failure), error),
-    )
+      return try callRuntimeRequest(
+        relayClient,
+        input.runtime_id,
+        () => buildRequest(input),
+      )
+    } catch effect (error) => {
+      return formatError(
+        try sync(() => errorReason(error)),
+      )
+    }
   }
-}
 
 /**
  * Build the read-only Foldkit DevTools tool definitions. Each tool decodes its
@@ -521,7 +523,7 @@ export const buildTools = (
         }))
       |> Effect.catch(%, effect error =>
         formatError(
-          try sync((failure: Error) => errorReason(failure), error),
+          try sync(() => errorReason(error)),
         )),
   },
 ]

@@ -8,3 +8,8 @@ import { Effect } from 'effect'
 export function runSyncOrThrow<A, E>(effect: Effect.Effect<A, E>): A {
   return Effect.runSync(effect)
 }
+
+/** `JSON.stringify(value, null, indent)`: throws a `TypeError` on a cycle or a `bigint`. */
+export function stringifyJsonIndented(value: unknown, indent: number): string {
+  return JSON.stringify(value, null, indent)
+}

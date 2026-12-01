@@ -1,4 +1,4 @@
-import { Array as EffectArray, Option, Record, Schema } from 'effect'
+import { Array as EffectArray, Option, Record } from 'effect'
 import { Html, inertHtml as ih } from 'foldkit/html'
 
 import {
@@ -31,6 +31,7 @@ import {
   warnInvalidAttributesOnce,
   warnMissingIslandOnce,
 } from './view.platform.js'
+import { decodeUnknownSync } from '../throwingCalls.ts'
 
 /** Rendered inline content, ready to pass as element children. */
 export type InlineContent = ReadonlyArray<Html | string>
@@ -278,7 +279,8 @@ export const islandsFor = <const Definitions extends IslandDefinitions>(
   >
 
   return Record.map(definitions, (attributesSchema, islandName): IslandView => {
-    const decodeAttributes = Schema.decodeUnknownSync(attributesSchema)
+    const decodeAttributes = (attributes: unknown) =>
+      decodeUnknownSync(attributesSchema, attributes)
 
     return (attributes, content, occurrenceIndex): Html => match (Record.get(islandViewsByName, islandName)) {
       when Option.Some(let renderIsland): renderDecodedIsland(
@@ -352,8 +354,10 @@ const blockView = (
     EffectArray.map(list.items, item =>
       views.ListItem(
         item,
-        EffectArray.map(item.blocks, child =>
-          blockView(views, islands, viewState, child)),
+        EffectArray.map(
+          item.blocks,
+          child => blockView(views, islands, viewState, child),
+        ),
       )),
   );
   when { _tag: 'Blockquote' } and let blockquote: views.Blockquote(

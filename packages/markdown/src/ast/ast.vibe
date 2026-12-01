@@ -1,6 +1,7 @@
 import { Option, Predicate, Schema } from 'effect'
 import type { Array, SchemaAST } from 'effect'
 import { taggedStruct } from 'foldkit/schema'
+import { decodeUnknownSync, encodeSync } from '../throwingCalls.ts'
 
 // INLINE
 
@@ -387,7 +388,10 @@ export schema MarkdownDocument { readonly blocks: ReadonlyArray<Block> }
 /** The wire form of {@link MarkdownDocument}. */
 export type MarkdownDocumentEncoded = typeof MarkdownDocument.Encoded
 
-const decodeDocumentUncached = Schema.decodeUnknownSync(MarkdownDocument)
+const decodeDocumentUncached = (
+  wire: unknown,
+  options?: SchemaAST.ParseOptions,
+): MarkdownDocument => decodeUnknownSync(MarkdownDocument, wire, options)
 
 const documentByWire = new WeakMap<object, MarkdownDocument>()
 
@@ -425,4 +429,8 @@ export const decodeDocument = (
 }
 
 /** Encodes a {@link MarkdownDocument} into its JSON-safe wire form. */
-export const encodeDocument = Schema.encodeSync(MarkdownDocument)
+export const encodeDocument = (
+  document: MarkdownDocument,
+  options?: SchemaAST.ParseOptions,
+): typeof MarkdownDocument.Encoded =>
+  encodeSync(MarkdownDocument, document, options)

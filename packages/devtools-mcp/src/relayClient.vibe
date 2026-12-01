@@ -151,82 +151,72 @@ const attemptOpen = effect (url: string): WebSocket!Error => {
     unverifiedReason: UNVERIFIED_RELAY_REASON,
     toError,
   }
-  return try callback<
-    WebSocket,
-    Error,
-    [URL, Option<string>, Option<string>, typeof setup]
-  >(
-    (parsedUrl, maybeToken, maybeChallenge, setup, resume) => {
-      const constructed = Result.try({
-        try: () =>
-          Option.match(Option.all([maybeToken, maybeChallenge]), {
-            onNone: () => new WebSocket(parsedUrl),
-            onSome: ([token, challenge]) =>
-              new WebSocket(parsedUrl, {
-                headers: {
-                  [setup.challengeHeader]: challenge,
-                  [setup.clientProofHeader]: computeRelayProof(
-                    token,
-                    'client',
-                    challenge,
-                  ),
-                },
-              }),
-          }),
-        catch: setup.toError('Failed to open a connection'),
-      })
-      if (Result.isFailure(constructed)) {
-        resume.fail(constructed.failure)
-        return
-      }
-      const socket = constructed.success
-      let isSettled = false
-      let isVerified = Option.isNone(maybeToken)
-      socket.once('upgrade', response => {
-        if (Option.isNone(maybeToken) || Option.isNone(maybeChallenge)) return
-        const presented = response.headers[setup.serverProofHeader]
-        const expected = computeRelayProof(
-          maybeToken.value,
-          'server',
-          maybeChallenge.value,
-        )
-        const isValidProof = Predicate.isString(presented)
-          && setup.proofPattern.test(presented)
-          && matchesRelayProof(expected, presented)
-        if (isValidProof) {
-          isVerified = true
-        } else {
-          isSettled = true
-          socket.terminate()
-          resume.fail(new Error(setup.unverifiedReason))
-        }
-      })
-      socket.once('open', () => {
-        if (!isVerified) {
-          isSettled = true
-          socket.terminate()
-          resume.fail(new Error(setup.unverifiedReason))
-          return
-        }
-        isSettled = true
-        resume(socket)
-      })
-      socket.on('error', error => {
-        if (!isSettled) {
-          isSettled = true
-          resume.fail(error)
-        }
-      })
-      return () => {
+  return try callback<WebSocket, Error>(resume => {
+    const constructed = Result.try({
+      try: () =>
+        Option.match(Option.all([maybeToken, maybeChallenge]), {
+          onNone: () => new WebSocket(parsedUrl),
+          onSome: ([token, challenge]) =>
+            new WebSocket(parsedUrl, {
+              headers: {
+                [setup.challengeHeader]: challenge,
+                [setup.clientProofHeader]: computeRelayProof(
+                  token,
+                  'client',
+                  challenge,
+                ),
+              },
+            }),
+        }),
+      catch: setup.toError('Failed to open a connection'),
+    })
+    if (Result.isFailure(constructed)) {
+      resume(fail(constructed.failure))
+      return
+    }
+    const socket = constructed.success
+    let isSettled = false
+    let isVerified = Option.isNone(maybeToken)
+    socket.once('upgrade', response => {
+      if (Option.isNone(maybeToken) || Option.isNone(maybeChallenge)) return
+      const presented = response.headers[setup.serverProofHeader]
+      const expected = computeRelayProof(
+        maybeToken.value,
+        'server',
+        maybeChallenge.value,
+      )
+      const isValidProof = Predicate.isString(presented)
+        && setup.proofPattern.test(presented)
+        && matchesRelayProof(expected, presented)
+      if (isValidProof) {
+        isVerified = true
+      } else {
         isSettled = true
         socket.terminate()
+        resume(fail(new Error(setup.unverifiedReason)))
       }
-    },
-    parsedUrl,
-    maybeToken,
-    maybeChallenge,
-    setup,
-  )
+    })
+    socket.once('open', () => {
+      if (!isVerified) {
+        isSettled = true
+        socket.terminate()
+        resume(fail(new Error(setup.unverifiedReason)))
+        return
+      }
+      isSettled = true
+      resume(succeed(socket))
+    })
+    socket.on('error', error => {
+      if (!isSettled) {
+        isSettled = true
+        resume(fail(error))
+      }
+    })
+    return sync(() => {
+      isSettled = true
+      socket.terminate()
+    })
+  })
 }
 
 const isOpen = ({ socket }: RelaySocket): boolean =>
@@ -296,9 +286,11 @@ export const makeRelayClient = effect <Services>(
       sockets,
       (relaySocket, key) => !isKept(relaySocket, key),
     )
-    try sync((dropped: HashMap<string, RelaySocket>) => {
-      for (const { socket } of HashMap.values(dropped)) socket.terminate()
-    }, droppedSockets)
+    try sync(() => {
+      for (const { socket } of HashMap.values(droppedSockets)) {
+        socket.terminate()
+      }
+    })
     try Ref.set(socketsRef, keptSockets)
     const missingTargets = Effect.Array.filter(
       targets,
@@ -474,9 +466,9 @@ export const makeRelayClient = effect <Services>(
     try Scope.close(refreshScope, Exit.void)
     try refreshLock.withPermits(1)(effect {
       const sockets = try Ref.getAndSet(socketsRef, HashMap.empty())
-      try sync((sockets: HashMap<string, RelaySocket>) => {
+      try sync(() => {
         for (const { socket } of HashMap.values(sockets)) socket.terminate()
-      }, sockets)
+      })
     })
   })
 
@@ -488,9 +480,14 @@ const routeToRuntime = (
   listings: ReadonlyArray<RelayListing>,
   runtimeId: string,
 ): RuntimeRoute!Error =>
-  match (Effect.Array.findLast(listings, ({ runtimes }) =>
-      Effect.Array.some(runtimes, ({ connectionId }) =>
-        connectionId === runtimeId))) {
+  match (Effect.Array.findLast(
+      listings,
+      ({ runtimes }) =>
+        Effect.Array.some(
+          runtimes,
+          ({ connectionId }) => connectionId === runtimeId,
+        ),
+    )) {
     when Option.None: do {
       const error = new Error(
         `No connected Foldkit Runtime has the id ${runtimeId}. Call foldkit_list_runtimes for the current ids.`,
@@ -514,11 +511,14 @@ const routeToDefaultRuntime = (
   listings: ReadonlyArray<RelayListing>,
 ): RuntimeRoute!Error =>
   match (Effect.Array.last(
-      Effect.Array.flatMap(listings, ({ relaySocket, runtimes }) =>
-        Effect.Array.map(runtimes, ({ connectionId }) => ({
-          socket: relaySocket.socket,
-          connectionId,
-        }))),
+      Effect.Array.flatMap(
+        listings,
+        ({ relaySocket, runtimes }) =>
+          Effect.Array.map(runtimes, ({ connectionId }) => ({
+            socket: relaySocket.socket,
+            connectionId,
+          })),
+      ),
     )) {
     when Option.None: do {
       const error = new Error(NO_RUNTIMES_REASON)
