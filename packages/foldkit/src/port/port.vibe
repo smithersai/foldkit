@@ -254,9 +254,5 @@ export const emit = effect <Value, Encoded>(
   const encodedValue = try Effect.orDie(
     Schema.encodeEffect(port.schema)(value),
   )
-  try sync(
-    (deliver, encodedValue) => deliver(encodedValue),
-    deliver,
-    encodedValue,
-  )
+  try sync(() => deliver(encodedValue))
 }

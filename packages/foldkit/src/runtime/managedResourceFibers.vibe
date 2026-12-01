@@ -50,7 +50,7 @@ export const forkManagedResourceFibers = effect <Model, Message>({
     const release = effect (value: unknown): void!! => {
       try Effect.catchCause(config.release(value), effect () => {})
       try Ref.set(resourceRef, Option.none())
-      const message = try sync((config) => config.onReleased(), config)
+      const message = try sync(() => config.onReleased())
       try enqueueMessageEffect(message)
     }
 

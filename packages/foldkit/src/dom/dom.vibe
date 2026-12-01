@@ -20,8 +20,8 @@ import { unlockScroll } from './scrollLock.vibe'
 const queryHTMLElement = effect (
   selector: string,
 ): HTMLElement!ElementNotFound => {
-  const element = try sync((selector) => queryElement(selector), selector)
-  const htmlElement = try sync((element) => asHtmlElement(element), element)
+  const element = try sync(() => queryElement(selector))
+  const htmlElement = try sync(() => asHtmlElement(element))
   if (htmlElement !== null) {
     return htmlElement
   }
@@ -82,16 +82,12 @@ export const focus = effect (
 ): void!ElementNotFound => {
   try afterCommit
   const element = try queryHTMLElement(selector)
-  try sync(
-    (element, options) => {
+  try sync(() => {
       if (options?.makeFocusable && !element.hasAttribute('tabindex')) {
         element.setAttribute('tabindex', '-1')
       }
       element.focus({ preventScroll: options?.preventScroll ?? false })
-    },
-    element,
-    options,
-  )
+    })
 }
 
 /**
@@ -135,10 +131,7 @@ export const showDialog = effect (
 ): boolean!ElementNotFound => {
   try afterCommit
 
-  const element = try sync(
-    (selector) => asDialogElement(queryElement(selector)),
-    selector,
-  )
+  const element = try sync(() => asDialogElement(queryElement(selector)))
 
   if (element === null) {
     throw new ElementNotFound({ selector })
@@ -146,13 +139,8 @@ export const showDialog = effect (
 
   const maybeDialogRuntime = try Effect.serviceOption(DialogRuntime)
 
-  return try sync(
-    (element, options, maybeDialogRuntime) =>
-      showDialogElement(element, options, maybeDialogRuntime),
-    element,
-    options,
-    maybeDialogRuntime,
-  )
+  return try sync(() =>
+      showDialogElement(element, options, maybeDialogRuntime))
 }
 
 /**
@@ -176,12 +164,9 @@ export const showDialog = effect (
 export const closeDialog = effect (
   selector: string,
 ): boolean!ElementNotFound => {
-  const element = try sync(
-    (selector) => asDialogElement(queryElement(selector)),
-    selector,
-  )
+  const element = try sync(() => asDialogElement(queryElement(selector)))
   if (element !== null) {
-    return try sync((element) => closeDialogElement(element), element)
+    return try sync(() => closeDialogElement(element))
   }
   throw new ElementNotFound({ selector })
 }
@@ -221,7 +206,7 @@ export const closeDialog = effect (
  * ```
  */
 export const releaseDialogResources = effect (id: string): boolean!! => {
-  const released = try sync((id) => releaseDialogHygieneById(id), id)
+  const released = try sync(() => releaseDialogHygieneById(id))
   if (released) {
     try unlockScroll
     return true
@@ -243,7 +228,7 @@ export const clickElement = effect (
 ): void!ElementNotFound => {
   try afterCommit
   const element = try queryHTMLElement(selector)
-  try sync((element) => element.click(), element)
+  try sync(() => element.click())
 }
 
 /**
@@ -267,11 +252,8 @@ export const scrollIntoView = effect (
 ): void!ElementNotFound => {
   try afterCommit
   const element = try queryHTMLElement(selector)
-  try sync(
-    (element, block) => element.scrollIntoView({ block }),
-    element,
-    options?.block ?? 'nearest',
-  )
+  const block = options?.block ?? 'nearest'
+  try sync(() => element.scrollIntoView({ block }))
 }
 
 /**
@@ -301,11 +283,8 @@ export const scrollIntoViewAfterPaint = effect (
 ): void!ElementNotFound => {
   try afterPaint
   const element = try queryHTMLElement(selector)
-  try sync(
-    (element, block) => element.scrollIntoView({ block }),
-    element,
-    options?.block ?? 'nearest',
-  )
+  const block = options?.block ?? 'nearest'
+  try sync(() => element.scrollIntoView({ block }))
 }
 
 /**
@@ -345,11 +324,8 @@ export const scrollIntoViewIfNotVisible = effect (
     when 'Commit': try afterCommit;
   }
   const element = try queryHTMLElement(selector)
-  try sync(
-    (element, block) => scrollElementIntoViewIfNotVisible(element, block),
-    element,
-    options?.block ?? 'center',
-  )
+  const block = options?.block ?? 'center'
+  try sync(() => scrollElementIntoViewIfNotVisible(element, block))
 }
 
 /** Direction for focus advancement: forward or backward in tab order. */
@@ -372,11 +348,7 @@ export const advanceFocus = effect (
 
   const reference = try queryHTMLElement(selector)
 
-  const advanced = try sync(
-    (reference, direction) => advanceFocusFrom(reference, direction),
-    reference,
-    direction,
-  )
+  const advanced = try sync(() => advanceFocusFrom(reference, direction))
 
   if (!advanced) {
     throw new ElementNotFound({ selector })

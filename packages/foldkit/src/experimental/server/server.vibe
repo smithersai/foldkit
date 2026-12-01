@@ -450,10 +450,8 @@ export effect function renderToString(
   // and server artifacts. Separately built artifacts must receive the same
   // explicit value. With neither source, refusing keeps an unstamped page
   // from being mistaken for this deployment.
-  const configuredBuildId = try sync(
-    (buildId: string | undefined) => buildIdOrInjected(buildId),
-    options?.buildId,
-  )
+  const configuredInput = options?.buildId
+  const configuredBuildId = try sync(() => buildIdOrInjected(configuredInput))
   const isConfiguredBuildId = Predicate.isString(configuredBuildId)
     && !EffectString.isEmpty(configuredBuildId)
 
@@ -539,13 +537,10 @@ export effect function renderToString(
     : ''
 
   const resolvedOgUrl = nextDocument.ogUrl ?? nextDocument.canonical
-  const dir = nextDocument.dir === undefined
+  const direction = nextDocument.dir
+  const dir = direction === undefined
     ? undefined
-    : try sync(
-      (direction: NonNullable<Document['dir']>) =>
-        textDirectionToAttribute(direction),
-      nextDocument.dir,
-    )
+    : try sync(() => textDirectionToAttribute(direction))
 
   return {
     html: `${rootHtml}${flagsPayload}`,

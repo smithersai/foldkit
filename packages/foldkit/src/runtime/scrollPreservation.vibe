@@ -64,14 +64,10 @@ export const takePreservedScrollPosition = (
 export const restorePreservedScrollPosition = (
   runtimeId: string,
 ): void!! =>
-  sync(
-    (runtimeId, takePreserved) => {
-      const maybeScrollPosition = takePreserved(runtimeId)
-      if (Option.isSome(maybeScrollPosition)) {
-        const { x, y } = maybeScrollPosition.value
-        scrollWindowInstantly(x, y)
-      }
-    },
-    runtimeId,
-    takePreservedScrollPosition,
-  )
+  sync(() => {
+    const maybeScrollPosition = takePreservedScrollPosition(runtimeId)
+    if (Option.isSome(maybeScrollPosition)) {
+      const { x, y } = maybeScrollPosition.value
+      scrollWindowInstantly(x, y)
+    }
+  })

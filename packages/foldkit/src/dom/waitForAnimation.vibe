@@ -35,28 +35,20 @@ export const waitForAnimationSettled = effect (selector: string): void!! => {
     const settled = try Effect.forkDetach(
       effect {
         try animations.nextFrame
-        try callback(
-          (
-            window: Window,
-            selector: string,
-            resume: Resume<void, never>,
-          ) => {
-            void (async () => {
-              const element = asHtmlElement(
-                window.document.querySelector(selector),
-              )
-              const activeAnimations = element === null
-                ? []
-                : element.getAnimations()
-              await Promise.allSettled(
-                activeAnimations.map(({ finished }) => finished),
-              )
-              resume(undefined)
-            })()
-          },
-          window,
-          selector,
-        )
+        try callback<void>(resume => {
+          void (async () => {
+            const element = asHtmlElement(
+              window.document.querySelector(selector),
+            )
+            const activeAnimations = element === null
+              ? []
+              : element.getAnimations()
+            await Promise.allSettled(
+              activeAnimations.map(({ finished }) => finished),
+            )
+            resume(Effect.void)
+          })()
+        })
       },
       { startImmediately: true },
     )

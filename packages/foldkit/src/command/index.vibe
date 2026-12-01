@@ -475,7 +475,7 @@ export const mapMessage: {
       ...withMappers,
       effect: effect {
         const message = try command.effect
-        return try sync((f, message) => f(message), f, message)
+        return try sync(() => f(message))
       },
       messageMappers: [...(withMappers.messageMappers ?? []), f],
     }

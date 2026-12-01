@@ -67,37 +67,25 @@ export effect function requestPreservedModel(
   hot: HotContext,
   runtimeId: string,
 ): unknown!! {
-  return callback<
-    unknown,
-    never,
-    [
-      string,
-      HotContext,
-      typeof decodeRestoreModelMessage,
-      typeof encodeRequestModelMessage,
-    ]
-  >(
-    (runtimeId, hot, decodeRestore, encodeRequest, resume) => {
-      const handler = (message: unknown): void => {
-        Exit.match(decodeRestore(message), {
-          onFailure: () => {},
-          onSuccess: ({ id, model }) => {
-            if (id === runtimeId) {
-              hot.off('foldkit:restore-model', handler)
-              resume(model)
-            }
-          },
-        })
-      }
-      hot.on('foldkit:restore-model', handler)
-      hot.send('foldkit:request-model', encodeRequest({ id: runtimeId }))
-      return () => hot.off('foldkit:restore-model', handler)
-    },
-    runtimeId,
-    hot,
-    decodeRestoreModelMessage,
-    encodeRequestModelMessage,
-  )
+  return callback<unknown>(resume => {
+    const handler = (message: unknown): void => {
+      Exit.match(decodeRestoreModelMessage(message), {
+        onFailure: () => {},
+        onSuccess: ({ id, model }) => {
+          if (id === runtimeId) {
+            hot.off('foldkit:restore-model', handler)
+            resume(succeed(model))
+          }
+        },
+      })
+    }
+    hot.on('foldkit:restore-model', handler)
+    hot.send(
+      'foldkit:request-model',
+      encodeRequestModelMessage({ id: runtimeId }),
+    )
+    return sync(() => hot.off('foldkit:restore-model', handler))
+  })
     |> timeout(%, PLUGIN_RESPONSE_TIMEOUT_MS)
       catch effect () => {
         try Console.warn(

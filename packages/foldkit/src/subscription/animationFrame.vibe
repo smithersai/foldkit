@@ -19,15 +19,12 @@ const makeAnimationFrameStream = <Message>(
 ): Stream<Message> =>
   Stream.callback<Message>(effect (queue) => {
     try Effect.acquireRelease(
-      sync(
-        (queue, toMessage) =>
-          startAnimationFrameLoop(deltaTime => {
-            Queue.offerUnsafe(queue, toMessage(deltaTime))
-          }),
-        queue,
-        toMessage,
+      sync(() =>
+        startAnimationFrameLoop(deltaTime => {
+          Queue.offerUnsafe(queue, toMessage(deltaTime))
+        }),
       ),
-      stop => sync((stop) => stop(), stop),
+      stop => sync(() => stop()),
     )
     try Effect.never
   })

@@ -189,8 +189,7 @@ const listen = <EventType extends Event, Output>(
 ): Stream<Output> =>
   Stream.callback<Output>(effect (queue) => {
     try Effect.acquireRelease(
-      sync(
-        (queue, config, resolveTarget) => {
+      sync(() => {
           const target = resolveTarget(config.target)
 
           const handleEvent = (event: Event): void => {
@@ -203,20 +202,11 @@ const listen = <EventType extends Event, Output>(
 
           target.addEventListener(config.type, handleEvent, config.options)
           return { target, handleEvent }
-        },
-        queue,
-        config,
-        resolveTarget,
-      ),
+        }),
       ({ target, handleEvent }) =>
-        sync(
-          (target, handleEvent, config) => {
+        sync(() => {
             target.removeEventListener(config.type, handleEvent, config.options)
-          },
-          target,
-          handleEvent,
-          config,
-        ),
+          }),
     )
     try Effect.never
   })

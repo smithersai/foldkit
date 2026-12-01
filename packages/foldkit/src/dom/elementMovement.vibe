@@ -20,11 +20,7 @@ import { watchElementMovement } from './elementMovement.platform.ts'
 export const detectElementMovement = effect (selector: string): void!! => {
   try afterCommit
 
-  return try callback<void, never, [string]>(
-    (selector, resume, signal) => {
-      // callback's function is plain TypeScript, not VibeLang.
-      watchElementMovement(selector, () => resume(), signal)
-    },
-    selector,
-  )
+  return try callback<void>((resume, signal) => {
+    watchElementMovement(selector, () => resume(Effect.void), signal)
+  })
 }

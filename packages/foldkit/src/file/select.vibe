@@ -12,14 +12,9 @@ const openPicker = ({
   accept,
   multiple,
 }: OpenPickerOptions): ReadonlyArray<File>!! =>
-  callback<ReadonlyArray<File>, never, [ReadonlyArray<string>, boolean]>(
-    (accept, multiple, resume, signal) => {
-      // callback's function is plain TypeScript, not VibeLang.
-      openFilePicker(accept, multiple, files => resume(files), signal)
-    },
-    accept,
-    multiple,
-  )
+  callback<ReadonlyArray<File>>((resume, signal) => {
+    openFilePicker(accept, multiple, files => resume(succeed(files)), signal)
+  })
 
 /**
  * Opens the native file picker allowing a single file to be selected. Resolves

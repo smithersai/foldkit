@@ -10,15 +10,8 @@ export const pushUrl = effect (url: string): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync(
-      (window: Window, url: string) => window.history.pushState({}, '', url),
-      window,
-      url,
-    )
-    try sync(
-      (window: Window) => window.dispatchEvent(urlChangeEvent()),
-      window,
-    )
+    try sync(() => window.history.pushState({}, '', url))
+    try sync(() => window.dispatchEvent(urlChangeEvent()))
   }
 }
 
@@ -27,15 +20,8 @@ export const replaceUrl = effect (url: string): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync(
-      (window: Window, url: string) => window.history.replaceState({}, '', url),
-      window,
-      url,
-    )
-    try sync(
-      (window: Window) => window.dispatchEvent(urlChangeEvent()),
-      window,
-    )
+    try sync(() => window.history.replaceState({}, '', url))
+    try sync(() => window.dispatchEvent(urlChangeEvent()))
   }
 }
 
@@ -44,7 +30,7 @@ export const back = effect (): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync((window: Window) => window.history.back(), window)
+    try sync(() => window.history.back())
   }
 }
 
@@ -53,7 +39,7 @@ export const forward = effect (): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync((window: Window) => window.history.forward(), window)
+    try sync(() => window.history.forward())
   }
 }
 
@@ -62,11 +48,7 @@ export const load = effect (href: string): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync(
-      (window: Window, href: string) => window.location.assign(href),
-      window,
-      href,
-    )
+    try sync(() => window.location.assign(href))
   }
 }
 
@@ -76,11 +58,7 @@ export const openUrl = effect (href: string): void!! => {
   provide ExperimentalBrowserWindow.layer {
     const browser = try Experimental.Window.Window
     const window = try browser.current
-    try sync(
-      (window: Window, href: string) =>
-        window.open(href, '_blank', 'noopener,noreferrer'),
-      window,
-      href,
-    )
+    try sync(() =>
+        window.open(href, '_blank', 'noopener,noreferrer'))
   }
 }

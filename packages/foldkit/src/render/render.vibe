@@ -2,9 +2,8 @@ import { RenderCommit } from './commit.vibe'
 import { requestFrame } from './render.platform.ts'
 
 const nextAnimationFrame: void!! = callback<void>(resume => {
-  // callback's function is plain TypeScript, not VibeLang.
-  const cancel = requestFrame(() => resume())
-  return () => cancel()
+  const cancel = requestFrame(() => resume(Effect.void))
+  return sync(() => cancel())
 })
 
 const awaitCommitOrFrame = (
@@ -19,19 +18,15 @@ const awaitCommitOrFrame = (
   // cannot interleave a pending microtask continuation. Under Effect's default
   // `setTimeout` browser scheduler that argument collapses and the split
   // version is racy, so fusing them is insurance rather than tidiness.
-  callback<void, never, [typeof RenderCommit.Service]>(
-    (renderCommit, resume) => {
-      // callback's function is plain TypeScript, not VibeLang.
-      if (renderCommit.isCommitPending()) {
-        const unsubscribe = renderCommit.onNextCommit(() => resume())
-        return () => unsubscribe()
-      }
+  callback<void>(resume => {
+    if (renderCommit.isCommitPending()) {
+      const unsubscribe = renderCommit.onNextCommit(() => resume(Effect.void))
+      return sync(() => unsubscribe())
+    }
 
-      const cancel = requestFrame(() => resume())
-      return () => cancel()
-    },
-    renderCommit,
-  )
+    const cancel = requestFrame(() => resume(Effect.void))
+    return sync(() => cancel())
+  })
 
 /**
  * Completes after the runtime's next render commits. The runtime batches

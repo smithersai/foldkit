@@ -64,15 +64,11 @@ export const streamFromMediaQuery = <Output>(
         const emit = (matches: boolean): void => {
           Queue.offerUnsafe(queue, config.mapMatches(matches))
         }
-        return try sync(
-          (query: string, emit: (matches: boolean) => void) =>
-            subscribeMediaQuery(query, emit),
-          config.query,
-          emit,
-        )
+        const query = config.query
+        return try sync(() => subscribeMediaQuery(query, emit))
       },
       effect cleanup => {
-        try sync((cleanup: () => void) => cleanup(), cleanup)
+        try sync(() => cleanup())
       },
     )
     try Effect.never

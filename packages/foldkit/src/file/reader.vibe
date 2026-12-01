@@ -10,27 +10,16 @@ const readFile = effect <Result>(
   mode: ReadMode,
   extract: (reader: FileReader) => Result | null,
 ): Result!FileReadError => {
-  return try callback(
-    (
-      file: File,
-      mode: ReadMode,
-      extract: (reader: FileReader) => Result | null,
-      resume: Resume<Result, FileReadError>,
+  return try callback<Result, FileReadError>((resume, signal) => {
+    startFileRead(
+      file,
+      mode,
+      extract,
+      result => resume(succeed(result)),
+      reason => resume(fail(new FileReadError({ reason }))),
       signal,
-    ) => {
-      startFileRead(
-        file,
-        mode,
-        extract,
-        resume,
-        reason => resume.fail(new FileReadError({ reason })),
-        signal,
-      )
-    },
-    file,
-    mode,
-    extract,
-  )
+    )
+  })
 }
 
 /**
