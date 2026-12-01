@@ -11,7 +11,7 @@
     "typecheck": "vibelang --noEmit"
   },
   "dependencies": {
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "vibelang-runtime": "file:../../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz"
   },
   "devDependencies": {

@@ -141,18 +141,18 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "foldkit": ">=0.167.0"
   },
   "dependencies": {
-    "@effect/platform-browser": "4.1.1",
+    "@effect/platform-browser": "4.1.6",
     "@floating-ui/dom": "^1.8.0",
     "vibelang-runtime": "file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz"
   },
   "devDependencies": {
-    "@effect/vitest": "4.1.1",
+    "@effect/vitest": "4.1.6",
     "@foldkit/vite-plugin": "workspace:*",
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "foldkit": "workspace:*",
     "happy-dom": "^20.14.5",
     "rimraf": "^6.1.3",

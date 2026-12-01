@@ -9,9 +9,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@effect/platform-browser": "4.1.1",
+    "@effect/platform-browser": "4.1.6",
     "@foldkit/ui": "workspace:*",
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "foldkit": "workspace:*"
   },
   "devDependencies": {

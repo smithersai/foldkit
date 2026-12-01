@@ -10,8 +10,8 @@
     "typecheck": "vibelang --noEmit"
   },
   "dependencies": {
-    "@effect/platform-browser": "4.1.1",
-    "effect": "4.1.1",
+    "@effect/platform-browser": "4.1.6",
+    "effect": "4.1.6",
     "foldkit": "workspace:*",
     "vibelang-runtime": "file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz"
   },

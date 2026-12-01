@@ -7,11 +7,11 @@ settings:
 overrides:
   '@mapbox/jsonlint-lines-primitives': 2.0.2
   '@types/node': 26.4.0
-  effect: 4.1.1
-  '@effect/platform-browser': 4.1.1
-  '@effect/platform-node': 4.1.1
-  '@effect/platform-node-shared': 4.1.1
-  '@effect/vitest': 4.1.1
+  effect: 4.1.6
+  '@effect/platform-browser': 4.1.6
+  '@effect/platform-node': 4.1.6
+  '@effect/platform-node-shared': 4.1.6
+  '@effect/vitest': 4.1.6
   monaco-editor>dompurify: 3.4.14
   vibelang-linux-x64: file:./.vibelang-toolchain/vibelang-linux-x64-0.0.15.tgz
 
@@ -34,8 +34,8 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@effect/tsgo':
         specifier: 0.50.0
         version: 0.50.0
@@ -49,8 +49,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)
@@ -89,10 +89,10 @@ importers:
         version: 8.72.1(@typescript/typescript6@6.0.2)(eslint@9.39.5(jiti@2.7.0))
       vibelang:
         specifier: file:./.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6)
       vibelang-runtime:
         specifier: file:./.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -149,20 +149,20 @@ importers:
   examples/api-cache:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -184,10 +184,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -198,20 +198,20 @@ importers:
   examples/api-cache-query:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -233,10 +233,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -247,8 +247,8 @@ importers:
   examples/auth:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -256,14 +256,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -288,10 +288,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -302,20 +302,20 @@ importers:
   examples/canvas-art:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -337,10 +337,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -351,8 +351,8 @@ importers:
   examples/charting:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -363,14 +363,14 @@ importers:
         specifier: ^6.1.0
         version: 6.1.0
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -395,10 +395,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -409,20 +409,20 @@ importers:
   examples/counter:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -444,10 +444,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -458,20 +458,20 @@ importers:
   examples/counters:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -493,10 +493,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -507,20 +507,20 @@ importers:
   examples/crash-view:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -542,10 +542,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -556,20 +556,20 @@ importers:
   examples/embedding:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -591,10 +591,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -605,8 +605,8 @@ importers:
   examples/form:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -614,14 +614,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -643,10 +643,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -657,20 +657,20 @@ importers:
   examples/generative-art:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -692,10 +692,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -706,20 +706,20 @@ importers:
   examples/interrupting-commands:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -741,10 +741,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -755,8 +755,8 @@ importers:
   examples/job-application:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -764,14 +764,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -796,10 +796,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -810,8 +810,8 @@ importers:
   examples/kanban:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -819,8 +819,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
@@ -829,7 +829,7 @@ importers:
         version: 4.0.0
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -851,10 +851,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -865,20 +865,20 @@ importers:
   examples/managed-resource-layer:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -900,10 +900,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -914,8 +914,8 @@ importers:
   examples/map:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -923,8 +923,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
@@ -933,7 +933,7 @@ importers:
         version: 6.11.2
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -958,10 +958,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -972,8 +972,8 @@ importers:
   examples/personal-blog:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/markdown':
         specifier: workspace:*
         version: link:../../packages/markdown
@@ -984,14 +984,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1013,10 +1013,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1027,8 +1027,8 @@ importers:
   examples/pixel-art:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1036,14 +1036,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1065,10 +1065,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1079,8 +1079,8 @@ importers:
   examples/query-sync:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1088,14 +1088,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1117,10 +1117,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1131,17 +1131,17 @@ importers:
   examples/route-transitions:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1163,10 +1163,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1177,20 +1177,20 @@ importers:
   examples/routing:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1212,10 +1212,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1226,20 +1226,20 @@ importers:
   examples/shopping-cart:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1261,10 +1261,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1275,17 +1275,17 @@ importers:
   examples/slow-warnings:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1307,10 +1307,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1321,17 +1321,17 @@ importers:
   examples/snake:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1353,10 +1353,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1367,17 +1367,17 @@ importers:
   examples/ssg:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1396,10 +1396,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1407,14 +1407,14 @@ importers:
   examples/ssr:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@effect/platform-node-shared':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/node':
         specifier: workspace:*
         version: link:../../packages/node
@@ -1422,14 +1422,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1451,10 +1451,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1465,8 +1465,8 @@ importers:
   examples/state-machine:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1474,14 +1474,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1503,10 +1503,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1517,20 +1517,20 @@ importers:
   examples/stopwatch:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1552,10 +1552,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1566,8 +1566,8 @@ importers:
   examples/todo:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1575,14 +1575,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1607,10 +1607,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1621,8 +1621,8 @@ importers:
   examples/ui-showcase:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1630,14 +1630,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1659,10 +1659,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1673,17 +1673,17 @@ importers:
   examples/view-transitions:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1705,10 +1705,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1719,20 +1719,20 @@ importers:
   examples/weather:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1757,10 +1757,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1771,8 +1771,8 @@ importers:
   examples/web-components:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -1783,8 +1783,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
@@ -1793,7 +1793,7 @@ importers:
         version: 0.7.2
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -1815,10 +1815,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1829,14 +1829,14 @@ importers:
   examples/websocket-chat:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
@@ -1861,10 +1861,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1893,17 +1893,17 @@ importers:
   internal/lustre-benchmark:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/vite-plugin':
         specifier: workspace:*
@@ -1922,10 +1922,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1936,17 +1936,17 @@ importers:
   internal/performance-harness:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../packages/foldkit
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/vite-plugin':
         specifier: workspace:*
@@ -1962,10 +1962,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -1973,17 +1973,17 @@ importers:
   packages/create-foldkit-app:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@effect/platform-node-shared':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       chalk:
         specifier: ^6.0.0
         version: 6.0.0
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       rimraf:
         specifier: ^6.1.3
         version: 6.1.3
@@ -1992,11 +1992,11 @@ importers:
         version: 7.0.2
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@effect/vitest':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(vitest@5.0.2)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(vitest@5.0.2)
       '@types/node':
         specifier: 26.4.0
         version: 26.4.0
@@ -2005,10 +2005,10 @@ importers:
         version: 4.10.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^5.0.2
         version: 5.0.2(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@5.0.2)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2020,11 +2020,11 @@ importers:
         version: 2.1.1
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/ui':
         specifier: workspace:*
         version: link:../ui
@@ -2032,8 +2032,8 @@ importers:
         specifier: workspace:*
         version: link:../vite-plugin-foldkit
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       fast-check:
         specifier: ^4.10.2
         version: 4.10.2
@@ -2051,10 +2051,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2066,14 +2066,14 @@ importers:
         version: 1.29.0(zod@4.6.5)
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
       ws:
         specifier: ^8.21.3
         version: 8.21.3
     devDependencies:
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@foldkit/vite-plugin':
         specifier: workspace:*
         version: link:../vite-plugin-foldkit
@@ -2084,8 +2084,8 @@ importers:
         specifier: ^8.18.1
         version: 8.18.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../foldkit
@@ -2100,13 +2100,13 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-unplugin:
         specifier: file:../../.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -2145,7 +2145,7 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6)
 
   packages/foldkit:
     dependencies:
@@ -2154,20 +2154,20 @@ importers:
         version: 8.0.1
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@effect/vitest':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(vitest@5.0.2)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(vitest@5.0.2)
       '@vitest/coverage-v8':
         specifier: ^5.0.2
         version: 5.0.2(vitest@5.0.2)
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       fast-check:
         specifier: ^4.10.2
         version: 4.10.2
@@ -2182,10 +2182,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^5.0.2
         version: 5.0.2(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@5.0.2)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2209,7 +2209,7 @@ importers:
         version: 11.0.5
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@types/mdast':
         specifier: ^4.0.4
@@ -2218,8 +2218,8 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../foldkit
@@ -2237,10 +2237,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -2251,18 +2251,18 @@ importers:
   packages/node:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@types/node':
         specifier: 26.4.0
         version: 26.4.0
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../foldkit
@@ -2274,10 +2274,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2286,10 +2286,10 @@ importers:
     dependencies:
       effect-oxlint:
         specifier: 0.3.4
-        version: 0.3.4(patch_hash=5ae1feddd491062272373f775b503eba796f277697b34a9a65faf2f92dd72e20)(effect@4.1.1)
+        version: 0.3.4(patch_hash=5ae1feddd491062272373f775b503eba796f277697b34a9a65faf2f92dd72e20)(effect@4.1.6)
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@types/node':
         specifier: 26.4.0
@@ -2298,8 +2298,8 @@ importers:
         specifier: npm:typescript@^7.0.2
         version: typescript@7.0.2
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       fast-check:
         specifier: ^4.10.2
         version: 4.10.2
@@ -2314,13 +2314,13 @@ importers:
         version: '@typescript/typescript6@6.0.2'
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6)
       vibelang-unplugin:
         specifier: file:../../.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^4.1.11
         version: 4.1.11(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@4.1.11)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2328,8 +2328,8 @@ importers:
   packages/typing-game/client:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@typing-game/shared':
         specifier: workspace:*
         version: link:../shared
@@ -2337,14 +2337,14 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../../foldkit
       vibelang-runtime:
         specifier: file:../../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@foldkit/devtools':
         specifier: workspace:*
@@ -2366,10 +2366,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -2380,17 +2380,17 @@ importers:
   packages/typing-game/server:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@typing-game/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       vibelang-runtime:
         specifier: file:../../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@types/node':
         specifier: 26.4.0
@@ -2403,45 +2403,45 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
 
   packages/typing-game/shared:
     dependencies:
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       vibelang-runtime:
         specifier: file:../../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
       vibelang:
         specifier: file:../../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
 
   packages/ui:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@floating-ui/dom':
         specifier: ^1.8.0
         version: 1.8.0
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@effect/vitest':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(vitest@5.0.2)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(vitest@5.0.2)
       '@foldkit/vite-plugin':
         specifier: workspace:*
         version: link:../vite-plugin-foldkit
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       fast-check:
         specifier: ^4.10.2
         version: 4.10.2
@@ -2459,10 +2459,10 @@ importers:
         version: 7.1.0-dev.20261031.1
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.1.0-dev.20261031.1)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.1.0-dev.20261031.1)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.1.0-dev.20261031.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.1.0-dev.20261031.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vitest:
         specifier: ^5.0.2
         version: 5.0.2(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@5.0.2)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2470,11 +2470,11 @@ importers:
   packages/vite-plugin-foldkit:
     dependencies:
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@effect/platform-node-shared':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@jridgewell/remapping':
         specifier: ^2.3.5
         version: 2.3.5
@@ -2486,7 +2486,7 @@ importers:
         version: 1.4.2
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
       vitefu:
         specifier: ^1.1.3
         version: 1.1.3(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -2504,8 +2504,8 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       fast-check:
         specifier: ^4.10.2
         version: 4.10.2
@@ -2523,10 +2523,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -2540,8 +2540,8 @@ importers:
   packages/website:
     dependencies:
       '@effect/platform-browser':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)
       '@foldkit/devtools':
         specifier: workspace:*
         version: link:../devtools
@@ -2564,8 +2564,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       effect:
-        specifier: 4.1.1
-        version: 4.1.1
+        specifier: 4.1.6
+        version: 4.1.6
       foldkit:
         specifier: workspace:*
         version: link:../foldkit
@@ -2580,17 +2580,17 @@ importers:
         version: 3.7.0
       vibelang-runtime:
         specifier: file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1)
+        version: file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6)
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.13.0
         version: 4.13.0(playwright-core@1.63.0)
       '@effect/atom-react':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(react@19.3.0)(scheduler@0.28.0)
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(react@19.3.0)(scheduler@0.28.0)
       '@effect/platform-node':
-        specifier: 4.1.1
-        version: 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+        specifier: 4.1.6
+        version: 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
       '@foldkit/api-reference-generator':
         specifier: workspace:*
         version: link:../../internal/api-reference-generator
@@ -2641,10 +2641,10 @@ importers:
         version: 7.0.2
       vibelang:
         specifier: file:../../.vibelang-toolchain/vibelang-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+        version: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vibelang-vite:
         specifier: file:../../.vibelang-toolchain/vibelang-vite-0.0.15.tgz
-        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
+        version: file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
       vite:
         specifier: ^8.3.1
         version: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
@@ -2943,41 +2943,41 @@ packages:
   '@effect/ai-anthropic@4.1.6':
     resolution: {integrity: sha512-hYccGaacJhol7C3d4jk/9QoBMgJEXBOHk8OmOonkFA9aA1/6sgWMM2oC0Zy8c4V4rhqrbsKnJap3lGxKC2n90A==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
   '@effect/ai-openai-compat@4.1.6':
     resolution: {integrity: sha512-vvPPwk1WknhyRtmKZmdrMYcswra172199fuh1kqe4C1m/9L0fYpVUHLnxyzhpiDblPUZuY1YbUk+XCRxX74YyA==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
   '@effect/ai-openai@4.1.6':
     resolution: {integrity: sha512-KpkHNXqwayQRjPD7G6QeUyg+VallG2vp1fdX0tIS+NosKetqWOHAtQDKAis653qh/sno3hL17vjTu4RBshQLiw==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/atom-react@4.1.1':
-    resolution: {integrity: sha512-62YWG+Wg93SMYAbYx1zc74VE0u+MHWl5EthFXk0WUP7Kv1qb2Mvfg2C75jnp2oce7vN5WA9uiQZrgXjdqMYChw==}
+  '@effect/atom-react@4.1.6':
+    resolution: {integrity: sha512-Df4DXCrI6T7im/iObhLtZAvVCvXmXApjh/Xj+iVeRlIshUdzDrAgPpJgpa0m8Ti7sf5vO2cj2LDcxdQCx/wl9A==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
       react: '>=19.0.0 <20.0.0'
       scheduler: '>=0.25.0 <0.29.0'
 
-  '@effect/platform-browser@4.1.1':
-    resolution: {integrity: sha512-bfJuCUX0qPv0fqVWq65cLNWoSFHt2vPDMn0m2cpaxz51/gaCclT3yBAk3JxN/7aEBvcKVXMui9G8uz4a9uoDgA==}
+  '@effect/platform-browser@4.1.6':
+    resolution: {integrity: sha512-zlQOKhapRUJjLX87RrVWEPizinYWxXwj8O34p4PqIzOVjNY7go64yVxC02hVZE0JAi55Pd9/aE8SLg+ldqzTMw==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/platform-node-shared@4.1.1':
-    resolution: {integrity: sha512-29zdEDs3i5W+t92+mWTFNSfzSHsTpZMcFZ9k4lkkz4tETlC1m4lRwjdjieJtvQ/bKHMnYrCtZwizsBFSf3L5Yg==}
+  '@effect/platform-node-shared@4.1.6':
+    resolution: {integrity: sha512-RWKHX5TEZet2KC/NlBu5prBkZT30m6h8YTSWfJM0wIw0BNMkfEzCuH6N5HOw8mUudclWp5z1XTzsZ7xg0h+6Qw==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/platform-node@4.1.1':
-    resolution: {integrity: sha512-Oy3eP27XeipUgejftptHy0zf2W75HU8/yPKwBqdz8uYxAvWdf4c48OFYs6KJX/+uIEKdMjnF6mXYgbauWgIcVA==}
+  '@effect/platform-node@4.1.6':
+    resolution: {integrity: sha512-DNHzWIRARCCoK6Ez5MOqJ6H81e5FbQecH8GY41ftJGqATENUOVOLkT1iNgxBt6zPi36iF1EpraBen+MjKUqHpw==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
       redis: '>=5.1.0 <7.0.0'
 
   '@effect/tsgo-darwin-arm64@0.50.0':
@@ -3019,10 +3019,10 @@ packages:
     resolution: {integrity: sha512-BCRwWFBVfQGhFPXmLlNCbYhohTPoIzCL+0iSrDkSpSN2TRtGbbxCB1Mi4oBPr1jRk5VgMB0jOFEvXmPt3SqCDg==}
     hasBin: true
 
-  '@effect/vitest@4.1.1':
-    resolution: {integrity: sha512-VkE9EUXE4G7mXMmV3X3Iu+6k3pZswWjOf7PB2qiaHMoFAZAPtHp+eUZo9oJM4Ip5z+ghQ9K0IDAQM2iG6+w5MA==}
+  '@effect/vitest@4.1.6':
+    resolution: {integrity: sha512-Knb13gPhDbtOuNUnPXE/Sl+UvrKFHRATwU2vy+DGQCpjK1yI3oy1feQo1g2X8ZdOdc63sJB7HJXCMNsDy8xYvg==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
       vitest: '>=5.0.0 <6.0.0'
 
   '@emnapi/core@1.11.2':
@@ -5207,10 +5207,10 @@ packages:
   effect-oxlint@0.3.4:
     resolution: {integrity: sha512-VaI72NhDI+OBk8rkWBxR3D+k8iQN5KX4caiTRtWR/KDlif4KdxmjPelQqflwwprxkGldEpLry9fQvvzlBWY6bA==}
     peerDependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  effect@4.1.1:
-    resolution: {integrity: sha512-XYu65BrcmNqu5i7PPvP4dqL+R5ma37zIsfuSPjcn78mog+6e5PkilNg7Xo+pBpjXJYlWEIpH4j91tMrfW05CMw==}
+  effect@4.1.6:
+    resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
 
   emoji-regex-xs@2.0.1:
     resolution: {integrity: sha512-1QFuh8l7LqUcKe24LsPUNzjrzJQ7pgRwp1QMcZ5MX6mFplk2zQ08NVCM84++1cveaUUYtcCYHmeFEuNg16sU4g==}
@@ -6891,6 +6891,10 @@ packages:
     resolution: {integrity: sha512-+fdndUTwBP86cVjihTp21hZHo7d6oj1c/47XPA3lL8mM0XHs+C4EkcjmgRsFnFk2f/UONGDy9ItBItmXsLOQHw==}
     engines: {node: '>=22.19.0'}
 
+  undici@8.14.0:
+    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
+    engines: {node: '>=22.19.0'}
+
   unicode-trie@2.0.0:
     resolution: {integrity: sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ==}
 
@@ -7002,10 +7006,10 @@ packages:
     version: 0.0.15
     engines: {bun: '>=1.4', node: ^22.22.3 || >=24.11.1}
     peerDependencies:
-      '@effect/platform-browser': 4.1.1
+      '@effect/platform-browser': 4.1.6
       '@effect/platform-bun': ^4.1.0
-      '@effect/platform-node': 4.1.1
-      effect: 4.1.1
+      '@effect/platform-node': 4.1.6
+      effect: 4.1.6
     peerDependenciesMeta:
       '@effect/platform-browser':
         optional: true
@@ -7036,7 +7040,7 @@ packages:
     hasBin: true
     peerDependencies:
       '@babel/core': ^7.29.0
-      effect: 4.1.1
+      effect: 4.1.6
       metro: '>=0.87.0'
       typescript: '*'
     peerDependenciesMeta:
@@ -7297,6 +7301,18 @@ packages:
 
   ws@8.22.0:
     resolution: {integrity: sha512-Ydggc987+RO0AnWtZ/7Wq9FtNvcrL1b/RO0ud9mWjUPgDrsAAwQSF51sm2hm1XofbU/4jkpGEsLFsZZxU+1DOg==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -7618,43 +7634,43 @@ snapshots:
   '@dprint/win32-x64@0.64.3':
     optional: true
 
-  '@effect/ai-anthropic@4.1.6(effect@4.1.1)':
+  '@effect/ai-anthropic@4.1.6(effect@4.1.6)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/ai-openai-compat@4.1.6(effect@4.1.1)':
+  '@effect/ai-openai-compat@4.1.6(effect@4.1.6)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/ai-openai@4.1.6(effect@4.1.1)':
+  '@effect/ai-openai@4.1.6(effect@4.1.6)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/atom-react@4.1.1(effect@4.1.1)(react@19.3.0)(scheduler@0.28.0)':
+  '@effect/atom-react@4.1.6(effect@4.1.6)(react@19.3.0)(scheduler@0.28.0)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
       react: 19.3.0
       scheduler: 0.28.0
 
-  '@effect/platform-browser@4.1.1(effect@4.1.1)':
+  '@effect/platform-browser@4.1.6(effect@4.1.6)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
 
-  '@effect/platform-node-shared@4.1.1(effect@4.1.1)':
+  '@effect/platform-node-shared@4.1.6(effect@4.1.6)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.1.1
-      ws: 8.22.0
+      effect: 4.1.6
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))':
+  '@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))':
     dependencies:
-      '@effect/platform-node-shared': 4.1.1(effect@4.1.1)
-      effect: 4.1.1
+      '@effect/platform-node-shared': 4.1.6(effect@4.1.6)
+      effect: 4.1.6
       redis: 6.2.1(@opentelemetry/api@1.9.0)
-      undici: 8.12.3
+      undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -7690,9 +7706,9 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.50.0
       '@effect/tsgo-win32-x64': 0.50.0
 
-  '@effect/vitest@4.1.1(effect@4.1.1)(vitest@5.0.2)':
+  '@effect/vitest@4.1.6(effect@4.1.6)(vitest@5.0.2)':
     dependencies:
-      effect: 4.1.1
+      effect: 4.1.6
       vitest: 5.0.2(@opentelemetry/api@1.9.0)(@types/node@26.4.0)(@vitest/coverage-v8@5.0.2)(happy-dom@20.14.5)(jsdom@30.1.1(@noble/hashes@2.4.0))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
 
   '@emnapi/core@1.11.2':
@@ -9522,12 +9538,12 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  effect-oxlint@0.3.4(patch_hash=5ae1feddd491062272373f775b503eba796f277697b34a9a65faf2f92dd72e20)(effect@4.1.1):
+  effect-oxlint@0.3.4(patch_hash=5ae1feddd491062272373f775b503eba796f277697b34a9a65faf2f92dd72e20)(effect@4.1.6):
     dependencies:
       '@oxlint/plugins': 1.85.0
-      effect: 4.1.1
+      effect: 4.1.6
 
-  effect@4.1.1: {}
+  effect@4.1.6: {}
 
   emoji-regex-xs@2.0.1: {}
 
@@ -11623,6 +11639,8 @@ snapshots:
 
   undici@8.12.3: {}
 
+  undici@8.14.0: {}
+
   unicode-trie@2.0.0:
     dependencies:
       pako: 0.2.9
@@ -11708,24 +11726,24 @@ snapshots:
   vibelang-linux-x64@file:.vibelang-toolchain/vibelang-linux-x64-0.0.15.tgz:
     optional: true
 
-  vibelang-runtime@file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.1(effect@4.1.1))(@effect/platform-node@4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.1):
+  vibelang-runtime@file:.vibelang-toolchain/vibelang-runtime-0.0.15.tgz(@effect/platform-browser@4.1.6(effect@4.1.6))(@effect/platform-node@4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0)))(effect@4.1.6):
     dependencies:
-      '@effect/ai-anthropic': 4.1.6(effect@4.1.1)
-      '@effect/ai-openai': 4.1.6(effect@4.1.1)
-      '@effect/ai-openai-compat': 4.1.6(effect@4.1.1)
+      '@effect/ai-anthropic': 4.1.6(effect@4.1.6)
+      '@effect/ai-openai': 4.1.6(effect@4.1.6)
+      '@effect/ai-openai-compat': 4.1.6(effect@4.1.6)
       '@jitl/quickjs-singlefile-browser-release-sync': 0.32.0
-      effect: 4.1.1
+      effect: 4.1.6
       quickjs-emscripten-core: 0.32.0
     optionalDependencies:
-      '@effect/platform-browser': 4.1.1(effect@4.1.1)
-      '@effect/platform-node': 4.1.1(effect@4.1.1)(redis@6.2.1(@opentelemetry/api@1.9.0))
+      '@effect/platform-browser': 4.1.6(effect@4.1.6)
+      '@effect/platform-node': 4.1.6(effect@4.1.6)(redis@6.2.1(@opentelemetry/api@1.9.0))
 
-  vibelang-unplugin@file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
+  vibelang-unplugin@file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       magic-string: 1.4.3
       unplugin: 3.4.0(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
-      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1)
+      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -11738,12 +11756,12 @@ snapshots:
       - vite
       - webpack
 
-  vibelang-unplugin@file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
+  vibelang-unplugin@file:.vibelang-toolchain/vibelang-unplugin-0.0.15.tgz(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       magic-string: 1.4.3
       unplugin: 3.4.0(rolldown@1.2.11(patch_hash=47da29ae1083c2d1e46135d8835f0bddfa40815553f433f8e1896f009159eed2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1))
-      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -11756,31 +11774,31 @@ snapshots:
       - vite
       - webpack
 
-  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
+  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       magic-string: 1.4.3
-      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1)
+      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6)
       vite: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
 
-  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
+  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       magic-string: 1.4.3
-      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2)
+      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2)
       vite: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
 
-  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.1.0-dev.20261031.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
+  vibelang-vite@file:.vibelang-toolchain/vibelang-vite-0.0.15.tgz(vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.1.0-dev.20261031.1))(vite@8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       magic-string: 1.4.3
-      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.1.0-dev.20261031.1)
+      vibelang: file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.1.0-dev.20261031.1)
       vite: 8.3.1(patch_hash=3641db06cb630e7972fa524c5fc5accd786252601e266f9059ef369120bc64bb)(@types/node@26.4.0)(jiti@2.7.0)(yaml@2.9.1)
 
-  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.1):
+  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(@typescript/typescript6@6.0.2)(effect@4.1.6):
     dependencies:
       dprint: 0.64.3
-      effect: 4.1.1
+      effect: 4.1.6
     optionalDependencies:
       '@smthrs/cli-win32-arm64': 0.0.15
       '@smthrs/cli-win32-x64': 0.0.15
@@ -11790,10 +11808,10 @@ snapshots:
       vibelang-linux-arm64: 0.0.15
       vibelang-linux-x64: file:.vibelang-toolchain/vibelang-linux-x64-0.0.15.tgz
 
-  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.0.2):
+  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.0.2):
     dependencies:
       dprint: 0.64.3
-      effect: 4.1.1
+      effect: 4.1.6
     optionalDependencies:
       '@smthrs/cli-win32-arm64': 0.0.15
       '@smthrs/cli-win32-x64': 0.0.15
@@ -11803,10 +11821,10 @@ snapshots:
       vibelang-linux-arm64: 0.0.15
       vibelang-linux-x64: file:.vibelang-toolchain/vibelang-linux-x64-0.0.15.tgz
 
-  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.1)(typescript@7.1.0-dev.20261031.1):
+  vibelang@file:.vibelang-toolchain/vibelang-0.0.15.tgz(effect@4.1.6)(typescript@7.1.0-dev.20261031.1):
     dependencies:
       dprint: 0.64.3
-      effect: 4.1.1
+      effect: 4.1.6
     optionalDependencies:
       '@smthrs/cli-win32-arm64': 0.0.15
       '@smthrs/cli-win32-x64': 0.0.15
@@ -11956,6 +11974,8 @@ snapshots:
   ws@8.21.3: {}
 
   ws@8.22.0: {}
+
+  ws@8.23.1: {}
 
   xml-name-validator@5.0.0: {}
 

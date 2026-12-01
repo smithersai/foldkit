@@ -22,9 +22,9 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@effect/platform-browser": "4.1.1",
+    "@effect/platform-browser": "4.1.6",
     "@foldkit/ui": ">=0.167.0",
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "foldkit": ">=0.167.0"
   },
   "dependencies": {
@@ -32,10 +32,10 @@
     "vibelang-runtime": "file:../../.vibelang-toolchain/vibelang-runtime-0.0.15.tgz"
   },
   "devDependencies": {
-    "@effect/platform-browser": "4.1.1",
+    "@effect/platform-browser": "4.1.6",
     "@foldkit/ui": "workspace:*",
     "@foldkit/vite-plugin": "workspace:*",
-    "effect": "4.1.1",
+    "effect": "4.1.6",
     "fast-check": "^4.10.2",
     "foldkit": "workspace:*",
     "happy-dom": "^20.14.5",
