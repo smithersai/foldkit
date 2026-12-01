@@ -32,6 +32,8 @@ import {
   NodePath,
 } from '@effect/platform-node'
 
+import { runSyncOrThrow } from './throwingCalls.ts'
+
 const DEFAULT_MANIFEST_PATH = 'dist/server/foldkit.build.json'
 const INVALID_ORIGIN_MESSAGE =
   'origin must be an HTTP or HTTPS origin without credentials, path, query, or fragment'
@@ -270,7 +272,7 @@ const fetchResponse = (
     const response = try Effect.promise(() =>
       app.fetch(requestAtUrl(requestUrl, webRequest))
     )
-    const headers = try sync((response) => responseHeaders(response), response)
+    const headers = try sync(() => responseHeaders(response))
     const setCookieHeaders = headers.getSetCookie()
     headers.delete('set-cookie')
     const nodeResponse = NodeHttpServerRequest.toServerResponse(request)
@@ -289,12 +291,8 @@ const fetchResponse = (
     }
 
     const responseBody = response.body
-    const nodeBody = try sync(
-      (responseBody, nodeResponse, signal) =>
-        toNodeResponseBody(responseBody, nodeResponse, signal),
-      responseBody,
-      nodeResponse,
-      signal,
+    const nodeBody = try sync(() =>
+      toNodeResponseBody(responseBody, nodeResponse, signal)
     )
 
     return HttpServerResponse.raw(nodeBody, responseOptions)
@@ -332,8 +330,10 @@ const confinedStaticFiles = (clientDirectory: string) =>
     const confinedPlatform = HttpPlatform.HttpPlatform.of({
       ...httpPlatform,
       fileResponse: (path, options) =>
-        Effect.flatMap(confinedRealPath(path), canonicalPath =>
-          httpPlatform.fileResponse(canonicalPath, options)),
+        Effect.flatMap(
+          confinedRealPath(path),
+          canonicalPath => httpPlatform.fileResponse(canonicalPath, options),
+        ),
     })
 
     return try HttpStaticServer.make({ root, index: undefined }).pipe(
@@ -385,14 +385,17 @@ const makeHandler = (options: ServeOptions, port: number) =>
             ))
           ? fetchResponse(app, fetchRequest, requestUrl)
           : staticFiles.pipe(
-            Effect.catchIf(isRouteNotFound, () =>
-              fetchResponse(app, fetchRequest, requestUrl)),
+            Effect.catchIf(
+              isRouteNotFound,
+              () => fetchResponse(app, fetchRequest, requestUrl),
+            ),
           );
-        default: (try Effect.sync(() =>
-            Server.isHostSettledMethod(fetchRequest.method)
-          ))
-          ? Effect.succeed(hostSettledResponse())
-          : fetchResponse(app, fetchRequest, requestUrl);
+        default:
+          (try Effect.sync(() =>
+              Server.isHostSettledMethod(fetchRequest.method)
+            ))
+            ? Effect.succeed(hostSettledResponse())
+            : fetchResponse(app, fetchRequest, requestUrl);
       }
 
       return try Effect.provideService(
@@ -431,15 +434,16 @@ export const serve = (options: ServeOptions): never!(
   }
 }
 
-const path = runSync(effect {
+const path = runSyncOrThrow(effect {
   provide NodePath.layer {
     return try Path.Path
   }
 })
 const { dirname, isAbsolute, relative, resolve, sep } = path
-const posix = runSync(effect {
+const posix = runSyncOrThrow(effect {
   provide NodePath.layerPosix {
     return try Path.Path
   }
 })
-const pathToFileURL = (value: string): URL => runSync(path.toFileUrl(value))
+const pathToFileURL = (value: string): URL =>
+  runSyncOrThrow(path.toFileUrl(value))

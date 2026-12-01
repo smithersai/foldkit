@@ -1158,10 +1158,7 @@ const main = effect () => {
     path.dirname(scriptPath),
     '../packages/examples-e2e/package.json',
   )
-  const chromium = try sync(
-    (manifestPath: string) => loadChromium(manifestPath),
-    manifestPath,
-  )
+  const chromium = try sync(() => loadChromium(manifestPath))
   const browser = try Effect.promise(() => chromium.launch({}))
   const divergences: Array<string> = []
   const browserOutcome = try Effect.onExit(

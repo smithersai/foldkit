@@ -128,17 +128,10 @@ export const FlyTo = Command.define('FlyTo', {
     const map = maybeMap.value
     return effect {
       // sync executes this callback as plain TypeScript against MapLibre.
-      return try sync(
-        (map, lng, lat, zoom, Message) => {
+      return try sync(() => {
           map.flyTo({ center: [lng, lat], zoom, essential: true })
           return Message.SucceededFlyTo()
-        },
-        map,
-        lng,
-        lat,
-        zoom,
-        Message,
-      )
+        })
     }
   },
 })
@@ -389,16 +382,10 @@ const listenToMapMovesAndMarkerClicks = effect (
     ({ container, onMoveEnd, onContainerClick }): void!! =>
       effect {
         // sync executes this teardown callback as plain TypeScript.
-        try sync(
-          (map, onMoveEnd, container, onContainerClick) => {
+        try sync(() => {
             map.off('moveend', onMoveEnd)
             container.removeEventListener('click', onContainerClick)
-          },
-          map,
-          onMoveEnd,
-          container,
-          onContainerClick,
-        )
+          })
       },
   )
 }
@@ -437,7 +424,7 @@ const mountMap = (
         },
         ({ map }): void!! =>
           effect {
-            try sync((hostId, map) => removeMap(hostId, map), hostId, map)
+            try sync(() => removeMap(hostId, map))
           },
       )
       const { map, maplibre } = mapResource

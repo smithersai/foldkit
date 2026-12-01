@@ -32,6 +32,7 @@ import {
   makeModel,
   makeOutMessage,
 } from './schema.vibe'
+import { durationFromInput } from '../throwingCalls.ts'
 
 // Factory-level ShowInput. The consumer supplies the full payload.
 
@@ -275,11 +276,11 @@ export const makeRuntime = <A, I>(
     (entryId) => (outMessage, { liftCommand }) =>
       AnimationOutMessage.match<Update.Step<Model, Message>>(outMessage, {
         StartedLeaveAnimating: () => (model) => match (readEntryAnimation(entryId)(model)) {
-          when Option.None: ({ model });
-          when Option.Some(let animation): ({
+          when Option.None: { model };
+          when Option.Some(let animation): {
             model,
             commands: [liftCommand(animationDefaultLeaveCommand(animation))],
-          });
+          };
         },
         TransitionedOut: () => (model) => ({
           model: removeEntry(model, entryId),
@@ -319,7 +320,7 @@ export const makeRuntime = <A, I>(
     entryId: string,
     animationMessage: AnimationMessage,
   ): UpdateReturn => match (Array.findFirst(model.entries, ({ id }) => id === entryId)) {
-    when Option.None: ({ model });
+    when Option.None: { model };
     when Option.Some(let entry): foldEntryAnimation(entry)(
       model,
       animationMessage,
@@ -331,7 +332,7 @@ export const makeRuntime = <A, I>(
 
     const duration = input.duration === undefined
       ? model.defaultDuration
-      : Duration.fromInputUnsafe(input.duration)
+      : durationFromInput(input.duration)
 
     const maybeDuration = OptionExt.when(!input.sticky, duration)
 
@@ -354,7 +355,7 @@ export const makeRuntime = <A, I>(
     id: config.id,
     defaultDuration: config.defaultDuration === undefined
       ? DEFAULT_DURATION
-      : Duration.fromInputUnsafe(config.defaultDuration),
+      : durationFromInput(config.defaultDuration),
     entries: [],
     nextEntryKey: 0,
     maybeSwipeConfig: Option.fromNullishOr(config.swipeToDismiss)
@@ -458,7 +459,7 @@ export const makeRuntime = <A, I>(
         )
 
         return match (maybeEntry) {
-          when Option.None: ({ model });
+          when Option.None: { model };
           when Option.Some(let entry): do {
             const nextEntry: Entry = modifyFields(entry, {
               isHovered: () => false,
@@ -521,7 +522,7 @@ export const makeRuntime = <A, I>(
             swipeConfig: model.maybeSwipeConfig,
             draggingEntry: findDraggingEntry(model, pointerId),
           })) {
-          when Option.None: ({ model });
+          when Option.None: { model };
           when Option.Some(let matchedOption3): do {
             const { swipeConfig, draggingEntry: { entry, startX } } =
               matchedOption3
@@ -588,7 +589,7 @@ export const makeRuntime = <A, I>(
 
       CancelledSwipe: ({ pointerId }) =>
         match (findDraggingEntry(model, pointerId)) {
-          when Option.None: ({ model });
+          when Option.None: { model };
           when Option.Some(let matchedOption4): do {
             const { entry } = matchedOption4
             const result = settleSnapBack(entry)(model)

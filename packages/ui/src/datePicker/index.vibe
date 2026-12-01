@@ -11,6 +11,7 @@ import type { AnchorConfig } from '../anchor/index.js'
 import * as UiCalendar from '../calendar/index.vibe'
 import { idSelector } from '../internal/selectors.ts'
 import * as Popover from '../popover/index.vibe'
+import { encodeSync } from '../throwingCalls.ts'
 
 // MODEL
 
@@ -311,7 +312,8 @@ export const triggerId = (id: string): string => `${id}-popover-button`
 
 // VIEW
 
-const encodeIsoDate = Schema.encodeSync(Calendar.CalendarDateFromIsoString)
+const encodeIsoDate = (date: Calendar.CalendarDate) =>
+  encodeSync(Calendar.CalendarDateFromIsoString, date)
 
 /** Per-render view inputs passed to `view` via `h.submodel`'s `viewInputs` field.
  *

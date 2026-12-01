@@ -26,13 +26,8 @@ const AnchorPanel = Mount.define('AnchorPanel', {
   messages: [Message.CompletedAnchorPanel],
   execute: effect ({ element, buttonId, anchor }) => {
     try Effect.acquireRelease(
-      sync(
-        (element, buttonId, anchor) =>
-          anchorSetup(element, { buttonId, anchor }),
-        element,
-        buttonId,
-        anchor,
-      ),
+      sync(() =>
+          anchorSetup(element, { buttonId, anchor })),
       cleanup => sync(cleanup => cleanup(), cleanup),
     )
     return Message.CompletedAnchorPanel()

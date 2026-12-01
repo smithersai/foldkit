@@ -6,6 +6,7 @@ import { defineView } from 'foldkit/submodel'
 import * as Update from 'foldkit/update'
 
 import { Message, OutMessage } from './message.vibe'
+import { durationFromInput } from '../throwingCalls.ts'
 
 // MODEL
 
@@ -43,10 +44,10 @@ export const init = (config: InitConfig = {}): Model => ({
   isDismissed: false,
   openDelay: config.openDelay === undefined
     ? DEFAULT_OPEN_DELAY
-    : Duration.fromInputUnsafe(config.openDelay),
+    : durationFromInput(config.openDelay),
   closeDelay: config.closeDelay === undefined
     ? DEFAULT_CLOSE_DELAY
-    : Duration.fromInputUnsafe(config.closeDelay),
+    : durationFromInput(config.closeDelay),
   pendingOpenVersion: 0,
   pendingCloseVersion: 0,
 })

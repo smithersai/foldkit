@@ -57,8 +57,7 @@ const main = effect {
     ),
     server => Effect.promise(() => server.close()),
   )
-  try sync(
-    (server: Server, tools: ReturnType<typeof buildTools>) =>
+  try sync(() =>
       server.setRequestHandler(
         ListToolsRequestSchema,
         (): Promise<ToolListing> =>
@@ -69,10 +68,7 @@ const main = effect {
               inputSchema,
             })),
           }),
-      ),
-    server,
-    tools,
-  )
+      ))
   try sync(
     (
       server: Server,

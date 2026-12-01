@@ -18,11 +18,7 @@ const MountEditor = Mount.define('MountEditor', {
 
     try Effect.forkScoped(effect {
       for try (const viewState of viewStateChanges) {
-        try sync(
-          (editor, viewState) => editor.setEditable(viewState === 'Live'),
-          editor,
-          viewState,
-        )
+        try sync(() => editor.setEditable(viewState === 'Live'))
       }
     })
 

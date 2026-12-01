@@ -47,7 +47,7 @@ const observeChartResizeAndClickEvents = effect (
       catch: toChartMountError,
     }),
     effect (observer) => {
-      try sync((observer) => disconnectChartResize(observer), observer)
+      try sync(() => disconnectChartResize(observer))
     },
   )
   const onClick = (event: unknown): void => {
@@ -68,7 +68,7 @@ const observeChartResizeAndClickEvents = effect (
       while (true) {
         const events = try windowEvents
         for (let index = 0; index < events.length; index++) {
-          try sync((chart) => chart.resize(), chart)
+          try sync(() => chart.resize())
         }
       }
     })
@@ -81,16 +81,12 @@ const observeChartResizeAndClickEvents = effect (
         catch: toChartMountError,
       }),
       effect (onClick) => {
-        try sync(
-          (chart, onClick) => chart.off('click', onClick),
-          chart,
-          onClick,
-        )
+        try sync(() => chart.off('click', onClick))
       },
     )
   }) catch effect (error) => {
     // Match the original rollback when setup partially registers a click handler.
-    try sync((chart, onClick) => chart.off('click', onClick), chart, onClick)
+    try sync(() => chart.off('click', onClick))
     throw error
   }
 }
@@ -101,10 +97,7 @@ const mountChart = (
 ): Stream<MountChartMessage> =>
   Stream.callback(effect (queue) => {
     return (effect {
-      const host = try sync(
-        (element) => htmlElementOrUndefined(element),
-        element,
-      )
+      const host = try sync(() => htmlElementOrUndefined(element))
       if (host === undefined) {
         try sync(
           (queue, make) =>
@@ -123,11 +116,7 @@ const mountChart = (
           catch: toChartMountError,
         }),
         effect (chart) => {
-          try sync(
-            (hostId, chart) => removeChart(hostId, chart),
-            hostId,
-            chart,
-          )
+          try sync(() => removeChart(hostId, chart))
         },
       )
       setChart(hostId, chart)

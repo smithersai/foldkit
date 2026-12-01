@@ -17,6 +17,7 @@ import {
   percentageFromFraction,
 } from '../internal/range.js'
 import { attributeSelector, idSelector } from '../internal/selectors.ts'
+import { toFixed } from '../throwingCalls.ts'
 
 export { fractionOfValue } from '../internal/range.js'
 
@@ -119,7 +120,7 @@ const stepDecimals = (step: number): number => {
 
 const roundToStepPrecision = (value: number, step: number): number => {
   const decimals = stepDecimals(step)
-  return Number(value.toFixed(decimals))
+  return Number(toFixed(value, decimals))
 }
 
 /** Snaps a value to the nearest step and clamps it into `[min, max]`. Exported
@@ -189,12 +190,12 @@ const withChangedValue = (
 export const update = (model: Model, message: Message) =>
   Message.match<UpdateReturn>(message, {
     PressedThumb: ({ originValue }) => match (model.dragState) {
-      when { _tag: 'Dragging' }: ({ model });
-      default: ({
+      when { _tag: 'Dragging' }: { model };
+      default: {
         model: modifyFields(model, {
           dragState: () => DragState.Dragging({ originValue }),
         }),
-      });
+      };
     },
 
     // NOTE: the pointerdown event on the thumb bubbles to the track, so a
@@ -205,7 +206,7 @@ export const update = (model: Model, message: Message) =>
     // off-center on a non-zero-width thumb.
     PressedPointer: ({ value, originValue }) =>
       match (model.dragState) {
-        when { _tag: 'Dragging' }: ({ model });
+        when { _tag: 'Dragging' }: { model };
         default: do {
           const snapped = snapAndClamp(value, model.min, model.max, model.step)
           withChangedValue(
@@ -219,32 +220,32 @@ export const update = (model: Model, message: Message) =>
       },
 
     MovedDragPointer: ({ value }) => match (model.dragState) {
-      when { _tag: 'Dragging' }: ({
+      when { _tag: 'Dragging' }: {
         model,
         outMessage: OutMessage.ChangedValue({
           value: snapAndClamp(value, model.min, model.max, model.step),
         }),
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     ReleasedDragPointer: () => match (model.dragState) {
-      when { _tag: 'Dragging' }: ({
+      when { _tag: 'Dragging' }: {
         model: modifyFields(model, {
           dragState: () => DragState.Idle(),
         }),
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     CancelledDrag: () => match (model.dragState) {
-      when { _tag: 'Dragging', let originValue }: ({
+      when { _tag: 'Dragging', let originValue }: {
         model: modifyFields(model, {
           dragState: () => DragState.Idle(),
         }),
         outMessage: OutMessage.ChangedValue({ value: originValue }),
-      });
-      default: ({ model });
+      };
+      default: { model };
     },
 
     PressedKeyboardNavigation: ({ direction, value }) =>
@@ -414,22 +415,23 @@ export const subscriptionsForRoot = (
             BrowserStream.fromEventListenerDocument('pointermove').pipe(
               Stream.mapEffect(event =>
                 Effect.sync(() =>
-                  Option.map(findTrackElement(id, getTrackRoot()), track =>
-                    Message.MovedDragPointer({
-                      value: valueFromPointer(
-                        event.clientX,
-                        event.clientY,
-                        track,
-                        min,
-                        max,
-                      ),
-                    }))
+                  Option.map(
+                    findTrackElement(id, getTrackRoot()),
+                    track =>
+                      Message.MovedDragPointer({
+                        value: valueFromPointer(
+                          event.clientX,
+                          event.clientY,
+                          track,
+                          min,
+                          max,
+                        ),
+                      }),
+                  )
                 )
               ),
               Stream.filter(Option.isSome),
-              Stream.map((option) =>
-                option.value
-              ),
+              Stream.map((option) => option.value),
             ),
             BrowserStream.fromEventListenerDocument('pointerup').pipe(
               Stream.map(() => Message.ReleasedDragPointer()),
@@ -522,7 +524,7 @@ const filledTrackStyle = (
   do {
     const nativeMatchInput2 = { orientation, thumbAlignment }
     const nativeMatchResult2: Readonly<Record<string, string>> = match (nativeMatchInput2) {
-      when { orientation: 'Vertical', thumbAlignment: 'Center' }: ({
+      when { orientation: 'Vertical', thumbAlignment: 'Center' }: {
         position: 'absolute',
         bottom: '0',
         left: '0',
@@ -530,8 +532,8 @@ const filledTrackStyle = (
         height: percentageFromFraction(fraction),
         width: '100%',
         'pointer-events': 'none',
-      });
-      when { orientation: 'Vertical', thumbAlignment: 'Edge' }: ({
+      };
+      when { orientation: 'Vertical', thumbAlignment: 'Edge' }: {
         position: 'absolute',
         bottom: '0',
         left: '0',
@@ -539,23 +541,23 @@ const filledTrackStyle = (
         height: `calc((100% - ${thumbSize}) * ${fraction} + ${thumbSize} / 2)`,
         width: '100%',
         'pointer-events': 'none',
-      });
-      when { orientation: 'Horizontal', thumbAlignment: 'Center' }: ({
+      };
+      when { orientation: 'Horizontal', thumbAlignment: 'Center' }: {
         position: 'absolute',
         left: '0',
         top: '0',
         bottom: '0',
         width: percentageFromFraction(fraction),
         'pointer-events': 'none',
-      });
-      when { orientation: 'Horizontal', thumbAlignment: 'Edge' }: ({
+      };
+      when { orientation: 'Horizontal', thumbAlignment: 'Edge' }: {
         position: 'absolute',
         left: '0',
         top: '0',
         bottom: '0',
         width: `calc((100% - ${thumbSize}) * ${fraction} + ${thumbSize} / 2)`,
         'pointer-events': 'none',
-      });
+      };
     }
     nativeMatchResult2
   }
@@ -569,31 +571,31 @@ const thumbStyle = (
   do {
     const nativeMatchInput1 = { orientation, thumbAlignment }
     const nativeMatchResult1: Readonly<Record<string, string>> = match (nativeMatchInput1) {
-      when { orientation: 'Vertical', thumbAlignment: 'Center' }: ({
+      when { orientation: 'Vertical', thumbAlignment: 'Center' }: {
         position: 'absolute',
         bottom: percentageFromFraction(fraction),
         left: '50%',
         transform: 'translateX(-50%) translateY(50%)',
         'touch-action': 'none',
-      });
-      when { orientation: 'Vertical', thumbAlignment: 'Edge' }: ({
+      };
+      when { orientation: 'Vertical', thumbAlignment: 'Edge' }: {
         position: 'absolute',
         bottom: `calc((100% - ${thumbSize}) * ${fraction})`,
         left: '50%',
         transform: 'translateX(-50%)',
         'touch-action': 'none',
-      });
-      when { orientation: 'Horizontal', thumbAlignment: 'Center' }: ({
+      };
+      when { orientation: 'Horizontal', thumbAlignment: 'Center' }: {
         position: 'absolute',
         left: percentageFromFraction(fraction),
         transform: 'translateX(-50%)',
         'touch-action': 'none',
-      });
-      when { orientation: 'Horizontal', thumbAlignment: 'Edge' }: ({
+      };
+      when { orientation: 'Horizontal', thumbAlignment: 'Edge' }: {
         position: 'absolute',
         left: `calc((100% - ${thumbSize}) * ${fraction})`,
         'touch-action': 'none',
-      });
+      };
     }
     nativeMatchResult1
   }

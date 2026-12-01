@@ -9,6 +9,7 @@ import * as Update from 'foldkit/update'
 import { AnchorConfig, anchorSetup } from '../anchor/index.js'
 import * as OptionExt from '../internal/optionExtensions.vibe'
 import { Message, OutMessage } from './message.vibe'
+import { durationFromInput } from '../throwingCalls.ts'
 
 // MODEL
 
@@ -55,7 +56,7 @@ export const init = (config: InitConfig): Model => ({
   isDismissed: false,
   showDelay: config.showDelay === undefined
     ? DEFAULT_SHOW_DELAY
-    : Duration.fromInputUnsafe(config.showDelay),
+    : durationFromInput(config.showDelay),
   pendingShowVersion: 0,
   maybeLastPointerType: Option.none(),
 })
@@ -236,7 +237,7 @@ export const reflectShowDelay: Reflect<Model, Duration.Input> = Function.dual(
   2,
   (model: Model, showDelay: Duration.Input): Model =>
     modifyFields(model, {
-      showDelay: () => Duration.fromInputUnsafe(showDelay),
+      showDelay: () => durationFromInput(showDelay),
     }),
 )
 
