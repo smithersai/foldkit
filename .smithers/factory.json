@@ -1,4 +1,5 @@
 {
+  "apiVersion": 1,
   "summary": "Trace Foldkit regressions through messages, commands, rendering, and routing.",
   "flows": [
     {
@@ -93,5 +94,23 @@
     "mirror": "pull",
     "issues": "read",
     "changes": "send-upstream"
+  },
+  "contributes": {
+    "triggers": [
+      {
+        "on": "cron",
+        "flow": "gardening",
+        "cron": "30 9 * * *",
+        "timezone": "America/Los_Angeles",
+        "overlap": "skip",
+        "catchUp": "none",
+        "title": "Daily foldkit gardening"
+      },
+      {
+        "on": "manual",
+        "flow": "gardening",
+        "title": "Run daily foldkit gardening"
+      }
+    ]
   }
 }
