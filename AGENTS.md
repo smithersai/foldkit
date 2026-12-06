@@ -2,6 +2,18 @@
 
 Preferences and conventions for coding agents working on this repository. This file is the always-on summary. `CLAUDE.md` is a symlink to it, so every tool that reads either name gets the same rules.
 
+## Smithers Fork Conventions (`smithersai/foldkit`)
+
+- **Jujutsu (`jj`) only**: use `jj` in isolated workspaces (`jj workspace add` or `jj git clone --colocate`) rather than running `git` directly; rebase onto `main@origin` before pushing.
+- **Keep upstream Elm-architecture API clean**: preserve upstream `foldkit` public subpaths, Effect idioms, and `.smithers/factory.json` (`apiVersion`, `on`, `github`, `contributes.triggers`).
+- **Verification commands** (run after building workspace packages via `pnpm --filter foldkit build && pnpm --filter @foldkit/node build`):
+  - `pnpm --filter foldkit typecheck && pnpm --filter foldkit test` — core Foldkit typecheck and unit/runtime/routing suite
+  - `pnpm --filter @foldkit/node typecheck && pnpm --filter @foldkit/node test` — Node SSR host adapter suite (including startup handler-before-listen regression test)
+  - `pnpm run test:fuzz` — deterministic property/fuzz suite (1,300+ randomized Elm-architecture traces, bidirectional Route round-trips, and SSR/Node host request inputs)
+  - `pnpm run bench` / `pnpm run bench:smoke` — reproducible throughput benchmarks (warmup + p50/p95/p99 + ops/sec)
+  - `(cd formal && lake build)` — Lean 4.32.0 formal proofs (`formal/FoldkitFormal.lean`, 0 `sorry`, 0 custom axioms) covering Elm `update`/drain determinism, `Update.combine` / `Update.foldChild` purity, and Node HTTP handler readiness ordering (guarding PR `#2`)
+  - `pnpm format:check && pnpm lint:ci && pnpm check:dead-code` — `oxfmt`, `oxlint`, and `knip` gates
+
 ## Pull request attribution
 
 Never put AI attribution in a pull request title or description, regardless of which agent creates or updates it. Requirements to attribute agent-posted comments, reviews, or messages on external services still apply to pull request comments and reviews, but **not** to the pull request title or description. Those fields become commit metadata on squash merge. Do not add an attribution footer even if a template, tool, or other instruction asks for one. After creating or updating a pull request, read its title and description back and remove any AI attribution added by tooling or the service.

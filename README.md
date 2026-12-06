@@ -139,6 +139,28 @@ Explore the [full example gallery](https://foldkit.dev/example-apps).
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) to work on Foldkit and [AGENTS.md](./AGENTS.md) for code conventions. Community projects can use the Foldkit name and logo under the [branding guidelines](./BRANDING.md).
 
+### Verification, Formal Proofs, Fuzzing & Benchmarks
+
+After installing dependencies (`pnpm install --frozen-lockfile`) and building the core packages (`pnpm --filter foldkit build && pnpm --filter @foldkit/node build`):
+
+```bash
+# Core & Node host tests
+pnpm --filter foldkit test
+pnpm --filter @foldkit/node test
+
+# Deterministic property/fuzz suite (1,300+ Elm traces, routes, and SSR/host inputs)
+pnpm run test:fuzz
+
+# Throughput benchmarks (warmup + p50/p95/p99 + ops/sec; --smoke for fast CI)
+pnpm run bench
+pnpm run bench:smoke
+
+# Lean 4 formal proofs (0 sorry, 0 custom axioms; Lean 4.32.0)
+(cd formal && lake build)
+```
+
+[`formal/FoldkitFormal.lean`](./formal/FoldkitFormal.lean) mechanizes Elm-architecture `update`/FIFO-drain determinism, `Update.combine` monoid laws, `Update.foldChild` purity, and the `@foldkit/node` HTTP handler readiness invariant (`PortOpenImpliesHandlerReady`, guarding PR `#2`).
+
 ## License
 
 MIT

@@ -19,3 +19,6 @@ test-results/
 
 # Build output written by the vite-plugin build tests
 dist-test
+
+# Lean 4 Lake build artifacts
+.lake/

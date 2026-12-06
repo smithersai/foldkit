@@ -31,6 +31,7 @@
     "playwright-report/",
     "test-results/",
     "repos/",
+    "formal/",
     "packages/oxlint-plugin-foldkit/test/integration/fixtures/",
   ],
 }

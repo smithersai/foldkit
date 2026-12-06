@@ -1,0 +1,8 @@
+name = "foldkit-formal"
+version = "0.1.0"
+defaultTargets = ["FoldkitFormal"]
+
+# Core Lean 4 only (no Mathlib/Batteries). Warnings fail the build so `sorry` cannot pass.
+[[lean_lib]]
+name = "FoldkitFormal"
+leanOptions = { warningAsError = true, autoImplicit = false }

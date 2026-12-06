@@ -3,12 +3,13 @@
   "workspaces": {
     ".": {
       "entry": [
+        "bench/*.ts",
         "scripts/*.{ts,js,mjs,sh}",
         "scripts/**/*.test.mjs",
         "scripts/fixtures/host-parity/entry.server.ts",
         "scripts/fixtures/host-parity/vite.config.ts"
       ],
-      "project": ["scripts/**"],
+      "project": ["bench/**", "scripts/**"],
       "ignoreFiles": [
         "scripts/fixtures/packed-ssr-consumer/**",
         "scripts/lib/package-version.d.mts",
